@@ -92,14 +92,31 @@ Referencia completa de los 184 roles distribuidos en 30 pools. Cada entrada enla
 - [Médium](exorcistas/especialidad-paranormal-medium.md)
 - [Ritualista](exorcistas/especialidad-paranormal-ritualista.md)
 
+## ejercito_rojo
+
+- [Artillero](ejercito_rojo/especialidad-combate-artillero.md)
+- [Fusilero](ejercito_rojo/especialidad-combate-fusilero.md)
+- [Líder Revolucionario](ejercito_rojo/especialidad-combate-lider.md)
+- [Puntero](ejercito_rojo/especialidad-combate-puntero.md)
+- [Comisario del Partido](ejercito_rojo/especialidad-oficio-comisario.md)
+- [Ayudante de Logística](ejercito_rojo/especialidad-oficio-logistica.md)
+- [Ayudante Médico](ejercito_rojo/especialidad-oficio-medico.md)
+- [Radio Operador](ejercito_rojo/especialidad-oficio-radio_operador.md)
+- [Sin rol](ejercito_rojo/sin_especialidad.md)
+
 ## fuerzas_armadas
 
+- [Apuntador](fuerzas_armadas/especialidad-combate-apuntador.md)
 - [Asaltante](fuerzas_armadas/especialidad-combate-asalto.md)
+- [Batidor](fuerzas_armadas/especialidad-combate-batidor.md)
 - [Fusilero](fuerzas_armadas/especialidad-combate-fusilero.md)
 - [Líder de Escuadra](fuerzas_armadas/especialidad-combate-lider.md)
 - [Tirador](fuerzas_armadas/especialidad-combate-tirador.md)
 - [Zapador](fuerzas_armadas/especialidad-combate-zapador.md)
 - [Interrogador](fuerzas_armadas/especialidad-investigacion-interrogador.md)
+- [Capellán](fuerzas_armadas/especialidad-oficio-capellan.md)
+- [Criptógrafo](fuerzas_armadas/especialidad-oficio-criptografo.md)
+- [Estafeta](fuerzas_armadas/especialidad-oficio-estafeta.md)
 - [Médico de Campo](fuerzas_armadas/especialidad-oficio-medico.md)
 - [Sin rol](fuerzas_armadas/sin_especialidad.md)
 
@@ -155,6 +172,7 @@ Referencia completa de los 184 roles distribuidos en 30 pools. Cada entrada enla
 ## inquisicion
 
 - [Cruzado](inquisicion/especialidad-combate-cruzado.md)
+- [Hermana de Batalla](inquisicion/especialidad-combate-hermana_de_batalla.md)
 - [Delator](inquisicion/especialidad-investigacion-espia.md)
 - [Inquisidor](inquisicion/especialidad-investigacion-inquisidor.md)
 - [Interrogador](inquisicion/especialidad-investigacion-interrogador.md)

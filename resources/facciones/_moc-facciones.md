@@ -6,10 +6,11 @@ tags:
   - entidad/guia
 ---
 
-Índice de las 20 facciones cerradas disponibles para creación de personajes, más `independiente` (entrada mecánica sin facción cerrada, ver nota).
+Índice de las 21 facciones cerradas disponibles para creación de personajes, más `independiente` (entrada mecánica sin facción cerrada, ver nota).
 
 - [Arpistas](arpistas.md)
 - [Canales Ocultos](canales_ocultos.md)
+- [Ejército Rojo](ejercito_rojo.md)
 - [Fuerzas Armadas](fuerzas_armadas.md)
 - [Gremio de Comercio](gremio_de_comercio.md)
 - [Gremio de Pescadores](gremio_de_pescadores.md)

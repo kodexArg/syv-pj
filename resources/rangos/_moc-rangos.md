@@ -6,11 +6,12 @@ tags:
   - entidad/guia
 ---
 
-Índice de los 20 archivos de rangos de facción cerrada, más `independiente` (sin jerarquía real, rangos narrativos sueltos para personajes sin facción). Cada archivo contiene la escalera jerárquica completa de esa facción.
+Índice de los 21 archivos de rangos de facción cerrada, más `independiente` (sin jerarquía real, rangos narrativos sueltos para personajes sin facción). Cada archivo contiene la escalera jerárquica completa de esa facción.
 
 - [Rangos — Arpistas](arpistas.md) (Contacto · Agente · Célula)
 - [Rangos — Canales Ocultos](canales_ocultos.md) (Informante · Corredor)
-- [Rangos — Fuerzas Armadas](fuerzas_armadas.md) (Recluta · Soldado · Cabo · Sargento · Teniente)
+- [Rangos — Ejército Rojo](ejercito_rojo.md) (Piquetero · Soldado Revolucionario · Técnico Voluntario · Cabo · Comisario del Partido · Líder Revolucionario)
+- [Rangos — Fuerzas Armadas](fuerzas_armadas.md) (Recluta · Soldado · Cabo · Cabo Primero · Sargento · Oficial Criptógrafo · Capellán · Teniente · Coronel)
 - [Rangos — Gremio de Comercio](gremio_de_comercio.md) (Aprendiz · Mercader · Socio · Magnate)
 - [Rangos — Gremio de Pescadores](gremio_de_pescadores.md) (Grumete · Marinero · Capitán)
 - [Rangos — Guardianes de la Memoria](guardianes_de_la_memoria.md) (Archivista · Custodio)

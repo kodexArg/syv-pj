@@ -321,6 +321,26 @@ La **fase final**, y por eso la última: el modelo de lenguaje necesita **todo l
 
 ---
 
+## Generación por puesto de escuadra
+
+Una **escuadra tipo** es la plantilla de 16 puestos de una facción, en `resources/escuadras/<faccion>.md` (ver [_moc-escuadras.md](../resources/escuadras/_moc-escuadras.md)). Es la matriz para generar una escuadra completa: una hoja por puesto, con la misma semilla para toda la escuadra.
+
+Cada puesto usa la primera vía especial del flujo, el **campo provisto como entrada**:
+
+- **Fase 1 queda fijada por el puesto**: facción, rango y especialidad. El mando sale del rango, como siempre.
+- **Fase 7 fija la vestidura**: las prendas de `fija` entran siempre, y cada eje (`cabeza`, `torso`, `cuello`) sortea una sola prenda con pesos en porcentaje. La escuadra reemplaza la cuota de vestidura de [equipo_cuota](../resources/reglas/equipo_cuota.md). El arma y el utilitario se sortean como siempre.
+- **Un puesto con `variantes` sortea antes el género** (Fase 2.1, con los pesos de [genero_pesos](../resources/reglas/genero_pesos.md)) y después fija la afiliación de la variante que corresponda. Así, el puesto 6 de la Confederación es un capellán o, si sale mujer, una Hermana de Batalla de la Inquisición. Una variante puede cambiar hasta la facción: la Hermana es `faccion.iglesia` aunque sirva en una escuadra de las Fuerzas Armadas.
+- **El resto de las fases corre igual**: identidad, atributos por rango, formación, aspectos, vínculos y prosa.
+
+> [!IMPORTANT]
+> **Escalafón no es orden de mando**
+>
+> El **rango** dice el escalafón; el **`orden`** del puesto dice quién manda si cae el de arriba. No siempre coinciden. El oficial criptógrafo de la Confederación tiene escalafón de sargento, pero va séptimo, detrás del capellán: los oficiales criptógrafos tienen prohibido tomar decisiones importantes.
+
+El orden de mando es un dato de la escuadra, no del personaje: la hoja guarda el rango y la especialidad, y el consumidor que necesita el puesto lo lee de la escuadra. La numeración de puestos de un juego concreto (por ejemplo, las 32 identidades de Cadena de Mando) también es del consumidor.
+
+---
+
 ## Reproducibilidad por semilla
 
 ```

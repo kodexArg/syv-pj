@@ -71,6 +71,7 @@ Cómo se completa una hoja desde el azar portable vive en [generacion-procedural
 | UC-G03 | 🎰 | 🔄 un efímero con la misma semilla | Previsualizar variantes sin perder la versión original |
 | UC-G04 | 🎰 | 🌱 vínculos iniciales (`aliado/*` / `nemesis/*`) | Arrancar la red de relaciones del personaje en campaña |
 | UC-G05 | 🎰 | 🏛️ un efímero (idempotente) | Elevarlo a entidad permanente y abrir su `historial[]` |
+| UC-G06 | 🎰 | ✨ una escuadra completa por `(semilla, facción)`, una hoja por puesto | Poblar una partida de estrategia (por ejemplo, Cadena de Mando) con dos escuadras tipo fieles al lore |
 
 ### Bloque B — Diégesis
 

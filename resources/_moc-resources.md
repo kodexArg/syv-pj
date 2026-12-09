@@ -24,6 +24,7 @@ aliases:
 | [_moc-habilidades](catalogos/habilidad/_moc-habilidades.md) | Habilidades (`habilidad/*`): habilitadores de tirada contra un `atributo_dominante`. Nunca aplican modificador directo. |
 | [_moc-facciones](facciones/_moc-facciones.md) | Facciones del universo (`faccion/*`): los bloques de poder dentro de *Subordinación y Valor*. Cada facción define el pool de rangos, subfacciones y especialidades disponibles. |
 | [_moc-subfacciones](subfacciones/_moc-subfacciones.md) | Subfacciones (`subfaccion/*`): ramas, órdenes o células dentro de una facción mayor. |
+| [_moc-escuadras](escuadras/_moc-escuadras.md) | Escuadras tipo por facción: los 16 puestos de una escuadra, cada uno con su rango, su especialidad, su orden de mando y su vestimenta. Es la matriz para generar una escuadra completa puesto por puesto. |
 | [_moc-rangos](rangos/_moc-rangos.md) | Rangos (`rango/*`): jerarquía interna de cada facción. Determinan atributos base y peso de mando. |
 | [_moc-aspectos](catalogos/aspecto/_moc-aspectos.md) | Aspectos (`aspecto/*`): identidad mecánicamente activa (carácter, condición, marca con peso mecánico). Declaran efectos pasivos o reactivos. |
 | [_moc-reglas](reglas/_moc-reglas.md) | Reglas del sistema: glosario de mecánicas, vocabulario canónico de atributos/estadísticas, contratos aspecto/habilidad/efecto. |

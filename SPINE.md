@@ -163,6 +163,36 @@ Fases: (1) identidad sorteada (nombre/género/edad de depósitos), (2) atributos
 canonizar), (5) relaciones sembradas. `(semilla, faccion, rango)` reproduce el mismo
 efímero; el canonizado pierde reproducibilidad tras el primer hito.
 
+## Escuadras tipo (matriz de Cadena de Mando)
+
+`syv-pj` es la **matriz generadora** de los personajes de Cadena de Mando. Se enfrentan
+dos escuadras tipo de 16 puestos: la de la Confederación Argentina
+(`faccion.fuerzas_armadas`) y la del Ejército Rojo (`faccion.ejercito_rojo`). Viven en
+`resources/escuadras/<faccion>.md`.
+
+- Cada puesto fija **rango**, **especialidad** y **vestidura**; el resto de la hoja se
+  sortea como siempre (campo provisto como entrada). Ver
+  [docs/generacion-procedural.md](docs/generacion-procedural.md#generación-por-puesto-de-escuadra).
+- **Escalafón ≠ orden de mando.** El rango es el escalafón; el `orden` del puesto es la
+  sucesión en el mando. El oficial criptógrafo tiene escalafón de sargento, va séptimo
+  (detrás del capellán) y tiene prohibido tomar decisiones importantes.
+- El orden de mando y la numeración de puestos son de la escuadra y del consumidor,
+  **no de la hoja**: el esquema de la hoja no cambia.
+- La vestimenta es tag `equipo.vestidura.*`, como toda prenda. La paleta de piel, el
+  pelo y los índices de malla son del render de Cadena de Mando (`extras` si hace falta
+  persistirlos), no del catálogo.
+- **Confederación**: uniforme todo verde militar, escarapela moderna, azul como color
+  de equipo, casco por norma. Excepciones: el criptógrafo de blanco (bermuda, gorra
+  blanca) y el capellán de vestido negro (a veces alzacuello).
+- **Variantes por género**: un puesto puede cambiar de nombre, facción, rango,
+  especialidad y vestidura según el género, que se sortea antes. Si el puesto 6 de la
+  Confederación sale mujer, es una **Hermana de Batalla** (`faccion.iglesia`,
+  `subfaccion.inquisicion`, `rango.hermano`): usa siempre calza blanca, polera negra y
+  hábito negro, sin nada en la cabeza.
+- **Ejército Rojo**: bandera siempre roja, iconografía variopinta. Camuflaje holgado
+  mostaza o caqui, musculosas y chalecos; casco laxo. El líder revolucionario lleva
+  poncho rojo y gorra con estrella roja. El radio operador es técnico voluntario.
+
 ## Decisiones abiertas (no escribir como cerradas hasta que el líder confirme)
 
 - **`ventaja`**: el viejo tipo "recompensa positiva al azar sin `requires`" ya
