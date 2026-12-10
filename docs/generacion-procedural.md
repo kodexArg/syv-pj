@@ -48,7 +48,7 @@ El orden no es arbitrario: la **prosa es siempre la última fase**, porque el mo
 
 ```
 Fase 1 — Afiliación   → facción, subfacción, rango, mando, especialidad
-Fase 2 — Identidad    → género, edad, nombre, sobrenombre
+Fase 2 — Identidad    → género, edad, nombre, sobrenombre, fenotipo
 Fase 3 — Atributos    → cuerpo, mente, alma
 Fase 4 — Formación    → entrenamiento, habilidades
 Fase 5 — Aspectos     → aspecto/* (carácter mecánicamente activo)
@@ -168,7 +168,15 @@ Composición: `{nombre} {apellido}`. Selección uniforme dentro del depósito de
 
 Probabilidad de emitir sobrenombre: **50%** por personaje. El apodo está curado en el depósito junto al nombre (`Francisco|Pancho`). Si no se emite, el campo queda `null`.
 
-### 2.5. `slug` y `especialidad`
+### 2.5. Fenotipo — ascendencia, piel y pelo
+
+El fenotipo **no es azar libre**: sale de la facción. Primero se sortea la **ascendencia** con los pesos de la facción ([fenotipo_por_faccion](../resources/reglas/fenotipo_por_faccion.md)); después, el **tono de piel** y el **color de pelo** con los pesos de esa ascendencia ([fenotipo_ascendencias](../resources/reglas/fenotipo_ascendencias.md)). Se emiten tres tags: `ascendencia/<slug>`, `piel/<slug>` y `pelo/<slug>`.
+
+- Una facción sin entrada en la regla no recibe fenotipo: queda librado al render (ver [apariencia.md §4](apariencia.md#4--sparse-por-diseño-lo-no-dicho-queda-librado-al-azar)).
+- El fenotipo es **apariencia visible**: no modifica atributos, rango, especialidad ni lealtad, y la prosa no lo convierte en rasgo de carácter.
+- El sorteo usa una semilla derivada propia, así que agregarlo no altera el resto de las fases de una misma semilla.
+
+### 2.6. `slug` y `especialidad`
 
 - `slug`: diferido al servidor al persistir (patente `^[A-Z0-9]{8}$`); en memoria volátil queda `null`.
 - `especialidad`: arranca `null` (sin especialidad; la vocación de pertenencia la da el `rango`). La especialidad **operativa**, si la hay, se fijó además como tag `especialidad/*` en la Afiliación (§1.5).
