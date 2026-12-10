@@ -146,24 +146,30 @@ Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un e
 - `ejercito` (opcional): `Rojo` o `Confederación`. Sin este parámetro devuelve los 32 personajes.
 - `semilla` (opcional, entero): fija todo el plantel. Cada personaje recibe su propia `semilla`, derivada de esta y de su `numero`.
 
-**Respuesta:** un arreglo de personajes ordenados por `numero`.
+**Respuesta:** el contrato `barraca_syv_pj`, con los personajes ordenados por `numero`.
 
 ```json
 {
   "version": 1,
-  "semilla": 12345,
-  "identidad": { "numero": 17, "ejercito": "Confederación", "puesto": 1, "nombre": "Sargento" },
-  "cuerpo": { "sexo": "Chica", "plantilla": "eva" },
-  "piel": { "tono": 2 },
-  "rostro": "Del modelo",
-  "pelo": { "color": 3 },
-  "uniforme": { "cabeza": "Gorra", "hombros": "Sargento", "mano": "FAL" }
+  "contrato": "barraca_syv_pj",
+  "personajes": [
+    {
+      "semilla": 12345,
+      "identidad": { "numero": 17, "ejercito": "Confederación", "puesto": 1, "nombre": "Sargento", "slug": null },
+      "cuerpo": { "sexo": "Chica", "plantilla": "eva" },
+      "piel": { "tono": 2 },
+      "rostro": "Del modelo",
+      "pelo": { "color": 3 },
+      "uniforme": { "cabeza": "Gorra", "hombros": "Sargento", "mano": "FAL" }
+    }
+  ]
 }
 ```
 
 - `identidad.numero`: Rojo ocupa 1–16 y Confederación 17–32. `identidad.puesto` es la posición dentro de su escuadra (1–16) y `identidad.nombre` es el nombre del puesto.
-- `identidad.slug` aparece solo en un personaje canonizado.
-- Un campo sin traducción en la tabla no aparece. El cliente lo completa de forma determinista con `semilla`.
+- `identidad.slug` vale `null` salvo en un personaje canonizado.
+- Un campo sin traducción en la tabla no aparece. El cliente lo completa de forma determinista con `semilla` en su Barraca local. Nunca se exportan pelucas.
+- Fuera del navegador, el cliente se autentica con un Service Token de Cloudflare Access (`CF-Access-Client-Id` y `CF-Access-Client-Secret`).
 
 Devuelve `404` si `ejercito` no es `Rojo` ni `Confederación`.
 
