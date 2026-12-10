@@ -6,8 +6,9 @@ tags:
   - entidad/guia
 ---
 
-Índice de las 10 reglas del sistema de generación.
+Índice de las 11 reglas del sistema de generación.
 
+- [Cadena de Mando](cadena_de_mando.md) — exportación de un personaje al esquema de Godot de Cadena de Mando
 - [Cuota de aspectos por rango](aspecto_cuota_por_rango.md) — cuántos aspectos se sortean según el rango del personaje
 - [Edad por defecto](edad_default.md) — rango de edad base
 - [Entrenamiento base por rango](entrenamiento_base_por_rango.md) — entrenamientos garantizados según rango

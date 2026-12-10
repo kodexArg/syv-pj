@@ -137,6 +137,36 @@ Internamente ejecuta las cuatro fases de generación procedural documentadas en 
 
 Devuelve la misma carga que `GET /personaje`: un efímero listo para ser canonizado con `POST /canonizar`.
 
+### 2.1. `GET /plantel`
+
+Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un ejército o los 32 de los dos. Devuelve cada personaje en el esquema que consume Godot, sin índices de Godot. La traducción de tags vive en [reglas/cadena_de_mando](resources/reglas/cadena_de_mando.md).
+
+**Parámetros:**
+
+- `ejercito` (opcional): `Rojo` o `Confederación`. Sin este parámetro devuelve los 32 personajes.
+- `semilla` (opcional, entero): fija todo el plantel. Cada personaje recibe su propia `semilla`, derivada de esta y de su `numero`.
+
+**Respuesta:** un arreglo de personajes ordenados por `numero`.
+
+```json
+{
+  "version": 1,
+  "semilla": 12345,
+  "identidad": { "numero": 17, "ejercito": "Confederación", "puesto": 1, "nombre": "Sargento" },
+  "cuerpo": { "sexo": "Chica", "plantilla": "eva" },
+  "piel": { "tono": 2 },
+  "rostro": "Del modelo",
+  "pelo": { "color": 3 },
+  "uniforme": { "cabeza": "Gorra", "hombros": "Sargento", "mano": "FAL" }
+}
+```
+
+- `identidad.numero`: Rojo ocupa 1–16 y Confederación 17–32. `identidad.puesto` es la posición dentro de su escuadra (1–16) y `identidad.nombre` es el nombre del puesto.
+- `identidad.slug` aparece solo en un personaje canonizado.
+- Un campo sin traducción en la tabla no aparece. El cliente lo completa de forma determinista con `semilla`.
+
+Devuelve `404` si `ejercito` no es `Rojo` ni `Confederación`.
+
 ---
 
 ## 3. Canonización
@@ -210,6 +240,7 @@ Sin parámetros. Sin efectos colaterales: `syv-pj` no persiste la patente en una
 | POST | `/personaje/{slug}/evento` | Registra un hito |
 | POST | `/canonizar` | Persiste un efímero como canonizado |
 | GET | `/generar` | Flujo completo de generación procedural |
+| GET | `/plantel` | Plantel de Cadena de Mando en el esquema de Godot |
 | GET | `/meta/{categoria}` | Catálogo de una categoría de tag |
 | GET | `/meta/facciones` | Facciones canónicas con lore |
 | GET | `/meta/rangos` | Rangos con tabla determinística de atributos |
