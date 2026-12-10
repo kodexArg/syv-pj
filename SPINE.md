@@ -170,7 +170,8 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
 (`faccion.fuerzas_armadas`) y la del Ejército Rojo (`faccion.ejercito_rojo`). Viven en
 `resources/escuadras/<faccion>.md`.
 
-- Cada puesto fija **rango**, **especialidad** y **vestidura**; el resto de la hoja se
+- La escuadra fija la **subfacción** `ejercito_regular` (Ejército Regular, la tropa de línea,
+  compartida por los dos ejércitos, probabilidad 0: nunca se sortea). Cada puesto fija **rango**, **especialidad** y **vestidura**; el resto de la hoja se
   sortea como siempre (campo provisto como entrada). Ver
   [docs/generacion-procedural.md](docs/generacion-procedural.md#generación-por-puesto-de-escuadra).
 - **Escalafón ≠ orden de mando.** El rango es el escalafón; el `orden` del puesto es la

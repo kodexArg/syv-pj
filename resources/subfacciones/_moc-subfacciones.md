@@ -6,7 +6,7 @@ tags:
   - entidad/guia
 ---
 
-Índice de las 11 subfacciones. Cada una pertenece a una facción padre.
+Índice de las 12 subfacciones. Cada una pertenece a una facción padre, salvo las compartidas, que declaran una lista.
 
 ## Iglesia Católica
 
@@ -24,5 +24,9 @@ tags:
 - [Dirección Nacional de Seguridad](direccion_nacional_de_seguridad.md) — facción padre: [fuerzas_armadas](../facciones/fuerzas_armadas.md)
 - [Unidad de Respuesta Táctica Urbana](rtu.md) — facción padre: [fuerzas_armadas](../facciones/fuerzas_armadas.md)
 - [Seguridad Urbana](seguridad_urbana.md) — facción padre: [fuerzas_armadas](../facciones/fuerzas_armadas.md)
+
+## Compartidas
+
+- [Ejército Regular](ejercito_regular.md) — facciones padre: [fuerzas_armadas](../facciones/fuerzas_armadas.md) y [ejercito_rojo](../facciones/ejercito_rojo.md); la fija la escuadra tipo, nunca se sortea
 
 Ver también: [MOC Facciones](../facciones/_moc-facciones.md) · [MOC Rangos](../rangos/_moc-rangos.md)

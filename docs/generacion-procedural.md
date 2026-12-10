@@ -83,7 +83,7 @@ Exactamente un tag `faccion/*`. Las facciones disponibles no se fijan en este fl
 
 ### 1.2. Subfacción
 
-Al menos un tag `subfaccion/*`, y puede tener varios. Se sortean entre las subfacciones **compatibles con la facción** de §1.1 que la documentación defina (cada subfacción declara su `faccion_padre` en el catálogo). La subfacción afina de qué tropa específica viene el combatiente, y más adelante sesga su formación y su equipo.
+Al menos un tag `subfaccion/*`, y puede tener varios. Se sortean entre las subfacciones **compatibles con la facción** de §1.1 que la documentación defina (cada subfacción declara su `faccion_padre` en el catálogo: una facción o una lista, si sirve a más de una). Una subfacción con `probabilidad: 0` nunca sale por sorteo: solo entra provista, como el **Ejército Regular** que fija cada escuadra tipo. La subfacción afina de qué tropa específica viene el combatiente, y más adelante sesga su formación y su equipo.
 
 ### 1.3. Rango
 
@@ -335,7 +335,7 @@ Una **escuadra tipo** es la plantilla de 16 puestos de una facción, en `resourc
 
 Cada puesto usa la primera vía especial del flujo, el **campo provisto como entrada**:
 
-- **Fase 1 queda fijada por el puesto**: facción, rango y especialidad. El mando sale del rango, como siempre.
+- **Fase 1 queda fijada por la escuadra y el puesto**: la escuadra fija la subfacción (`subfaccion: ejercito_regular`, la tropa de línea; no se sortea) y el puesto fija facción, rango y especialidad. Un puesto puede declarar su propia `subfaccion`. El mando sale del rango, como siempre.
 - **Fase 7 fija la vestidura**: las prendas de `fija` entran siempre, y cada eje (`cabeza`, `torso`, `cuello`) sortea una sola prenda con pesos en porcentaje. La escuadra reemplaza la cuota de vestidura de [equipo_cuota](../resources/reglas/equipo_cuota.md). El arma y el utilitario se sortean como siempre.
 - **Un puesto con `variantes` sortea antes el género** (Fase 2.1, con los pesos de [genero_pesos](../resources/reglas/genero_pesos.md)) y después fija la afiliación de la variante que corresponda. Así, el puesto 6 de la Confederación es un capellán o, si sale mujer, una Hermana de Batalla de la Inquisición. Una variante puede cambiar hasta la facción: la Hermana es `faccion.iglesia` aunque sirva en una escuadra de las Fuerzas Armadas.
 - **El resto de las fases corre igual**: identidad, atributos por rango, formación, aspectos, vínculos y prosa.

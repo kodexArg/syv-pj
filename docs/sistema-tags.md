@@ -195,7 +195,7 @@ equipo_arma.alcance:
 
 subfaccion/faccion_padre:
   obligatorio_si: categoria = subfaccion
-  tipo: tag faccion/*
+  tipo: tag faccion/* o lista de tags faccion/* (subfacción compartida, p. ej. ejercito_regular)
 ```
 
 ### 6.3. Campos opcionales
