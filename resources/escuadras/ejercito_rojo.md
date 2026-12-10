@@ -2,6 +2,7 @@
 title: Escuadra — Ejército Rojo
 slug: ejercito_rojo
 faccion: ejercito_rojo
+subfaccion: ejercito_regular
 tags: ["catalogo/escuadra", "faccion/ejercito_rojo"]
 vestidura_base:
   fija: [camuflaje_holgado]

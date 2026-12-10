@@ -212,7 +212,8 @@ const EQ_BY = (sub) => D.equipo.filter((e) => e.subcategoria === sub);
 const RG = D.reglas;
 const facName = (s) => FAC[s]?.nombre || SUB[s]?.nombre || s;
 const rangosDe = (f) => D.rangos[f] || [];
-const subsDe = (f) => D.subfacciones.filter((s) => s.faccion_padre === f);
+const padresDe = (s) => [].concat(s?.faccion_padre ?? []);
+const subsDe = (f) => D.subfacciones.filter((s) => padresDe(s).includes(f));
 const GENEROS = ["masculino", "femenino", "no_binario", "otro"];
 const GEN_LBL = { masculino: "Masculino", femenino: "Femenino", no_binario: "No binario", otro: "Otro" };
 const ATTR = ["cuerpo", "mente", "alma"];
@@ -284,7 +285,7 @@ function generate() {
   if (!L.faccion || !FAC[V.faccion]) V.faccion = wpick(rngFor("faccion"), D.facciones, (f) => f.probabilidad).slug;
   const subs = subsDe(V.faccion);
   if (!L.subfacciones) V.subfacciones = subs.length ? [wpick(rngFor("subfacciones"), subs, (s) => s.probabilidad).slug] : [];
-  else V.subfacciones = (V.subfacciones || []).filter((s) => SUB[s]?.faccion_padre === V.faccion);
+  else V.subfacciones = (V.subfacciones || []).filter((s) => padresDe(SUB[s]).includes(V.faccion));
   const rl = rangosDe(V.faccion);
   if (!L.rango || !rl.some((r) => r.slug === V.rango)) V.rango = rl.length ? wpick(rngFor("rango"), rl, (r) => r.probabilidad).slug : null;
   const R = rl.find((r) => r.slug === V.rango) || null;

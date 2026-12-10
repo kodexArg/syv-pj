@@ -2,6 +2,7 @@
 title: Escuadra — Fuerzas Armadas
 slug: fuerzas_armadas
 faccion: fuerzas_armadas
+subfaccion: ejercito_regular
 tags: ["catalogo/escuadra", "faccion/fuerzas_armadas"]
 vestidura_base:
   fija: [uniforme_linea, escarapela]
