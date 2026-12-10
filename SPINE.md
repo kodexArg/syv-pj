@@ -157,7 +157,7 @@ haga falta todavía ("dejar la cancha preparada", no llenarla).
 
 ## Generación procedural (universalizada desde el flujo de creación SyV)
 
-Fases: (1) identidad sorteada (nombre/género/edad de depósitos), (2) atributos
+Fases: (1) identidad sorteada (nombre/género/edad de depósitos; fenotipo por facción), (2) atributos
 **determinísticos por rango** desde tablas de configuración (cero azar en estadísticas),
 (3) tags sorteados ponderados desde catálogo, (4) prosa por LLM (se congela al
 canonizar), (5) relaciones sembradas. `(semilla, faccion, rango)` reproduce el mismo
@@ -178,9 +178,13 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
   (detrás del capellán) y tiene prohibido tomar decisiones importantes.
 - El orden de mando y la numeración de puestos son de la escuadra y del consumidor,
   **no de la hoja**: el esquema de la hoja no cambia.
-- La vestimenta es tag `equipo.vestidura.*`, como toda prenda. La paleta de piel, el
-  pelo y los índices de malla son del render de Cadena de Mando (`extras` si hace falta
-  persistirlos), no del catálogo.
+- La vestimenta es tag `equipo.vestidura.*`, como toda prenda. El **fenotipo** (tags
+  `ascendencia`, `piel`, `pelo`) sale del catálogo: la facción pondera la ascendencia y la
+  ascendencia pondera piel y pelo (`reglas/fenotipo_por_faccion`,
+  `reglas/fenotipo_ascendencias`). Es solo apariencia, sin efecto mecánico. Confederación:
+  latina y caucásica, más bien blanca, 20% rubios, negros como excepción (2%). Ejército
+  Rojo: más variado, tendencia caucásica, con negros. Los índices de malla siguen siendo
+  del render de Cadena de Mando.
 - **Confederación**: uniforme todo verde militar, escarapela moderna, azul como color
   de equipo, casco por norma. Excepciones: el criptógrafo de blanco (bermuda, gorra
   blanca) y el capellán de vestido negro (a veces alzacuello).

@@ -103,7 +103,7 @@ Esto es el **azar portable** del kit SyV aplicado al eje visual: la ausencia de 
 > [!NOTE]
 > **Raza / etnia es ascendencia visible, no dato de juego**
 >
-> Coherente con el mapa étnico del lore (apellidos mapuche —Painemal, Curiñanco, Antieco, Coñuecar—, Shipibo-Conibo, sincretismo afro-umbanda). Se escribe como rasgo visual dentro de `rostro` ("pómulos altos de ascendencia mapuche"), agnóstico al generador; no modifica ninguna mecánica.
+> La ascendencia, el tono de piel y el color de pelo ya viven como tags (`ascendencia/*`, `piel/*`, `pelo/*`, ver [generacion-procedural.md §2.5](generacion-procedural.md#25-fenotipo--ascendencia-piel-y-pelo)); la prosa los lee, no los repite. > Coherente con el mapa étnico del lore (apellidos mapuche —Painemal, Curiñanco, Antieco, Coñuecar—, Shipibo-Conibo, sincretismo afro-umbanda). Se escribe como rasgo visual dentro de `rostro` ("pómulos altos de ascendencia mapuche"), agnóstico al generador; no modifica ninguna mecánica.
 
 ---
 

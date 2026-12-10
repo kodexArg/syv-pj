@@ -98,6 +98,9 @@ Las categorías curadas a la fecha. La tabla es **ilustrativa, no exhaustiva**: 
 | `aspecto` | Identidad mecánicamente activa. Ver [contratos](contratos.md). |
 | `habilidad` | Habilitador de tirada contra atributo dominante. Ver [contratos](contratos.md). |
 | `entrenamiento` | Adiestramiento o formación recibida (militar, sanitaria, técnica). |
+| `ascendencia` | Ascendencia visible (`caucasica`, `latina`, `negra`). Solo apariencia: sin efecto mecánico. Exactamente una o ninguna. |
+| `piel` | Tono de piel (`muy_clara` … `muy_oscura`), derivado de la ascendencia. Solo apariencia. |
+| `pelo` | Color de pelo natural (`rubio`, `castano`, `negro`…), derivado de la ascendencia. Solo apariencia. |
 | `efecto` | Bloque estructurado referenciable por otros tags. |
 | `equipo` | Equipo cargado. Subcategorías: `arma`, `utilitario`, `vestidura`. |
 | `especialidad` | Especialidad táctica (lo que *hace*: fusilero, médico, inquisidor…). Subcategorías: `oficio`, `jerarquia`, `narrativo`, `combate`. La vocación de pertenencia la da el `rango`. |
