@@ -44,43 +44,56 @@ telas:
 pelo_colores:
 - indice: 0
   slug: negro
+  nombre: Negro
   color: '#1c1612'
 - indice: 1
   slug: castano_oscuro
+  nombre: Castaño oscuro
   color: '#3b2a1e'
 - indice: 2
   slug: castano
+  nombre: Castaño
   color: '#6b4a2f'
 - indice: 3
   slug: castano_claro
+  nombre: Castaño claro
   color: '#a7774a'
 - indice: 4
   slug: rubio
+  nombre: Rubio
   color: '#d9b77c'
 - indice: 5
   slug: canoso
+  nombre: Canoso
   color: '#8a8a8a'
 - indice: 6
   slug: pelirrojo
+  nombre: Pelirrojo
   color: '#8e3b1f'
 pieles:
 - indice: 0
   slug: muy_clara
+  nombre: Muy clara
   color: '#f1d3b8'
 - indice: 1
   slug: clara
+  nombre: Clara
   color: '#e0b48f'
 - indice: 2
   slug: oliva
+  nombre: Oliva
   color: '#c68a62'
 - indice: 3
   slug: triguena
+  nombre: Trigueña
   color: '#9a6342'
 - indice: 4
   slug: morena
+  nombre: Morena
   color: '#6b4129'
 - indice: 5
   slug: oscura
+  nombre: Oscura
   color: '#43281a'
 pelo_pesos:
   Chica: &id001

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- group: nombres-fenotipo
+  priority: low
+  changes:
+    - feat(resources/reglas): cada ascendencia de `fenotipo_ascendencias` lleva su `nombre` (Caucásica, Latina, Negra), en femenino porque concuerda con «ascendencia»
+    - feat(resources/uniforme): `pelo_colores` y `pieles` llevan `nombre` como ya lo tenían las `telas` (Castaño oscuro, Trigueña…); creador regenerado
 - group: pieles-ssot
   priority: medium
   changes:
