@@ -46,7 +46,7 @@ puestos:
 - orden: 12
   cantidad: 5
   nombre: Patriota
-  rango: piquetero
+  rango: patriota
   especialidad: null
 ---
 
