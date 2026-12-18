@@ -5,7 +5,10 @@ One-shot, deterministic migration: after it runs, `resources/uniforme/` is the s
 source of truth and the game regenerates its GDScript from it. Kept so the mapping
 GDScript -> YAML stays auditable (and testable: `test_uniforme_desde_godot.py`).
 
-Usage: uv run --with pyyaml python _tools/uniforme_desde_godot.py <cadena-de-mando repo>
+Historical: the game now generates its GDScript from `resources/uniforme/`, so this importer
+no longer runs against current Godot sources. Edit the YAML directly.
+
+Usage (as it ran): uv run --with pyyaml python _tools/uniforme_desde_godot.py <cadena-de-mando repo>
 """
 
 from __future__ import annotations

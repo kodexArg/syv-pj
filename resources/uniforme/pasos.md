@@ -63,6 +63,25 @@ pelo_colores:
 - indice: 6
   slug: pelirrojo
   color: '#8e3b1f'
+pieles:
+- indice: 0
+  slug: muy_clara
+  color: '#f1d3b8'
+- indice: 1
+  slug: clara
+  color: '#e0b48f'
+- indice: 2
+  slug: oliva
+  color: '#c68a62'
+- indice: 3
+  slug: triguena
+  color: '#9a6342'
+- indice: 4
+  slug: morena
+  color: '#6b4129'
+- indice: 5
+  slug: oscura
+  color: '#43281a'
 pelo_pesos:
   Chica: &id001
     Pelado: 8
@@ -390,6 +409,6 @@ Fuente única de las reglas de uniforme de **Cadena de Mando**. La API (`syv-pj-
 - **Todo en 0**: cae en la primera opción con pieza (fuera de `sin_pieza`).
 - **`lista`** sortea cada opción por separado, con su peso como porcentaje.
 - **`por_puesto`** toma `insignia_por_puesto`, con `defecto` si el puesto no figura.
-- **Telas y color de pelo** son índices de Godot; `telas` y `pelo_colores` les dan nombre y color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el tag `pelo.*` de la hoja. La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.
+- **Telas, color de pelo y piel** son índices de Godot; `telas`, `pelo_colores` y `pieles` les dan nombre y color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el tag `pelo.*` de la hoja. `pieles` copia los 6 tonos de Godot en su orden; el sorteo de piel sigue siendo del juego y el tag `piel.*` se traduce con `piel_tono` de [reglas/cadena_de_mando](../reglas/cadena_de_mando.md) (`muy_oscura` también es 5). La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.
 
 Fuera del uniforme: `piel`, `pelo` (color) y el sexo salen del fenotipo de la hoja; `rostro` y `equipo` son del render del juego.
