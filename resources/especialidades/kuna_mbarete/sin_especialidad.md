@@ -2,7 +2,7 @@
 slug: sin_especialidad
 nombre: Sin especialidad
 probabilidad: 8
-tags: ["especialidad/sin-especialidad", "pool/kuna_mbarete"]
+tags: ["especialidad/sin_especialidad", "pool/kuna_mbarete"]
 ---
 Sin especialidad táctica; cumple las funciones base de su rango.
 

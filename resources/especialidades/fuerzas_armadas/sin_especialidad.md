@@ -2,7 +2,7 @@
 slug: sin_especialidad
 nombre: Sin especialidad
 probabilidad: 6
-tags: ["especialidad/sin-especialidad", "pool/fuerzas_armadas"]
+tags: ["especialidad/sin_especialidad", "pool/fuerzas_armadas"]
 ---
 Sin especialidad táctica; cumple las funciones base de su rango.
 

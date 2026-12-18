@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- group: tags-especialidad
+  priority: low
+  changes:
+    - fix(resources/especialidades): el tag de cada especialidad usa el mismo criterio que su slug (guion bajo): 7 especialidades (interprete_tecnico, contrabandista_maestro, explorador_arqueologico, guardiana_sagrada, chaman_pantano, exorcista_medico, sacerdotisa_orixa) y las 27 `sin_especialidad` (`especialidad/sin_especialidad`)
 - group: meta-nombres
   priority: medium
   changes:
