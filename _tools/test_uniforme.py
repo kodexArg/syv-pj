@@ -67,6 +67,7 @@ def test_army_profiles_name_existing_steps_and_options():
 def test_cloth_and_hair_indices_are_named():
     assert [t["indice"] for t in PASOS["telas"]] == list(range(len(PASOS["telas"])))
     assert [c["indice"] for c in PASOS["pelo_colores"]] == list(range(len(PASOS["pelo_colores"])))
-    for entry in PASOS["telas"] + PASOS["pelo_colores"]:
+    assert [p["indice"] for p in PASOS["pieles"]] == list(range(6))
+    for entry in PASOS["telas"] + PASOS["pelo_colores"] + PASOS["pieles"]:
         assert len(entry["color"]) == 7 and entry["color"].startswith("#")
     assert {"negro", "castano", "castano_claro", "rubio", "pelirrojo"} <= {c["slug"] for c in PASOS["pelo_colores"]}

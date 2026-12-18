@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- group: pieles-paletas
+  priority: medium
+  changes:
+    - feat(resources/uniforme): `pieles` en `pasos.md`, los 6 tonos de Godot (`PIELES` de `constantes-figura.gd`) en su orden, con slug del tag `piel.*` y color hex
+    - feat(API.md): `GET /meta/uniforme/paletas` devuelve `{telas, pelo_colores, pieles}` como `[{indice, slug, color}]`; las paletas entran en `R` de la huella
+    - docs(_tools): el importador desde Godot queda como histórico; el YAML se edita directo
 - group: huella
   priority: medium
   changes:

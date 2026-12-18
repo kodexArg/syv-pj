@@ -34,6 +34,7 @@ Para sub-categorías: `GET /meta/equipo/arma`, `GET /meta/especialidad/oficio`, 
 - `GET /meta/rangos` — rangos con tabla determinística de atributos por facción (ver §4.2).
 - `GET /meta/tipos_hito` — enumeración sugerida de tipos de hito; catálogo abierto (ver §4.3).
 - `GET /meta/encuentro/nuevo` — generador de patente de encuentro, no un catálogo (ver §5.1).
+- `GET /meta/uniforme/paletas` — paletas de color de Cadena de Mando, leídas de [uniforme](resources/uniforme/pasos.md) (ver §4.5).
 
 ---
 
@@ -282,7 +283,7 @@ Así el gestor muestra la hoja y la canoniza con `POST /canonizar` sin traducir 
 
 **Huella.** Cada respuesta de `/plantel` lleva `huella` arriba y en cada entrada de `personajes`, en los dos formatos. Sirve para que un cliente guarde una copia cocinada y la rehaga solo si algo cambió:
 
-- `R` es el sha256 del contenido de las reglas que alimentan el aspecto y el plantel: los archivos de [uniforme](resources/uniforme/pasos.md) y [reglas/cadena_de_mando](resources/reglas/cadena_de_mando.md), por nombre. No se expone.
+- `R` es el sha256 del contenido de las reglas que alimentan el aspecto y el plantel: los archivos de [uniforme](resources/uniforme/pasos.md) (incluidas las paletas de telas, pelo y piel) y [reglas/cadena_de_mando](resources/reglas/cadena_de_mando.md), por nombre. No se expone.
 - La `huella` de una entrada es el sha256, en hexadecimal, de `canon({"reglas": R, "personaje": <la entrada tal como se sirve, sin huella>})`. En `formato=hoja` la entrada es la ficha, con su `aspecto`.
 - La `huella` de arriba es el sha256 de `canon({"reglas": R, "huellas": [<huellas de las entradas, en orden de numero>]})`.
 - `canon` es JSON en UTF-8, con las claves ordenadas, separadores `,` y `:` sin espacios y sin escapar lo que no es ASCII.
@@ -338,6 +339,20 @@ Devuelve la enumeración sugerida de tipos de hito. Lista abierta — el servido
 
 Ver convención genérica al inicio de este documento. Devuelve las entradas de `tag_catalogo` para esa categoría.
 
+
+### 4.5. `GET /meta/uniforme/paletas`
+
+Devuelve las paletas de color de Cadena de Mando, tal como están en [uniforme](resources/uniforme/pasos.md): los índices que usan `aspecto`, `barraca_syv_pj` y el juego, con su nombre y su color. Solo lectura, sin parámetros.
+
+```json
+{
+  "telas": [ { "indice": 0, "slug": "verde_oliva", "color": "#5a5f3a" } ],
+  "pelo_colores": [ { "indice": 6, "slug": "pelirrojo", "color": "#8e3b1f" } ],
+  "pieles": [ { "indice": 0, "slug": "muy_clara", "color": "#f1d3b8" } ]
+}
+```
+
+Cada lista va ordenada por `indice`, con todas sus entradas. `slug` es el nombre estable (en `pieles` y `pelo_colores`, el del tag `piel.*` o `pelo.*`); `color` es `#rrggbb`.
 ---
 
 ## 5. Encuentro (entidad implícita)
@@ -428,5 +443,6 @@ Congela la escuadra: fija `metadatos.canonizado_en` y devuelve la escuadra. Las 
 | GET | `/meta/rangos` | Rangos con tabla determinística de atributos |
 | GET | `/meta/tipos_hito` | Enumeración sugerida de tipos de hito |
 | GET | `/meta/encuentro/nuevo` | Genera patente de encuentro |
+| GET | `/meta/uniforme/paletas` | Paletas de color de Cadena de Mando (telas, pelo, piel) |
 
 Catálogo completo de casos de uso en [docs/casos-de-uso.md](docs/casos-de-uso.md).
