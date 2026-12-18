@@ -12,14 +12,14 @@ valor:
     masculino: { sexo: Chico, plantilla: peron }
   rostro: Del modelo
   piel_tono: { muy_clara: 0, clara: 1, oliva: 2, triguena: 3, morena: 4, oscura: 5, muy_oscura: 5 }
-  pelo_color: { negro: 0, castano: 2, castano_claro: 3, rubio: 4 }
   mano: { fusil: FAL, fusil_recluta: FAL }
 ---
 Tabla de exportación al esquema de personaje de **Cadena de Mando** (`GET /plantel`, ver [API.md §2.1](../../API.md)). Traduce la hoja de `syv-pj` al vocabulario de Godot. La respuesta lleva `version` y `contrato` arriba y los personajes en `personajes`.
 
 - **`ejercitos`**: los dos ejércitos del juego. Numeran las identidades: Rojo ocupa 1–16 y Confederación 17–32, en el orden de los puestos de su escuadra. `slug` es la clave de `GET /ejercitos`.
 - **`sexo`**: el plantel solo sortea los géneros de esta tabla, con los pesos de [genero_pesos](genero_pesos.md).
-- **`piel_tono`** y **`pelo_color`**: escala `0..5` de Godot, de claro a oscuro. `pelo_color` usa la paleta negro 0, castaño oscuro 1, castaño 2, castaño claro 3, rubio 4 y canoso 5.
+- **`piel_tono`**: escala `0..5` de Godot, de claro a oscuro.
+- **Color de pelo**: el tag `pelo.*` se traduce con `pelo_colores` de [uniforme](../uniforme/pasos.md): negro 0, castaño oscuro 1, castaño 2, castaño claro 3, rubio 4, canoso 5 y pelirrojo 6.
 - **`uniforme`**: sale de los tags `uniforme.<paso>.<slug>` de la hoja, traducidos de vuelta al valor de Godot con las reglas de [uniforme](../uniforme/pasos.md). Va completo, para que el juego lo aplique sin volver a sortear. `pelo.peinado` sale del paso `peinado`.
 - **`mano`** sale del arma.
 - **Puesto**: el número sale de la escuadra canonizada del ejército (`numero = desde + orden − 1`) o, sin escuadra, del tag `cadena_de_mando.{numero}` de la hoja.
