@@ -4,22 +4,15 @@ slug: fuerzas_armadas
 faccion: fuerzas_armadas
 subfaccion: ejercito_regular
 tags: ["catalogo/escuadra", "faccion/fuerzas_armadas"]
-vestidura_base:
-  fija: [uniforme_linea, escarapela]
-  cabeza: { casco: 80, boina: 10, nada: 10 }
 puestos:
 - orden: 1
   nombre: Sargento
   rango: sargento
   especialidad: especialidad/combate/lider
-  vestidura:
-    cabeza: { gorra: 100 }
 - orden: 2
   nombre: Cabo Primero
   rango: cabo_primero
   especialidad: especialidad/combate/fusilero
-  vestidura:
-    cabeza: { gorra: 50, boina: 50 }
 - orden: 3
   nombre: Cabo Apuntador
   rango: cabo
@@ -36,10 +29,6 @@ puestos:
   nombre: Capellán
   rango: capellan
   especialidad: especialidad/oficio/capellan
-  vestidura:
-    fija: [vestido_clerical]
-    cabeza: { nada: 100 }
-    cuello: { alzacuello: 50, nada: 50 }
   variantes:
   - si: { genero: femenino }
     nombre: Hermana de Batalla
@@ -47,16 +36,10 @@ puestos:
     subfaccion: inquisicion
     rango: hermano
     especialidad: especialidad/combate/hermana_de_batalla
-    vestidura:
-      fija: [calza_blanca, polera_negra, habito_negro]
-      cabeza: { nada: 100 }
 - orden: 7
   nombre: Oficial Criptógrafo
   rango: oficial_criptografo
   especialidad: especialidad/oficio/criptografo
-  vestidura:
-    fija: [uniforme_blanco]
-    cabeza: { gorra_blanca: 100 }
 - orden: 8
   cantidad: 2
   nombre: Soldado Confederado
