@@ -2,7 +2,7 @@
 tags: ["catalogo/rangos", "rangos/ejercito_rojo", "faccion/ejercito_rojo"]
 rangos:
 - slug: piquetero
-  nombre: Piquetero
+  nombre: Patriota
   faccion: ejercito_rojo
   probabilidad: 34
   atributos_base:

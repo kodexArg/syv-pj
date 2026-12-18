@@ -10,7 +10,7 @@ tags:
 
 - [Rangos — Arpistas](arpistas.md) (Contacto · Agente · Célula)
 - [Rangos — Canales Ocultos](canales_ocultos.md) (Informante · Corredor)
-- [Rangos — Ejército Rojo](ejercito_rojo.md) (Piquetero · Soldado Revolucionario · Técnico Voluntario · Cabo · Comisario del Partido · Líder Revolucionario)
+- [Rangos — Ejército Rojo](ejercito_rojo.md) (Patriota · Soldado Revolucionario · Técnico Voluntario · Cabo · Comisario del Partido · Líder Revolucionario)
 - [Rangos — Fuerzas Armadas](fuerzas_armadas.md) (Recluta · Soldado · Cabo · Cabo Primero · Sargento · Oficial Criptógrafo · Capellán · Teniente · Coronel)
 - [Rangos — Gremio de Comercio](gremio_de_comercio.md) (Aprendiz · Mercader · Socio · Magnate)
 - [Rangos — Gremio de Pescadores](gremio_de_pescadores.md) (Grumete · Marinero · Capitán)

@@ -6,6 +6,11 @@
   priority: medium
   changes:
     - docs(resources/uniforme): `pieles` es la fuente de los tonos de piel; el juego genera `PIELES` desde acá, como `telas` y `pelo_colores`
+- group: nombres-fusilero-patriota
+  priority: low
+  changes:
+    - refactor(resources/escuadras): el puesto 8 de `fuerzas_armadas` pasa de «Soldado Confederado» a «Fusilero» y el puesto de `ejercito_rojo` de «Piquetero» a «Patriota»; slugs y rangos sin cambios
+    - refactor(resources/rangos): el rango `piquetero` se nombra «Patriota» (el slug se conserva para no romper hojas canonizadas ni el juego); creador regenerado
 - group: pieles-paletas
   priority: medium
   changes:
