@@ -45,7 +45,7 @@ puestos:
   especialidad: especialidad/combate/puntero
 - orden: 12
   cantidad: 5
-  nombre: Piquetero
+  nombre: Patriota
   rango: piquetero
   especialidad: null
 ---
