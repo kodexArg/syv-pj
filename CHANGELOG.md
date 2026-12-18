@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- group: pelirrojo
+  priority: medium
+  changes:
+    - feat(resources/uniforme): `pelo_colores` suma pelirrojo (índice 6, `#8e3b1f`); `telas` y `pelo_colores` llevan su `color` hex, para que el juego genere sus paletas desde el SSOT
+    - refactor(reglas/cadena_de_mando): sin tabla `pelo_color` a mano; el tag `pelo.*` se traduce con `pelo_colores`
 - group: facetas-aspecto
   priority: high
   changes:

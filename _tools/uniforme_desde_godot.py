@@ -31,6 +31,8 @@ TELAS = [
     ("blanco", "Blanco"),
 ]
 PELO_COLORES = ["negro", "castano_oscuro", "castano", "castano_claro", "rubio", "canoso"]
+# Colors syv-pj needs that Godot did not have at import time (index, slug, hex).
+PELO_EXTRA = [(6, "pelirrojo", "#8e3b1f")]
 # Steps whose value comes from elsewhere in syv-pj or only feeds Godot's render.
 # Which Godot post profile a sheet wears, by its tags (first match wins; else "Soldado").
 # Mirrors the squad posts: a person carries the uniform of the post their rank/specialty fills.
@@ -96,6 +98,7 @@ def importar(game: Path) -> dict[str, dict]:
         names[n] = _eval(_const_block(aspecto, n), names)
     for n in ("PEINADOS", "PESOS", "COLORES"):
         names[n] = _eval(_const_block(pelo, n), names)
+    telas_hex = _eval(_const_block(aspecto, "TELAS"), names)
     names["LUGARES"] = []
     for n in ("PUESTOS", "PUESTO_POR_NUMERO", "INSIGNIA_POR_PUESTO", "EJERCITOS"):
         names[n] = _eval(_const_block(aspecto, n), names)
@@ -115,8 +118,13 @@ def importar(game: Path) -> dict[str, dict]:
             "title": "Uniforme — pasos del sorteo",
             "tags": ["regla", "regla/uniforme"],
             "clave": "uniforme_pasos",
-            "telas": [{"indice": i, "slug": s, "nombre": n} for i, (s, n) in enumerate(TELAS)],
-            "pelo_colores": [{"indice": i, "slug": s} for i, s in enumerate(PELO_COLORES)],
+            "telas": [
+                {"indice": i, "slug": s, "nombre": n, "color": f"#{telas_hex[i]}"} for i, (s, n) in enumerate(TELAS)
+            ],
+            "pelo_colores": [
+                {"indice": i, "slug": s, "color": f"#{names['COLORES'][i]}"} for i, s in enumerate(PELO_COLORES)
+            ]
+            + [{"indice": i, "slug": s, "color": c} for i, s, c in PELO_EXTRA],
             "pelo_pesos": names["PESOS"],
             "insignia_por_puesto": names["INSIGNIA_POR_PUESTO"],
             "puestos_genericos": names["PUESTOS"],
@@ -158,8 +166,9 @@ CUERPOS = {
         "- **Todo en 0**: cae en la primera opción con pieza (fuera de `sin_pieza`).\n"
         "- **`lista`** sortea cada opción por separado, con su peso como porcentaje.\n"
         "- **`por_puesto`** toma `insignia_por_puesto`, con `defecto` si el puesto no figura.\n"
-        "- **Telas y color de pelo** son índices de Godot; `telas` y `pelo_colores` les dan nombre. "
-        "La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.\n\n"
+        "- **Telas y color de pelo** son índices de Godot; `telas` y `pelo_colores` les dan nombre y "
+        "color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el "
+        "tag `pelo.*` de la hoja. La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.\n\n"
         "Fuera del uniforme: `piel`, `pelo` (color) y el sexo salen del fenotipo de la hoja; "
         "`rostro` y `equipo` son del render del juego.\n"
     ),

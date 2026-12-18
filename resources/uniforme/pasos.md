@@ -8,43 +8,61 @@ telas:
 - indice: 0
   slug: verde_oliva
   nombre: Verde oliva
+  color: '#5a5f3a'
 - indice: 1
   slug: negro
   nombre: Negro
+  color: '#26262a'
 - indice: 2
   slug: caqui
   nombre: Caqui
+  color: '#a89674'
 - indice: 3
   slug: marron
   nombre: Marrón
+  color: '#7a5c3e'
 - indice: 4
   slug: mostaza
   nombre: Mostaza
+  color: '#a07a45'
 - indice: 5
   slug: gris_verdoso
   nombre: Gris verdoso
+  color: '#6b7060'
 - indice: 6
   slug: gris
   nombre: Gris
+  color: '#6e7075'
 - indice: 7
   slug: azul_marino
   nombre: Azul marino
+  color: '#1f2a44'
 - indice: 8
   slug: blanco
   nombre: Blanco
+  color: '#edede6'
 pelo_colores:
 - indice: 0
   slug: negro
+  color: '#1c1612'
 - indice: 1
   slug: castano_oscuro
+  color: '#3b2a1e'
 - indice: 2
   slug: castano
+  color: '#6b4a2f'
 - indice: 3
   slug: castano_claro
+  color: '#a7774a'
 - indice: 4
   slug: rubio
+  color: '#d9b77c'
 - indice: 5
   slug: canoso
+  color: '#8a8a8a'
+- indice: 6
+  slug: pelirrojo
+  color: '#8e3b1f'
 pelo_pesos:
   Chica: &id001
     Pelado: 8
@@ -372,6 +390,6 @@ Fuente única de las reglas de uniforme de **Cadena de Mando**. La API (`syv-pj-
 - **Todo en 0**: cae en la primera opción con pieza (fuera de `sin_pieza`).
 - **`lista`** sortea cada opción por separado, con su peso como porcentaje.
 - **`por_puesto`** toma `insignia_por_puesto`, con `defecto` si el puesto no figura.
-- **Telas y color de pelo** son índices de Godot; `telas` y `pelo_colores` les dan nombre. La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.
+- **Telas y color de pelo** son índices de Godot; `telas` y `pelo_colores` les dan nombre y color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el tag `pelo.*` de la hoja. La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.
 
 Fuera del uniforme: `piel`, `pelo` (color) y el sexo salen del fenotipo de la hoja; `rostro` y `equipo` son del render del juego.
