@@ -18,7 +18,7 @@ Tabla de exportación al esquema de personaje de **Cadena de Mando** (`GET /plan
 
 - **`ejercitos`**: los dos ejércitos del juego. Numeran las identidades: Rojo ocupa 1–16 y Confederación 17–32, en el orden de los puestos de su escuadra. `slug` es la clave de `GET /ejercitos`.
 - **`sexo`**: el plantel solo sortea los géneros de esta tabla, con los pesos de [genero_pesos](genero_pesos.md).
-- **`piel_tono`**: escala `0..5` de Godot, de claro a oscuro.
+- **`piel_tono`**: el índice de `pieles` de [uniforme](../uniforme/pasos.md), de claro a oscuro.
 - **Color de pelo**: el tag `pelo.*` se traduce con `pelo_colores` de [uniforme](../uniforme/pasos.md): negro 0, castaño oscuro 1, castaño 2, castaño claro 3, rubio 4, canoso 5 y pelirrojo 6.
 - **`uniforme`**: sale de los tags `uniforme.<paso>.<slug>` de la hoja, traducidos de vuelta al valor de Godot con las reglas de [uniforme](../uniforme/pasos.md). Va completo, para que el juego lo aplique sin volver a sortear. `pelo.peinado` sale del paso `peinado`.
 - **`mano`** sale del arma.

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- group: pieles-ssot
+  priority: medium
+  changes:
+    - docs(resources/uniforme): `pieles` es la fuente de los tonos de piel; el juego genera `PIELES` desde acá, como `telas` y `pelo_colores`
 - group: nombres-fusilero-patriota
   priority: low
   changes:
