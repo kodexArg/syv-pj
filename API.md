@@ -270,7 +270,7 @@ Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un e
 
 Devuelve `404` si `ejercito` no es `Rojo` ni `Confederación`, y `422` si `formato` no es `barraca` ni `hoja`.
 
-**Hoja de un puesto.** Con `formato=hoja` la respuesta es `{ "version": 1, "contrato": "hoja", "personajes": [<personaje>] }`, ordenada por `numero`. Cada hoja porta:
+**Hoja de un puesto.** Con `formato=hoja` la respuesta es `{ "version": 1, "contrato": "hoja", "huella": "…", "personajes": [<personaje>] }`, ordenada por `numero`. Cada hoja porta:
 
 - el tag `cadena_de_mando.{numero}`, que la ubica en el plantel;
 - su uniforme como tags `uniforme.{paso}.{slug}`, sorteado con las reglas de Cadena de Mando (en lugar de `equipo.vestidura.*`);
@@ -279,6 +279,19 @@ Devuelve `404` si `ejercito` no es `Rojo` ni `Confederación`, y `422` si `forma
 Así el gestor muestra la hoja y la canoniza con `POST /canonizar` sin traducir nada. La traducción a `barraca_syv_pj` sale solo de la hoja: el plantel generado y el canonizado exportan igual.
 
 **Plantel canonizado.** `GET /plantel?canonizado=1` sale, por ejército, de su **escuadra canonizada más reciente** (§6): cada puesto con personaje da `numero = desde + orden − 1`, e `identidad.nombre` es el nombre del puesto. Un ejército sin escuadra canonizada cae a los canonizados que portan `cadena_de_mando.{numero}`; si varios portan el mismo número, gana el de `canonizado_en` más reciente (ver [MODEL.md §6](MODEL.md#6-invariantes-globales)). Es lo que lee el juego al arrancar un mapa; `GET /personaje/{slug}` le da la ficha completa de cada carta.
+
+**Huella.** Cada respuesta de `/plantel` lleva `huella` arriba y en cada entrada de `personajes`, en los dos formatos. Sirve para que un cliente guarde una copia cocinada y la rehaga solo si algo cambió:
+
+- `R` es el sha256 del contenido de las reglas que alimentan el aspecto y el plantel: los archivos de [uniforme](resources/uniforme/pasos.md) y [reglas/cadena_de_mando](resources/reglas/cadena_de_mando.md), por nombre. No se expone.
+- La `huella` de una entrada es el sha256, en hexadecimal, de `canon({"reglas": R, "personaje": <la entrada tal como se sirve, sin huella>})`. En `formato=hoja` la entrada es la ficha, con su `aspecto`.
+- La `huella` de arriba es el sha256 de `canon({"reglas": R, "huellas": [<huellas de las entradas, en orden de numero>]})`.
+- `canon` es JSON en UTF-8, con las claves ordenadas, separadores `,` y `:` sin espacios y sin escapar lo que no es ASCII.
+
+Cambia si cambia cualquier dato servido (aunque `metadatos.ultima_actualizacion` no cambie, como cuando cambia el aspecto por una regla) o el contenido de esas reglas. Un puesto vacante no aparece, y su falta también cambia la `huella` del plantel. Ejemplo:
+
+```json
+{ "version": 1, "contrato": "hoja", "huella": "9f2c…", "personajes": [ { "identidad": { "slug": "K9F2H3M4" }, "aspecto": { "cabeza": "Boina" }, "huella": "3ab1…" } ] }
+```
 
 ---
 
