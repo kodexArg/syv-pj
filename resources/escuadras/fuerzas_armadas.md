@@ -42,7 +42,7 @@ puestos:
   especialidad: especialidad/oficio/criptografo
 - orden: 8
   cantidad: 2
-  nombre: Soldado Confederado
+  nombre: Fusilero
   rango: soldado_linea
   especialidad: especialidad/combate/fusilero
 - orden: 10
