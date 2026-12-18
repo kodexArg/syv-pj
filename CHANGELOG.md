@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- group: huella
+  priority: medium
+  changes:
+    - feat(API.md): `huella` (sha256 canónico) en cada entrada de `/plantel` y del plantel completo, que cambia con los datos servidos o con las reglas de uniforme y de Cadena de Mando
 - group: pelirrojo
   priority: medium
   changes:
