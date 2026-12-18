@@ -9,8 +9,8 @@
 - group: nombres-fusilero-patriota
   priority: low
   changes:
-    - refactor(resources/escuadras): el puesto 8 de `fuerzas_armadas` pasa de «Soldado Confederado» a «Fusilero» y el puesto de `ejercito_rojo` de «Piquetero» a «Patriota»; slugs y rangos sin cambios
-    - refactor(resources/rangos): el rango `piquetero` se nombra «Patriota» (el slug se conserva para no romper hojas canonizadas ni el juego); creador regenerado
+    - refactor(resources/escuadras): el puesto 8 de `fuerzas_armadas` pasa de «Soldado Confederado» a «Fusilero» y el rango del puesto 12 de `ejercito_rojo` pasa a «Patriota»
+    - refactor(resources/rangos): el rango de entrada del Ejército Rojo es `patriota` («Patriota»), en slug, nombre y tag `rango/patriota`; creador regenerado
 - group: pieles-paletas
   priority: medium
   changes:
