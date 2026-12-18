@@ -104,6 +104,7 @@ Las categorías curadas a la fecha. La tabla es **ilustrativa, no exhaustiva**: 
 | `efecto` | Bloque estructurado referenciable por otros tags. |
 | `equipo` | Equipo cargado. Subcategorías: `arma`, `utilitario`, `vestidura`. |
 | `especialidad` | Especialidad táctica (lo que *hace*: fusilero, médico, inquisidor…). Subcategorías: `oficio`, `jerarquia`, `narrativo`, `combate`. La vocación de pertenencia la da el `rango`. |
+| `cadena_de_mando` | Puesto que ocupa el personaje en el plantel de Cadena de Mando, en forma plana `cadena_de_mando.{numero}` (`1`–`32`). El número ya dice el ejército y el puesto (ver [reglas/cadena_de_mando](../resources/reglas/cadena_de_mando.md)). Exactamente uno o ninguno. |
 | `lealtad` | Lealtad vigente. Apunta a cualquier entidad (facción, subfacción, grupo, religión, personaje…). Ver [§4 — Categoría relacional: `lealtad`](#4--categoría-relacional-lealtad). |
 | `aliado` | Vínculo de alianza vigente. Apunta a personaje, facción, subfacción o grupo. Ver [§5 — Categorías relacionales: `aliado` y `nemesis`](#5--categorías-relacionales-aliado-y-nemesis). |
 | `nemesis` | Enemistad vigente. Mismo destino que `aliado`, sin restricción de bando. Ver [§5 — Categorías relacionales: `aliado` y `nemesis`](#5--categorías-relacionales-aliado-y-nemesis). |

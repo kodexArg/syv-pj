@@ -56,7 +56,7 @@ Resource principal. Servido por `GET /personaje/{slug}`, mutado por `POST /perso
 > [!NOTE]
 > **`apariencia` es un objeto de tres párrafos, no una lista**
 >
-> `apariencia` = `{ rostro, figura, presencia }` (tres párrafos de prosa agnóstica). Reemplaza la vieja `apariencia: list<str>` de descriptores atómicos (derogada). Persistido; NO entra al índice invertido de tags. Ver [hoja-personaje > §2.5 — Apariencia: tres párrafos descriptivos](docs/hoja-personaje.md#25--apariencia-tres-párrafos-descriptivos) y `docs/apariencia.md`. **Pendiente de exponer en `API.md` + contrato Pydantic (downstream).** La migración lista→objeto se hace con script determinista + test (ver invariantes §4).
+> `apariencia` = `{ rostro, figura, presencia }` (tres párrafos de prosa agnóstica). Reemplaza la vieja `apariencia: list<str>` de descriptores atómicos (derogada). Persistido; NO entra al índice invertido de tags. Ver [hoja-personaje > §2.5 — Apariencia: tres párrafos descriptivos](docs/hoja-personaje.md#25--apariencia-tres-párrafos-descriptivos) y `docs/apariencia.md`. Se expone en `GET /personaje` y `GET /personaje/{slug}`; vale `null` mientras la prosa no la genere. La migración lista→objeto se hace con script determinista + test (ver invariantes §4).
 
 ### Campos derivados — computados al servir, no persistidos
 
@@ -123,7 +123,7 @@ Catálogo curado de tags. Servido por `GET /meta/{categoria}`. El catálogo se s
 
 **Índice operativo**: índice invertido `tag_full → set<personaje.slug>` reconstruido desde `personaje.tags[]`.
 
-**Categorías de referencia** (abiertas — enumeradas en [docs/sistema-tags.md](docs/sistema-tags.md)): `faccion`, `subfaccion`, `rango`, `mando`, `estado`, `salud`, `mental`, `rasgo`, `ventaja`, `destreza`, `efecto`, `equipo` (`.arma` / `.utilitario` / `.vestidura`), `especialidad` (`.oficio` / `.jerarquia` / `.narrativo` / `.combate`), y las relacionales `lealtad`, `aliado`, `nemesis`.
+**Categorías de referencia** (abiertas — enumeradas en [docs/sistema-tags.md](docs/sistema-tags.md)): `faccion`, `subfaccion`, `rango`, `mando`, `estado`, `salud`, `mental`, `rasgo`, `ventaja`, `destreza`, `efecto`, `equipo` (`.arma` / `.utilitario` / `.vestidura`), `especialidad` (`.oficio` / `.jerarquia` / `.narrativo` / `.combate`), `cadena_de_mando` (puesto en el plantel, ver §4), y las relacionales `lealtad`, `aliado`, `nemesis`.
 
 ---
 
@@ -160,6 +160,7 @@ Servido por `GET /meta/facciones`. Catálogo abierto, referenciado por la tabla 
 - **`historial[]` es de solo añadir.** No hay reversión de hito.
 - **Efímeros no se persisten.** Un personaje generado pero no canonizado nunca toca la base de datos.
 - **Canonización es idempotente con semilla.** La tupla `(semilla, faccion, rango)` actúa como clave única; reintentos no crean duplicados. Sin semilla, cada `POST /canonizar` genera un personaje nuevo.
+- **Un puesto de Cadena de Mando tiene un solo titular.** El tag `cadena_de_mando.{numero}` ubica al canonizado en el plantel. Si varios canonizados portan el mismo número, el titular es el de `canonizado_en` más reciente; los demás conservan el tag como registro.
 - **Tags fuera de catálogo se aceptan.** Cualquier valor en `personaje.tags[]` que no exista en `tag_catalogo` es legal — se persiste tal cual. La curaduría del catálogo se hace por proceso, no por constraint.
 - **Las referencias de los tags relacionales (`lealtad/*`/`aliado/*`/`nemesis/*`) y de `historial[].actores[]` no son referencias de integridad.** Se aceptan referencias colgadas; la consistencia referencial no es responsabilidad de la capa de persistencia.
 - **Idioma de los datos**: castellano rioplatense. Tags en minúscula + guion bajo, sin acentos. Campos YAML en `snake_case_castellano`.

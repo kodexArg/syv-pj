@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- group: plantel-canonizado
+  priority: high
+  changes:
+    - feat(API.md): `GET /plantel?canonizado=1` devuelve el plantel canonizado de Cadena de Mando (un titular por `numero`, `identidad.slug` lleno) y `formato=hoja` devuelve las hojas `personaje` completas
+    - feat(MODEL.md): tag `cadena_de_mando.{numero}` ubica al canonizado en el plantel; invariante de titular único (gana `canonizado_en` más reciente); `apariencia` expuesta en la ficha
+    - feat(reglas/cadena_de_mando): `cabeza` y `torso` salen de los tags `equipo.vestidura.*` de la hoja
 - group: mocs-discoverable
   priority: high
   commit: 221a405
