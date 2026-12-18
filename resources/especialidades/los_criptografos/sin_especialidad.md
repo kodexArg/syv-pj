@@ -2,7 +2,7 @@
 slug: sin_especialidad
 nombre: Sin especialidad
 probabilidad: 8
-tags: ["especialidad/sin-especialidad", "pool/los_criptografos"]
+tags: ["especialidad/sin_especialidad", "pool/los_criptografos"]
 ---
 Sin especialidad táctica; cumple las funciones base de su rango.
 
