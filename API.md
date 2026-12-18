@@ -76,20 +76,66 @@ Lista los personajes **canonizados** (los efímeros no se persisten), paginada y
 | `tag` | `str` (repetible) | El personaje porta todos. Sirve para piel, pelo, equipo y uniforme (`tag=uniforme/torso/camisa&tag=pelo/rubio`). |
 | `foto` | `0` \| `1` | Con o sin `retrato`. |
 | `asignado` | `0` \| `1` | En alguna escuadra o libre (ver §6). |
+| `escuadra` | `str` | Patente de la escuadra donde está asignado. |
+| `puesto` | `str` | Puesto de uniforme de Cadena de Mando (`Sargento`, `Cabo Primero`, `Cabo`, `Estafeta`, `Apuntador`, `Capellán`, `Criptógrafo`, `Soldado`), según el `perfil` de [uniforme](resources/uniforme/rojo.md). |
+| `piel`, `pelo` | `str` | Slug del tag (`piel=clara` es `tag=piel/clara`). |
+| `cabeza`, `torso`, `pantalon` | `str` | Valor de Godot (`Boina`) o su slug (`boina`); es `tag=uniforme/<paso>/<slug>`. |
+| `q` | `str` | Texto, sin distinguir mayúsculas ni acentos, en nombre, sobrenombre o patente. |
 | `pagina` | `int` | Desde `1`. Por defecto `1`. |
 | `por_pagina` | `int` | Por defecto `50`, máximo `200`. |
+| `cursor` | `str` | Opcional, en lugar de `pagina`: el `cursor_siguiente` de la respuesta anterior. |
 
 Respuesta, ordenada por `canonizado_en` de la más reciente a la más vieja:
 
 ```json
-{ "total": 132, "pagina": 1, "por_pagina": 50, "personajes": [ { "identidad": { "slug": "K9F2H3M4" } } ] }
+{
+  "total": 132, "pagina": 1, "por_pagina": 50, "cursor_siguiente": "50",
+  "personajes": [ { "identidad": { "slug": "K9F2H3M4" } } ],
+  "facetas": {
+    "ejercito": { "rojo": 70, "confederacion": 62 },
+    "puesto": { "Soldado": 100, "Sargento": 8 },
+    "rango": { "cabo": 16 },
+    "piel": { "clara": 40 }, "pelo": { "rubio": 12 },
+    "cabeza": { "Casco": 60, "Boina": 30 }, "torso": { "Camisa": 90 }, "pantalon": { "Largo": 132 },
+    "escuadra": { "libre": 100, "K2M4P6Q8": 16 }
+  }
+}
 ```
 
-Cada entrada es la ficha completa de `GET /personaje/{slug}`. `422` si un parámetro numérico no es entero o `por_pagina` pasa de `200`.
+- Cada entrada es la ficha completa de `GET /personaje/{slug}`.
+- `facetas` cuenta, para cada campo, los valores del conjunto filtrado entero (antes de paginar). Un personaje sin valor en un campo no suma en ese campo.
+- `cursor_siguiente` es `null` en la última página.
+- `422` si un parámetro numérico no es entero, si `por_pagina` pasa de `200` o si `cursor` no es válido.
 
 ### `GET /personaje/{slug}`
 
 Devuelve la ficha vigente del personaje con `identidad.slug` exacto. 404 si no existe. Acepta `campos=` (rutas de punto CSV) para podar la respuesta. Incluye los campos derivados definidos en [MODEL.md §1](MODEL.md#1-personaje).
+
+### `GET /aspecto`
+
+Sortea un uniforme de Cadena de Mando con las reglas del juego ([uniforme](resources/uniforme/pasos.md)), con piezas fijas: «vestir con un clic». Lo no fijado se sortea compatible con lo fijado.
+
+| Parámetro | Tipo | Notas |
+|---|---|---|
+| `ejercito` | `str` | Obligatorio: `rojo` o `confederacion`. |
+| `puesto` | `str` | Puesto de uniforme (ver `GET /personajes`). Por defecto `Soldado`. |
+| `sexo` | `str` | `Chica` o `Chico`. Sin él se sortea. |
+| `semilla` | `int` | Reproduce el sorteo. Sin ella, al azar. |
+| `fijo` | `str` (repetible) | `<paso>:<valor>` con el valor de Godot: `fijo=cabeza:Boina&fijo=torso:Camisa`. |
+
+Respuesta:
+
+```json
+{
+  "semilla": 7, "ejercito": "confederacion", "puesto": "Sargento", "sexo": "Chico",
+  "aspecto": { "cabeza": "Boina", "cabeza_variante": "Boina verde", "torso": "Camisa", "mangas": "Larga", "peinado": "Pelado", "hombros": "Sargento", "accesorios": [] },
+  "tags": ["uniforme/cabeza/boina", "uniforme/cabeza_variante/boina_verde"]
+}
+```
+
+- `aspecto` tiene los pasos del uniforme (sin `piel`, `color_pelo` ni `mano`, que son de la persona).
+- `tags` son los `uniforme.*` de ese sorteo: el gestor los pone en la hoja, en lugar de los suyos, antes de `POST /canonizar`.
+- **404** si `ejercito` o `puesto` no existen; **422** si un `fijo` nombra un paso o un valor que no existen; **409** si lo fijado es incompatible con las reglas o con el perfil del puesto.
 
 ### `PUT /personaje/{slug}/retrato`
 
@@ -348,6 +394,7 @@ Congela la escuadra: fija `metadatos.canonizado_en` y devuelve la escuadra. Las 
 | GET | `/personaje` | Genera un personaje efímero |
 | GET | `/personajes` | Lista paginada y filtrable de canonizados |
 | GET | `/personaje/{slug}` | Ficha vigente del canonizado |
+| GET | `/aspecto` | Sortea un uniforme con piezas fijas |
 | PUT | `/personaje/{slug}/retrato` | Sube la foto |
 | GET | `/personaje/{slug}/retrato` | Sirve la foto |
 | GET | `/personaje/{slug}/historial` | Historial del canonizado |
