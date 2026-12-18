@@ -61,9 +61,46 @@ Si la combinación de tags exigidos es inviable, devuelve **409**.
 
 Incluye los campos derivados (`es_canon`, `fatiga_max`, `moral_max`, `fza_aportada`, `filiacion`) calculados en tiempo real.
 
+### `GET /personajes`
+
+Lista los personajes **canonizados** (los efímeros no se persisten), paginada y filtrable. Es la lista de personas disponibles del gestor. Todos los parámetros son opcionales y se combinan en Y lógico:
+
+| Parámetro | Tipo | Notas |
+|---|---|---|
+| `faccion` | `str` | Slug de facción. |
+| `ejercito` | `str` | Slug de ejército (`rojo`, `confederacion`); equivale a su `faccion`. |
+| `rango` | `str` | Slug de rango. |
+| `genero` | `str` | `masculino`, `femenino`, etc. |
+| `edad_min`, `edad_max` | `int` | Inclusivos. |
+| `cuerpo_min`, `cuerpo_max`, `mente_min`, `mente_max`, `alma_min`, `alma_max` | `int` | Inclusivos. |
+| `tag` | `str` (repetible) | El personaje porta todos. Sirve para piel, pelo, equipo y uniforme (`tag=uniforme/torso/camisa&tag=pelo/rubio`). |
+| `foto` | `0` \| `1` | Con o sin `retrato`. |
+| `asignado` | `0` \| `1` | En alguna escuadra o libre (ver §6). |
+| `pagina` | `int` | Desde `1`. Por defecto `1`. |
+| `por_pagina` | `int` | Por defecto `50`, máximo `200`. |
+
+Respuesta, ordenada por `canonizado_en` de la más reciente a la más vieja:
+
+```json
+{ "total": 132, "pagina": 1, "por_pagina": 50, "personajes": [ { "identidad": { "slug": "K9F2H3M4" } } ] }
+```
+
+Cada entrada es la ficha completa de `GET /personaje/{slug}`. `422` si un parámetro numérico no es entero o `por_pagina` pasa de `200`.
+
 ### `GET /personaje/{slug}`
 
 Devuelve la ficha vigente del personaje con `identidad.slug` exacto. 404 si no existe. Acepta `campos=` (rutas de punto CSV) para podar la respuesta. Incluye los campos derivados definidos en [MODEL.md §1](MODEL.md#1-personaje).
+
+### `PUT /personaje/{slug}/retrato`
+
+Sube la foto del personaje. Cuerpo: la imagen cruda, con `Content-Type` `image/png`, `image/jpeg` o `image/webp`, hasta 5 MB. La API la guarda en su almacén de objetos, fija `retrato` en `/personaje/{slug}/retrato` y devuelve la ficha. Reemplaza la foto anterior.
+
+- **404** si el slug no existe.
+- **415** si el tipo no es una imagen admitida; **413** si pasa de 5 MB.
+
+### `GET /personaje/{slug}/retrato`
+
+Devuelve la imagen del retrato con su `Content-Type`. **404** si el slug no existe o no tiene foto.
 
 ### `GET /personaje/{slug}/historial`
 
@@ -120,6 +157,8 @@ Efecto: asigna `identidad.slug` (patente `^[A-Z0-9]{8}$` generada en el servidor
 
 Idempotente por `(semilla, faccion, rango)`: si ya existe un canonizado con esa combinación, devuelve el existente sin crear duplicado.
 
+**En lote.** El cuerpo también puede ser una lista de efímeros (hasta `100`). Devuelve la lista de fichas canonizadas en el mismo orden, con la misma idempotencia por cada una. Así el gestor genera N personas disponibles de una vez.
+
 Una hoja de `GET /plantel?formato=hoja` se canoniza tal cual: su tag `cadena_de_mando.{numero}` la ubica en el plantel canonizado (ver §2.1).
 
 ---
@@ -147,7 +186,7 @@ Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un e
 
 - `ejercito` (opcional): `Rojo` o `Confederación`. Sin este parámetro devuelve los 32 personajes.
 - `semilla` (opcional, entero): fija todo el plantel. Cada personaje recibe su propia `semilla`, derivada de esta y de su `numero`.
-- `canonizado` (opcional, `1`): en vez de generar, devuelve el plantel **canonizado**: un personaje por `numero`, con `identidad.slug` lleno. Un puesto sin canonizado no aparece. Ignora `semilla`.
+- `canonizado` (opcional, `1`): en vez de generar, devuelve el plantel **canonizado**: un personaje por `numero`, con `identidad.slug` lleno. Un puesto vacante no aparece. Ignora `semilla`.
 - `formato` (opcional): `barraca` (por defecto) o `hoja`. Con `hoja` devuelve las hojas `personaje` completas (las de `GET /personaje/{slug}`) en lugar del esquema de Godot.
 
 **Respuesta:** el contrato `barraca_syv_pj`, con los personajes ordenados por `numero`.
@@ -163,14 +202,22 @@ Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un e
       "cuerpo": { "sexo": "Chica", "plantilla": "eva" },
       "piel": { "tono": 2 },
       "rostro": "Del modelo",
-      "pelo": { "color": 3 },
-      "uniforme": { "cabeza": "Gorra", "hombros": "Sargento", "mano": "FAL" }
+      "pelo": { "color": 3, "peinado": "Rodete" },
+      "uniforme": {
+        "cabeza": "Gorra", "cabeza_variante": "Gorra verde", "cabeza_reves": "Normal",
+        "calzado": "Borceguí", "tela": 0, "pantalon": "Largo",
+        "torso": "Camisa", "color_torso": 0, "mangas": "Arremangada",
+        "poncho": "Ninguno", "chaleco": "Táctico", "color_chaleco": 0,
+        "espalda": "Nada", "brazo": "Nada", "ribete": "Ninguno", "cuello_clerical": "Ninguno",
+        "hombros": "Sargento", "accesorios": ["Reloj"], "mano": "FAL"
+      }
     }
   ]
 }
 ```
 
 - `identidad.numero`: Rojo ocupa 1–16 y Confederación 17–32. `identidad.puesto` es la posición dentro de su escuadra (1–16) y `identidad.nombre` es el nombre del puesto.
+- `uniforme` va **completo**, con los valores de Godot de cada paso de las reglas de [uniforme](resources/uniforme/pasos.md); el juego lo aplica sin volver a sortear. Sale de los tags `uniforme.*` de la hoja. Un paso que no corrió (por su `si`) no aparece.
 - `identidad.slug` vale `null` salvo en un personaje canonizado.
 - Un campo sin traducción en la tabla no aparece. El cliente lo completa de forma determinista con `semilla` en su Barraca local. Nunca se exportan pelucas.
 - Fuera del navegador, el cliente se autentica con un Service Token de Cloudflare Access (`CF-Access-Client-Id` y `CF-Access-Client-Secret`).
@@ -180,12 +227,12 @@ Devuelve `404` si `ejercito` no es `Rojo` ni `Confederación`, y `422` si `forma
 **Hoja de un puesto.** Con `formato=hoja` la respuesta es `{ "version": 1, "contrato": "hoja", "personajes": [<personaje>] }`, ordenada por `numero`. Cada hoja porta:
 
 - el tag `cadena_de_mando.{numero}`, que la ubica en el plantel;
-- la vestidura de su escuadra como tags `equipo.vestidura.*` (en lugar de la sorteada por cuota);
+- su uniforme como tags `uniforme.{paso}.{slug}`, sorteado con las reglas de Cadena de Mando (en lugar de `equipo.vestidura.*`);
 - su `semilla` de puesto en `extras.semilla`, para que `POST /canonizar` sea idempotente.
 
 Así el gestor muestra la hoja y la canoniza con `POST /canonizar` sin traducir nada. La traducción a `barraca_syv_pj` sale solo de la hoja: el plantel generado y el canonizado exportan igual.
 
-**Plantel canonizado.** `GET /plantel?canonizado=1` lee los canonizados que portan `cadena_de_mando.{numero}`. Si varios portan el mismo número, gana el de `canonizado_en` más reciente (ver [MODEL.md §4](MODEL.md#4-invariantes-globales)). Es lo que lee el juego al arrancar un mapa; `GET /personaje/{slug}` le da la ficha completa de cada carta.
+**Plantel canonizado.** `GET /plantel?canonizado=1` sale, por ejército, de su **escuadra canonizada más reciente** (§6): cada puesto con personaje da `numero = desde + orden − 1`, e `identidad.nombre` es el nombre del puesto. Un ejército sin escuadra canonizada cae a los canonizados que portan `cadena_de_mando.{numero}`; si varios portan el mismo número, gana el de `canonizado_en` más reciente (ver [MODEL.md §6](MODEL.md#6-invariantes-globales)). Es lo que lee el juego al arrancar un mapa; `GET /personaje/{slug}` le da la ficha completa de cada carta.
 
 ---
 
@@ -250,17 +297,72 @@ Sin parámetros. Sin efectos colaterales: `syv-pj` no persiste la patente en una
 
 ---
 
-## 6. Tabla plana de endpoints
+## 6. Escuadras y ejércitos
+
+Entidades en [MODEL.md §4](MODEL.md#4-escuadra) y [§5](MODEL.md#5-ejercito).
+
+### 6.1. `GET /ejercitos`
+
+Devuelve los ejércitos de Cadena de Mando con sus escuadras canonizadas: `[{ slug, nombre, faccion, desde, escuadras }]`.
+
+### 6.2. `GET /escuadras`
+
+Lista las escuadras, de la más reciente a la más vieja. Filtros opcionales: `ejercito` (slug) y `canonizada` (`0` | `1`).
+
+### 6.3. `POST /escuadras`
+
+Crea una escuadra en borrador y devuelve la escuadra con su `slug`. Cuerpo: `{ nombre, ejercito, restricciones, puestos }` (los `puestos` sin `personaje`, o con asignaciones que se validan como en §6.6).
+
+Con `?desde=<slug>` copia los puestos de una [escuadra tipo](resources/escuadras/_moc-escuadras.md) (`ejercito_rojo`, `fuerzas_armadas`); el cuerpo es opcional y puede traer `nombre` y `restricciones`.
+
+- **422** si no tiene entre 1 y 16 puestos, si un `orden` se repite o sale de 1..16, o si `ejercito` no existe.
+- **404** si la escuadra tipo de `desde` no existe.
+
+### 6.4. `GET /escuadra/{slug}`
+
+La escuadra. **404** si no existe.
+
+### 6.5. `PUT /escuadra/{slug}` y `DELETE /escuadra/{slug}`
+
+`PUT` reemplaza `nombre`, `ejercito`, `restricciones` y `puestos` (mismo cuerpo que §6.3; las asignaciones se revalidan). `DELETE` la borra y libera a sus personajes.
+
+- **404** si no existe; **409** si está canonizada.
+
+### 6.6. `PUT /escuadra/{slug}/puesto/{orden}`
+
+Asigna o libera un puesto. Cuerpo: `{ "personaje": "<patente>" }` o `{ "personaje": null }`. Devuelve la escuadra.
+
+- **404** si la escuadra o el puesto no existen.
+- **409** con el motivo (`detail`) si la escuadra está canonizada, si el personaje no existe, si ya está en otra escuadra o si no cumple las [reglas de asignación](MODEL.md#42-reglas-de-asignación).
+
+### 6.7. `POST /escuadra/{slug}/canonizar`
+
+Congela la escuadra: fija `metadatos.canonizado_en` y devuelve la escuadra. Las vacantes se permiten. Idempotente: canonizar una escuadra ya canonizada la devuelve sin cambios. **404** si no existe.
+
+---
+
+## 7. Tabla plana de endpoints
 
 | Método | Ruta | Descripción |
 |---|---|---|
 | GET | `/personaje` | Genera un personaje efímero |
+| GET | `/personajes` | Lista paginada y filtrable de canonizados |
 | GET | `/personaje/{slug}` | Ficha vigente del canonizado |
+| PUT | `/personaje/{slug}/retrato` | Sube la foto |
+| GET | `/personaje/{slug}/retrato` | Sirve la foto |
 | GET | `/personaje/{slug}/historial` | Historial del canonizado |
 | POST | `/personaje/{slug}/evento` | Registra un hito |
-| POST | `/canonizar` | Persiste un efímero como canonizado |
+| POST | `/canonizar` | Persiste un efímero (o una lista) como canonizado |
 | GET | `/generar` | Flujo completo de generación procedural |
 | GET | `/plantel` | Plantel de Cadena de Mando (generado o canonizado) en el esquema de Godot o como hojas |
+| GET | `/ejercitos` | Ejércitos de Cadena de Mando y sus escuadras canonizadas |
+| GET | `/escuadras` | Lista de escuadras |
+| POST | `/escuadras` | Crea una escuadra en borrador |
+| GET | `/escuadra/{slug}` | Una escuadra |
+| PUT | `/escuadra/{slug}` | Reemplaza una escuadra en borrador |
+| DELETE | `/escuadra/{slug}` | Borra una escuadra en borrador |
+| PUT | `/escuadra/{slug}/puesto/{orden}` | Asigna o libera un puesto |
+| POST | `/escuadra/{slug}/canonizar` | Congela la escuadra |
 | GET | `/meta/{categoria}` | Catálogo de una categoría de tag |
 | GET | `/meta/facciones` | Facciones canónicas con lore |
 | GET | `/meta/rangos` | Rangos con tabla determinística de atributos |

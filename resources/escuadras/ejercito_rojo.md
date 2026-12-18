@@ -4,19 +4,11 @@ slug: ejercito_rojo
 faccion: ejercito_rojo
 subfaccion: ejercito_regular
 tags: ["catalogo/escuadra", "faccion/ejercito_rojo"]
-vestidura_base:
-  fija: [camuflaje_holgado]
-  torso: { musculosa: 55, chaleco: 45 }
-  cabeza: { nada: 45, casco: 30, gorra: 25 }
 puestos:
 - orden: 1
   nombre: Líder Revolucionario
   rango: lider_revolucionario
   especialidad: especialidad/combate/lider
-  vestidura:
-    fija: [camuflaje_holgado, poncho_rojo]
-    torso: { nada: 100 }
-    cabeza: { gorra_estrella_roja: 100 }
 - orden: 2
   nombre: Comisario del Partido
   rango: comisario

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- group: uniforme-escuadras
+  priority: critical
+  changes:
+    - feat(resources/uniforme): SSOT de las reglas de uniforme de Cadena de Mando en YAML (`pasos`, `rojo`, `confederacion`), importadas de Godot con `_tools/uniforme_desde_godot.py`; telas y colores de pelo con nombre; `perfil` de puesto por rango o especialidad
+    - feat(MODEL.md): entidad `escuadra` (1–16 puestos, `filtro` de restricciones, una persona en una sola escuadra, canonizable), catálogo `ejercito`, campo `retrato`, categoría de tag `uniforme`
+    - feat(API.md): `GET /personajes` paginado y filtrable, `POST /canonizar` en lote, `PUT`/`GET /personaje/{slug}/retrato`, `/ejercitos`, `/escuadras` y `/escuadra/{slug}` (asignación con 409 y canonización), `uniforme` completo en `barraca_syv_pj` y plantel canonizado desde la escuadra canonizada
+    - refactor(resources/escuadras): sin `vestidura`; el uniforme sale de `resources/uniforme/`
+    - test(_tools): `test_uniforme.py` chequea que perfiles y reglas nombren pasos y opciones existentes
 - group: plantel-canonizado
   priority: high
   changes:

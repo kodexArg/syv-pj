@@ -171,7 +171,7 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
 `resources/escuadras/<faccion>.md`.
 
 - La escuadra fija la **subfacción** `ejercito_regular` (Ejército Regular, la tropa de línea,
-  compartida por los dos ejércitos, probabilidad 0: nunca se sortea). Cada puesto fija **rango**, **especialidad** y **vestidura**; el resto de la hoja se
+  compartida por los dos ejércitos, probabilidad 0: nunca se sortea). Cada puesto fija **rango** y **especialidad**; el resto de la hoja se
   sortea como siempre (campo provisto como entrada). Ver
   [docs/generacion-procedural.md](docs/generacion-procedural.md#generación-por-puesto-de-escuadra).
 - **Escalafón ≠ orden de mando.** El rango es el escalafón; el `orden` del puesto es la
@@ -182,7 +182,16 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
   `cadena_de_mando.{numero}` (1–32): la hoja del plantel lo porta y, canonizada, ocupa ese
   puesto en `GET /plantel?canonizado=1`. Un puesto, un titular: si se repite, gana el
   `canonizado_en` más reciente.
-- La vestimenta es tag `equipo.vestidura.*`, como toda prenda. El **fenotipo** (tags
+- **Uniforme, fuente única**: las reglas de uniforme de Cadena de Mando (pasos, perfiles por
+  ejército y puesto, compatibilidad de prendas) viven en `resources/uniforme/` (YAML). La API
+  las porta a Python y el juego genera su GDScript desde acá: no divergen. En las hojas de
+  los dos ejércitos el uniforme es tag `uniforme.{paso}.{slug}` y reemplaza a
+  `equipo.vestidura.*`; el perfil de puesto sale del rango o la especialidad (`perfil`).
+- **Escuadra y ejército**: la escuadra es entidad persistida (1 a 16 puestos, restricciones
+  por escuadra y por puesto, una persona en una sola escuadra, se canoniza y se congela). El
+  ejército es catálogo fijo (Rojo, Confederación) y su plantel sale de su escuadra
+  canonizada más reciente.
+- El **fenotipo** (tags
   `ascendencia`, `piel`, `pelo`) sale del catálogo: la facción pondera la ascendencia y la
   ascendencia pondera piel y pelo (`reglas/fenotipo_por_faccion`,
   `reglas/fenotipo_ascendencias`). Es solo apariencia, sin efecto mecánico. Confederación:
@@ -193,7 +202,7 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
   de equipo, casco por norma. Excepciones: el criptógrafo de blanco (bermuda, gorra
   blanca) y el capellán de vestido negro (a veces alzacuello).
 - **Variantes por género**: un puesto puede cambiar de nombre, facción, rango,
-  especialidad y vestidura según el género, que se sortea antes. Si el puesto 6 de la
+  especialidad y uniforme según el género, que se sortea antes. Si el puesto 6 de la
   Confederación sale mujer, es una **Hermana de Batalla** (`faccion.iglesia`,
   `subfaccion.inquisicion`, `rango.hermano`): usa siempre calza blanca, polera negra y
   hábito negro, sin nada en la cabeza.

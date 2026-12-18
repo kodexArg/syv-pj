@@ -22,7 +22,7 @@ aliases:
 
 ## Entidades
 
-Tres entidades persistidas: `personaje`, `tag_catalogo`, `faccion`. Una colección embebida: `hito`. Destrezas, rasgos, ventajas, equipo y los **vínculos** (lealtades, aliados, némesis) son **tags** y viven como entradas de `tag_catalogo` o como referencias relacionales en `personaje.tags[]`.
+Cuatro entidades persistidas: `personaje`, `tag_catalogo`, `faccion` y `escuadra`. Un catálogo fijo: `ejercito`. Una colección embebida: `hito`. Destrezas, rasgos, ventajas, equipo y los **vínculos** (lealtades, aliados, némesis) son **tags** y viven como entradas de `tag_catalogo` o como referencias relacionales en `personaje.tags[]`.
 
 ---
 
@@ -51,12 +51,13 @@ Resource principal. Servido por `GET /personaje/{slug}`, mutado por `POST /perso
 | `metadatos.creado_en` | `str` ISO-8601 | inmutable | |
 | `metadatos.canonizado_en` | `str` ISO-8601 \| `null` | fijado una vez | `null` en efímeros. |
 | `metadatos.ultima_actualizacion` | `str` ISO-8601 | actualiza con cada hito | |
+| `retrato` | `str \| null` | vía `PUT /personaje/{slug}/retrato` | Ruta del retrato servido por la API (`/personaje/{slug}/retrato`). `null` si no tiene foto. La imagen vive en el almacén de objetos de la API. |
 | `extras` | `object \| null` | libre | Válvula de escape. La API no inspecciona. |
 
 > [!NOTE]
 > **`apariencia` es un objeto de tres párrafos, no una lista**
 >
-> `apariencia` = `{ rostro, figura, presencia }` (tres párrafos de prosa agnóstica). Reemplaza la vieja `apariencia: list<str>` de descriptores atómicos (derogada). Persistido; NO entra al índice invertido de tags. Ver [hoja-personaje > §2.5 — Apariencia: tres párrafos descriptivos](docs/hoja-personaje.md#25--apariencia-tres-párrafos-descriptivos) y `docs/apariencia.md`. Se expone en `GET /personaje` y `GET /personaje/{slug}`; vale `null` mientras la prosa no la genere. La migración lista→objeto se hace con script determinista + test (ver invariantes §4).
+> `apariencia` = `{ rostro, figura, presencia }` (tres párrafos de prosa agnóstica). Reemplaza la vieja `apariencia: list<str>` de descriptores atómicos (derogada). Persistido; NO entra al índice invertido de tags. Ver [hoja-personaje > §2.5 — Apariencia: tres párrafos descriptivos](docs/hoja-personaje.md#25--apariencia-tres-párrafos-descriptivos) y `docs/apariencia.md`. Se expone en `GET /personaje` y `GET /personaje/{slug}`; vale `null` mientras la prosa no la genere. La migración lista→objeto se hace con script determinista + test (ver invariantes §6).
 
 ### Campos derivados — computados al servir, no persistidos
 
@@ -74,7 +75,7 @@ Aparecen en la respuesta de `GET /personaje` y `GET /personaje/{slug}` junto con
 |---|---|---|
 | `fecha` | `str` ISO-8601 | |
 | `tipo` | `str` | Catálogo abierto sugerido. Ver [docs/historial.md](docs/historial.md). |
-| `actores` | `list<str>` (patentes `^[A-Z0-9]{8}$`) | Personajes involucrados en el evento. Por defecto `[]`. Sin integridad referencial (ver §4). |
+| `actores` | `list<str>` (patentes `^[A-Z0-9]{8}$`) | Personajes involucrados en el evento. Por defecto `[]`. Sin integridad referencial (ver §6). |
 | `descripcion` | `str` | Obligatorio. |
 | `encuentro` | `str \| null` | Patente de batalla/encuentro externo; referencia narrativa. |
 | `metadata` | `object` | Libre. Convención: `{ atributo, delta, valor_anterior, valor_nuevo }` para mejoras; `{ categoria, valor }` para agregar/quitar tag. A futuro puede portar adjuntos. |
@@ -91,7 +92,7 @@ Los vínculos del personaje **no son una colección aparte**: son **tags relacio
 | `aliado` | Alianza personal vigente. | Personaje (patente), facción, subfacción o grupo. |
 | `nemesis` | Enemistad vigente, sin restricción de bando. | Ídem `aliado`. |
 
-- El `<slug>` es una **referencia**: patente `^[A-Z0-9]{8}$` para personajes, slug legible de catálogo para entidades. Sin imposición de integridad referencial (ver §4).
+- El `<slug>` es una **referencia**: patente `^[A-Z0-9]{8}$` para personajes, slug legible de catálogo para entidades. Sin imposición de integridad referencial (ver §6).
 - La **prosa** del vínculo (cómo se formó) vive en el `hito` que lo introdujo (`formacion_lealtad` / `identificacion_nemesis`), no en el tag. La fecha del vínculo es la `fecha` de ese hito.
 - Se agregan/quitan como cualquier tag. Detalle en [docs/lealtad.md](docs/lealtad.md) y [docs/nemesis-y-aliados.md](docs/nemesis-y-aliados.md).
 
@@ -123,7 +124,7 @@ Catálogo curado de tags. Servido por `GET /meta/{categoria}`. El catálogo se s
 
 **Índice operativo**: índice invertido `tag_full → set<personaje.slug>` reconstruido desde `personaje.tags[]`.
 
-**Categorías de referencia** (abiertas — enumeradas en [docs/sistema-tags.md](docs/sistema-tags.md)): `faccion`, `subfaccion`, `rango`, `mando`, `estado`, `salud`, `mental`, `rasgo`, `ventaja`, `destreza`, `efecto`, `equipo` (`.arma` / `.utilitario` / `.vestidura`), `especialidad` (`.oficio` / `.jerarquia` / `.narrativo` / `.combate`), `cadena_de_mando` (puesto en el plantel, ver §4), y las relacionales `lealtad`, `aliado`, `nemesis`.
+**Categorías de referencia** (abiertas — enumeradas en [docs/sistema-tags.md](docs/sistema-tags.md)): `faccion`, `subfaccion`, `rango`, `mando`, `estado`, `salud`, `mental`, `rasgo`, `ventaja`, `destreza`, `efecto`, `equipo` (`.arma` / `.utilitario` / `.vestidura`), `especialidad` (`.oficio` / `.jerarquia` / `.narrativo` / `.combate`), `cadena_de_mando` (puesto en el plantel, ver §6), `uniforme` (`.{paso}`, uniforme de Cadena de Mando), y las relacionales `lealtad`, `aliado`, `nemesis`.
 
 ---
 
@@ -155,11 +156,62 @@ Servido por `GET /meta/facciones`. Catálogo abierto, referenciado por la tabla 
 
 ---
 
-## 4. Invariantes globales
+## 4. `escuadra`
+
+Grupo de 1 a 16 puestos de un ejército. Se arma en borrador, se le asignan personajes canonizados y se canoniza. Servida por `GET /escuadra/{slug}`, creada por `POST /escuadras`.
+
+| Campo | Tipo | Mutable | Notas |
+|---|---|---|---|
+| `slug` | `str` `^[A-Z0-9]{8}$` | fijado al crear | PK. Patente asignada por el servidor. |
+| `nombre` | `str` | hasta canonizar | Legible. No único. |
+| `ejercito` | `str` | hasta canonizar | Slug de `ejercito` (§5). |
+| `restricciones` | `filtro` | hasta canonizar | Las cumple todo personaje asignado a la escuadra. |
+| `puestos[]` | `list<puesto>` (1..16) | hasta canonizar | Ordenados por `orden`. |
+| `puestos[].orden` | `int` (1..16) | hasta canonizar | Único en la escuadra. Orden de mando; fija el `numero` en el plantel. |
+| `puestos[].nombre` | `str` | hasta canonizar | Nombre del puesto (`Sargento`, `Colimba`). |
+| `puestos[].rango` | `str \| null` | hasta canonizar | Slug de rango exigido; `null` acepta cualquiera. |
+| `puestos[].especialidad` | `str \| null` | hasta canonizar | Tag de especialidad exigido; `null` acepta cualquiera. |
+| `puestos[].restricciones` | `filtro` | hasta canonizar | Propias del puesto, además de las de la escuadra. |
+| `puestos[].personaje` | `str \| null` | hasta canonizar | Patente del canonizado asignado; `null` es vacante. |
+| `metadatos.creado_en` | `str` ISO-8601 | inmutable | |
+| `metadatos.canonizado_en` | `str` ISO-8601 \| `null` | fijado una vez | `null` en borrador. |
+| `metadatos.ultima_actualizacion` | `str` ISO-8601 | con cada cambio | |
+
+### 4.1. `filtro`
+
+Objeto con las mismas claves que los parámetros de `GET /personajes` (ver [API.md §1](API.md#get-personajes)), todas opcionales: `faccion`, `rango`, `genero`, `edad_min`, `edad_max`, `cuerpo_min`, `cuerpo_max`, `mente_min`, `mente_max`, `alma_min`, `alma_max`, `foto` y `tags` (lista, Y lógico). `{}` no restringe nada. Un personaje cumple el filtro si cumple todas sus claves.
+
+### 4.2. Reglas de asignación
+
+- El personaje existe y está canonizado.
+- Cumple `restricciones` de la escuadra y del puesto, y el `rango` y la `especialidad` del puesto si están fijados.
+- Su facción es la del ejército, salvo que `restricciones` del puesto fije otra `faccion` (así entra una Hermana de Batalla de `faccion.iglesia` en la Confederación).
+- **Una persona está en una sola escuadra**, borrador o canonizada.
+
+Una asignación que no cumple devuelve `409` con el motivo.
+
+---
+
+## 5. `ejercito`
+
+Catálogo fijo, no editable: los ejércitos de Cadena de Mando, definidos en [reglas/cadena_de_mando](resources/reglas/cadena_de_mando.md). Servido por `GET /ejercitos`.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| `slug` | `str` | `rojo` o `confederacion`. |
+| `nombre` | `str` | `Rojo` o `Confederación`, como en el contrato `barraca_syv_pj`. |
+| `faccion` | `str` | Slug de facción (`ejercito_rojo`, `fuerzas_armadas`). |
+| `desde` | `int` | Primer `numero` del ejército en el plantel. |
+| `escuadras` | `list<str>` | Patentes de sus escuadras canonizadas, de la más reciente a la más vieja. |
+
+---
+
+## 6. Invariantes globales
 
 - **`historial[]` es de solo añadir.** No hay reversión de hito.
 - **Efímeros no se persisten.** Un personaje generado pero no canonizado nunca toca la base de datos.
 - **Canonización es idempotente con semilla.** La tupla `(semilla, faccion, rango)` actúa como clave única; reintentos no crean duplicados. Sin semilla, cada `POST /canonizar` genera un personaje nuevo.
+- **Una escuadra canonizada no cambia.** Sus puestos y asignaciones quedan congelados; el plantel de un ejército sale de su escuadra canonizada más reciente.
 - **Un puesto de Cadena de Mando tiene un solo titular.** El tag `cadena_de_mando.{numero}` ubica al canonizado en el plantel. Si varios canonizados portan el mismo número, el titular es el de `canonizado_en` más reciente; los demás conservan el tag como registro.
 - **Tags fuera de catálogo se aceptan.** Cualquier valor en `personaje.tags[]` que no exista en `tag_catalogo` es legal — se persiste tal cual. La curaduría del catálogo se hace por proceso, no por constraint.
 - **Las referencias de los tags relacionales (`lealtad/*`/`aliado/*`/`nemesis/*`) y de `historial[].actores[]` no son referencias de integridad.** Se aceptan referencias colgadas; la consistencia referencial no es responsabilidad de la capa de persistencia.
