@@ -35,6 +35,8 @@ Para sub-categorías: `GET /meta/equipo/arma`, `GET /meta/especialidad/oficio`, 
 - `GET /meta/tipos_hito` — enumeración sugerida de tipos de hito; catálogo abierto (ver §4.3).
 - `GET /meta/encuentro/nuevo` — generador de patente de encuentro, no un catálogo (ver §5.1).
 - `GET /meta/uniforme/paletas` — paletas de color de Cadena de Mando, leídas de [uniforme](resources/uniforme/pasos.md) (ver §4.5).
+- `GET /meta/ascendencia` — ascendencias con su nombre, desde [fenotipo_ascendencias](resources/reglas/fenotipo_ascendencias.md) (ver §4.6).
+- `GET /meta/especialidad` — especialidades de todos los pools, desde `resources/especialidades/` (ver §4.7).
 
 ---
 
@@ -346,13 +348,25 @@ Devuelve las paletas de color de Cadena de Mando, tal como están en [uniforme](
 
 ```json
 {
-  "telas": [ { "indice": 0, "slug": "verde_oliva", "color": "#5a5f3a" } ],
-  "pelo_colores": [ { "indice": 6, "slug": "pelirrojo", "color": "#8e3b1f" } ],
-  "pieles": [ { "indice": 0, "slug": "muy_clara", "color": "#f1d3b8" } ]
+  "telas": [ { "indice": 0, "slug": "verde_oliva", "nombre": "Verde oliva", "color": "#5a5f3a" } ],
+  "pelo_colores": [ { "indice": 6, "slug": "pelirrojo", "nombre": "Pelirrojo", "color": "#8e3b1f" } ],
+  "pieles": [ { "indice": 0, "slug": "muy_clara", "nombre": "Muy clara", "color": "#f1d3b8" } ]
 }
 ```
 
-Cada lista va ordenada por `indice`, con todas sus entradas. `slug` es el nombre estable (en `pieles` y `pelo_colores`, el del tag `piel.*` o `pelo.*`); `color` es `#rrggbb`.
+Cada lista va ordenada por `indice`, con todas sus entradas: `{indice, slug, nombre, color}`. `slug` es el nombre estable (en `pieles` y `pelo_colores`, el del tag `piel.*` o `pelo.*`); `nombre` es cómo se muestra; `color` es `#rrggbb`.
+
+### 4.6. `GET /meta/ascendencia`
+
+Devuelve las ascendencias de [fenotipo_ascendencias](resources/reglas/fenotipo_ascendencias.md), en su orden: `[{ slug, nombre, tags }]`, con `tags: ["ascendencia/<slug>"]`.
+
+```json
+[ { "slug": "caucasica", "nombre": "Caucásica", "tags": ["ascendencia/caucasica"] } ]
+```
+
+### 4.7. `GET /meta/especialidad`
+
+Devuelve una entrada por archivo de `resources/especialidades/<pool>/`, ordenada por pool y por archivo: su frontmatter tal cual (`slug`, `nombre`, `probabilidad`, `tags`). Una especialidad que existe en varios pools aparece una vez por pool; `tags` incluye su `pool.<pool>`. `GET /meta/especialidad/<subcategoria>` (`combate`, `oficio`, …) filtra por el tag `especialidad.<subcategoria>`.
 ---
 
 ## 5. Encuentro (entidad implícita)

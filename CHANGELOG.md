@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- group: meta-nombres
+  priority: medium
+  changes:
+    - feat(API.md): `nombre` en cada entrada de `/meta/uniforme/paletas`; `/meta/ascendencia` (§4.6) y `/meta/especialidad` (§4.7) documentados
 - group: nombres-fenotipo
   priority: low
   changes:
