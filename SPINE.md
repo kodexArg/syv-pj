@@ -178,7 +178,10 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
   sucesión en el mando. El oficial criptógrafo tiene escalafón de sargento, va séptimo
   (detrás del capellán) y tiene prohibido tomar decisiones importantes.
 - El orden de mando y la numeración de puestos son de la escuadra y del consumidor,
-  **no de la hoja**: el esquema de la hoja no cambia.
+  **no de la hoja**: el esquema de la hoja no cambia. El puesto viaja como tag
+  `cadena_de_mando.{numero}` (1–32): la hoja del plantel lo porta y, canonizada, ocupa ese
+  puesto en `GET /plantel?canonizado=1`. Un puesto, un titular: si se repite, gana el
+  `canonizado_en` más reciente.
 - La vestimenta es tag `equipo.vestidura.*`, como toda prenda. El **fenotipo** (tags
   `ascendencia`, `piel`, `pelo`) sale del catálogo: la facción pondera la ascendencia y la
   ascendencia pondera piel y pelo (`reglas/fenotipo_por_faccion`,
