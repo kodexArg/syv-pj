@@ -409,6 +409,6 @@ Fuente única de las reglas de uniforme de **Cadena de Mando**. La API (`syv-pj-
 - **Todo en 0**: cae en la primera opción con pieza (fuera de `sin_pieza`).
 - **`lista`** sortea cada opción por separado, con su peso como porcentaje.
 - **`por_puesto`** toma `insignia_por_puesto`, con `defecto` si el puesto no figura.
-- **Telas, color de pelo y piel** son índices de Godot; `telas`, `pelo_colores` y `pieles` les dan nombre y color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el tag `pelo.*` de la hoja. `pieles` copia los 6 tonos de Godot en su orden; el sorteo de piel sigue siendo del juego y el tag `piel.*` se traduce con `piel_tono` de [reglas/cadena_de_mando](../reglas/cadena_de_mando.md) (`muy_oscura` también es 5). La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.
+- **Telas, color de pelo y piel** son índices de Godot; `telas`, `pelo_colores` y `pieles` les dan nombre y color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el tag `pelo.*` de la hoja. `pieles` es la fuente de los tonos de piel del juego, de claro a oscuro: un tono se cambia acá. El tag `piel.*` se traduce con `piel_tono` de [reglas/cadena_de_mando](../reglas/cadena_de_mando.md) (`muy_oscura` también es 5); sin plantel, el juego sortea el tono desde la media del equipo. La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.
 
 Fuera del uniforme: `piel`, `pelo` (color) y el sexo salen del fenotipo de la hoja; `rostro` y `equipo` son del render del juego.
