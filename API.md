@@ -120,6 +120,8 @@ Efecto: asigna `identidad.slug` (patente `^[A-Z0-9]{8}$` generada en el servidor
 
 Idempotente por `(semilla, faccion, rango)`: si ya existe un canonizado con esa combinación, devuelve el existente sin crear duplicado.
 
+Una hoja de `GET /plantel?formato=hoja` se canoniza tal cual: su tag `cadena_de_mando.{numero}` la ubica en el plantel canonizado (ver §2.1).
+
 ---
 
 ## 2. Generación procedural
@@ -145,6 +147,8 @@ Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un e
 
 - `ejercito` (opcional): `Rojo` o `Confederación`. Sin este parámetro devuelve los 32 personajes.
 - `semilla` (opcional, entero): fija todo el plantel. Cada personaje recibe su propia `semilla`, derivada de esta y de su `numero`.
+- `canonizado` (opcional, `1`): en vez de generar, devuelve el plantel **canonizado**: un personaje por `numero`, con `identidad.slug` lleno. Un puesto sin canonizado no aparece. Ignora `semilla`.
+- `formato` (opcional): `barraca` (por defecto) o `hoja`. Con `hoja` devuelve las hojas `personaje` completas (las de `GET /personaje/{slug}`) en lugar del esquema de Godot.
 
 **Respuesta:** el contrato `barraca_syv_pj`, con los personajes ordenados por `numero`.
 
@@ -171,7 +175,17 @@ Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un e
 - Un campo sin traducción en la tabla no aparece. El cliente lo completa de forma determinista con `semilla` en su Barraca local. Nunca se exportan pelucas.
 - Fuera del navegador, el cliente se autentica con un Service Token de Cloudflare Access (`CF-Access-Client-Id` y `CF-Access-Client-Secret`).
 
-Devuelve `404` si `ejercito` no es `Rojo` ni `Confederación`.
+Devuelve `404` si `ejercito` no es `Rojo` ni `Confederación`, y `422` si `formato` no es `barraca` ni `hoja`.
+
+**Hoja de un puesto.** Con `formato=hoja` la respuesta es `{ "version": 1, "contrato": "hoja", "personajes": [<personaje>] }`, ordenada por `numero`. Cada hoja porta:
+
+- el tag `cadena_de_mando.{numero}`, que la ubica en el plantel;
+- la vestidura de su escuadra como tags `equipo.vestidura.*` (en lugar de la sorteada por cuota);
+- su `semilla` de puesto en `extras.semilla`, para que `POST /canonizar` sea idempotente.
+
+Así el gestor muestra la hoja y la canoniza con `POST /canonizar` sin traducir nada. La traducción a `barraca_syv_pj` sale solo de la hoja: el plantel generado y el canonizado exportan igual.
+
+**Plantel canonizado.** `GET /plantel?canonizado=1` lee los canonizados que portan `cadena_de_mando.{numero}`. Si varios portan el mismo número, gana el de `canonizado_en` más reciente (ver [MODEL.md §4](MODEL.md#4-invariantes-globales)). Es lo que lee el juego al arrancar un mapa; `GET /personaje/{slug}` le da la ficha completa de cada carta.
 
 ---
 
@@ -246,7 +260,7 @@ Sin parámetros. Sin efectos colaterales: `syv-pj` no persiste la patente en una
 | POST | `/personaje/{slug}/evento` | Registra un hito |
 | POST | `/canonizar` | Persiste un efímero como canonizado |
 | GET | `/generar` | Flujo completo de generación procedural |
-| GET | `/plantel` | Plantel de Cadena de Mando en el esquema de Godot |
+| GET | `/plantel` | Plantel de Cadena de Mando (generado o canonizado) en el esquema de Godot o como hojas |
 | GET | `/meta/{categoria}` | Catálogo de una categoría de tag |
 | GET | `/meta/facciones` | Facciones canónicas con lore |
 | GET | `/meta/rangos` | Rangos con tabla determinística de atributos |

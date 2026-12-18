@@ -23,7 +23,8 @@ Tabla de exportación al esquema de personaje de **Cadena de Mando** (`GET /plan
 - **`ejercitos`**: numeración de identidades. Rojo ocupa 1–16 y Confederación 17–32, en el orden de los puestos de su [escuadra](../escuadras/_moc-escuadras.md).
 - **`sexo`**: el plantel solo sortea los géneros de esta tabla, con los pesos de [genero_pesos](genero_pesos.md).
 - **`piel_tono`** y **`pelo_color`**: escala `0..5` de Godot, de claro a oscuro. `pelo_color` usa la paleta negro 0, castaño oscuro 1, castaño 2, castaño claro 3, rubio 4 y canoso 5.
-- **`cabeza`** y **`torso`**: salen de la `vestidura` de la escuadra (la del puesto reemplaza a la base, eje por eje).
+- **`cabeza`** y **`torso`**: salen de los tags `equipo.vestidura.*` de la hoja, que en el plantel son la `vestidura` de la escuadra (la del puesto reemplaza a la base, eje por eje). Sin prenda de cabeza en la tabla, la cabeza es `nada`.
+- **Puesto**: cada hoja del plantel porta el tag `cadena_de_mando.{numero}`; de él salen `ejercito`, `puesto` y `nombre`. Al canonizarla, el tag ubica al canonizado en el plantel canonizado.
 - **`hombros`** sale del rango y **`mano`** del arma.
 
 Un tag sin entrada en la tabla no se exporta. El cliente completa ese campo con su propia semilla.

@@ -339,6 +339,7 @@ Cada puesto usa la primera vía especial del flujo, el **campo provisto como ent
 - **Fase 7 fija la vestidura**: las prendas de `fija` entran siempre, y cada eje (`cabeza`, `torso`, `cuello`) sortea una sola prenda con pesos en porcentaje. La escuadra reemplaza la cuota de vestidura de [equipo_cuota](../resources/reglas/equipo_cuota.md). El arma y el utilitario se sortean como siempre.
 - **Un puesto con `variantes` sortea antes el género** (Fase 2.1, con los pesos de [genero_pesos](../resources/reglas/genero_pesos.md)) y después fija la afiliación de la variante que corresponda. Así, el puesto 6 de la Confederación es un capellán o, si sale mujer, una Hermana de Batalla de la Inquisición. Una variante puede cambiar hasta la facción: la Hermana es `faccion.iglesia` aunque sirva en una escuadra de las Fuerzas Armadas.
 - **El resto de las fases corre igual**: identidad, atributos por rango, formación, aspectos, vínculos y prosa.
+- **La hoja lleva su puesto**: el tag `cadena_de_mando.{numero}` (ver [sistema-tags](sistema-tags.md)). Canonizada, ocupa ese puesto en el plantel canonizado.
 
 > [!IMPORTANT]
 > **Escalafón no es orden de mando**
