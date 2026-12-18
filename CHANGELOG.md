@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- group: facetas-aspecto
+  priority: high
+  changes:
+    - feat(API.md): `GET /personajes` con `facetas`, alias de filtro (`piel`, `pelo`, `cabeza`, `torso`, `pantalon`, `puesto`, `escuadra`, `q`) y `cursor`
+    - feat(API.md): `GET /aspecto` sortea el uniforme con piezas fijas (vestir con un clic), con 409 si lo fijado es incompatible
+    - feat(MODEL.md): campo derivado `aspecto`, lo que dibuja Cadena de Mando en valores de Godot
 - group: uniforme-escuadras
   priority: critical
   changes:
