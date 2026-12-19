@@ -28,8 +28,6 @@ base:
     Gorra: 25
     Boina: 20
     Nada: 15
-  cabeza_reves:
-    Normal: 1
   calzado:
     Borceguí: 75
     Borceguí negro: 25

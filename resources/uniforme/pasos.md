@@ -195,13 +195,6 @@ pasos:
     pesos:
       Boina verde: 100
       Boina roja: 0
-- nombre: cabeza_reves
-  si:
-    cabeza:
-    - Gorra
-  opciones:
-    Normal: 100
-    Al revés: 0
 - nombre: peinado
   reglas:
   - si:
