@@ -11,7 +11,7 @@ valor:
     femenino: { sexo: Chica, plantilla: eva }
     masculino: { sexo: Chico, plantilla: peron }
   rostro: Del modelo
-  piel_tono: { muy_clara: 0, clara: 1, oliva: 2, triguena: 3, morena: 4, oscura: 5, muy_oscura: 5 }
+  piel_tono: { muy_clara: 0, clara: 1, oliva: 2, morena: 3, muy_oscura: 3 }
   mano: { fusil: FAL, fusil_recluta: FAL }
   pelo: { pasos: [peinado, barba, bigote] }
 ---

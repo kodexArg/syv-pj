@@ -84,17 +84,9 @@ pieles:
   nombre: Oliva
   color: '#c68a62'
 - indice: 3
-  slug: triguena
-  nombre: Trigueña
-  color: '#9a6342'
-- indice: 4
   slug: morena
   nombre: Morena
   color: '#6b4129'
-- indice: 5
-  slug: oscura
-  nombre: Oscura
-  color: '#43281a'
 pelo_pesos:
   Chica: &id001
     Pelado: 8
@@ -431,7 +423,7 @@ Fuente única de las reglas de uniforme de **Cadena de Mando**. La API (`syv-pj-
 - **Todo en 0**: cae en la primera opción con pieza (fuera de `sin_pieza`).
 - **`lista`** sortea cada opción por separado, con su peso como porcentaje.
 - **`por_puesto`** toma `insignia_por_puesto`, con `defecto` si el puesto no figura.
-- **Telas, color de pelo y piel** son índices de Godot; `telas`, `pelo_colores` y `pieles` les dan nombre y color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el tag `pelo.*` de la hoja. `pieles` es la fuente de los tonos de piel del juego, de claro a oscuro: un tono se cambia acá. El tag `piel.*` se traduce con `piel_tono` de [reglas/cadena_de_mando](../reglas/cadena_de_mando.md) (`muy_oscura` también es 5); sin plantel, el juego sortea el tono desde la media del equipo. La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.
+- **Telas, color de pelo y piel** son índices de Godot; `telas`, `pelo_colores` y `pieles` les dan nombre y color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el tag `pelo.*` de la hoja. `pieles` es la fuente de los tonos de piel del juego, de claro a oscuro: un tono se cambia acá. El tag `piel.*` se traduce con `piel_tono` de [reglas/cadena_de_mando](../reglas/cadena_de_mando.md) (`muy_oscura` también es 3, morena); sin plantel, el juego sortea el tono desde la media del equipo. La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.
 
 - **Barba y bigote** son dos pasos independientes que solo corren para `Chico`: las mujeres nunca llevan barba ni bigote. `barba` es `Ninguna`, `Suave` (de pocos días), `Completa` o `Candado suave`; `bigote` es `No` o `Sí`. Los pesos son iguales y ningún perfil de ejército ni de puesto los toca, así que las 8 combinaciones salen con 1/8 cada una («sin barba» es `Ninguna` + `No`). No tienen paleta: se pintan con el color de pelo del personaje (`pelo_colores`).
 
