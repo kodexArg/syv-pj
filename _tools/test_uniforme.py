@@ -87,3 +87,11 @@ def test_facial_hair_only_for_men_with_even_odds():
         for perfil in [front["base"], *front["puestos"].values()]:
             assert not {"barba", "bigote"} & set(perfil), ejercito
         assert not {"barba", "bigote"} & set(front.get("reglas", {})), ejercito
+
+
+def test_no_backwards_cap_step():
+    assert "cabeza_reves" not in STEPS
+    for ejercito in ("rojo", "confederacion"):
+        front = _front(ejercito)
+        for perfil in [front["base"], *front["puestos"].values()]:
+            assert "cabeza_reves" not in perfil, ejercito

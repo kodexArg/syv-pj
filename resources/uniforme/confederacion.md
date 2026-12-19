@@ -29,8 +29,6 @@ base:
     Casco: 80
     Boina: 10
     Nada: 10
-  cabeza_reves:
-    Normal: 1
   calzado:
     Borceguí: 1
   tela:

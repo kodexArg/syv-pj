@@ -253,7 +253,7 @@ Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un e
       "rostro": "Del modelo",
       "pelo": { "color": 3, "peinado": "Rodete" },
       "uniforme": {
-        "cabeza": "Gorra", "cabeza_variante": "Gorra verde", "cabeza_reves": "Normal",
+        "cabeza": "Gorra", "cabeza_variante": "Gorra verde",
         "calzado": "Borceguí", "tela": 0, "pantalon": "Largo",
         "torso": "Camisa", "color_torso": 0, "mangas": "Arremangada",
         "poncho": "Ninguno", "chaleco": "Táctico", "color_chaleco": 0,
