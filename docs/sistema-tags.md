@@ -99,7 +99,7 @@ Las categorías curadas a la fecha. La tabla es **ilustrativa, no exhaustiva**: 
 | `habilidad` | Habilitador de tirada contra atributo dominante. Ver [contratos](contratos.md). |
 | `entrenamiento` | Adiestramiento o formación recibida (militar, sanitaria, técnica). |
 | `ascendencia` | Ascendencia visible (`caucasica`, `latina`, `negra`). Solo apariencia: sin efecto mecánico. Exactamente una o ninguna. |
-| `piel` | Tono de piel (`muy_clara` … `muy_oscura`), derivado de la ascendencia. Solo apariencia. |
+| `piel` | Tono de piel (`muy_clara`, `clara`, `oliva`, `morena`), derivado de la ascendencia. Solo apariencia. |
 | `pelo` | Color de pelo natural (`rubio`, `castano`, `negro`…), derivado de la ascendencia. Solo apariencia. |
 | `efecto` | Bloque estructurado referenciable por otros tags. |
 | `equipo` | Equipo cargado. Subcategorías: `arma`, `utilitario`, `vestidura`. |

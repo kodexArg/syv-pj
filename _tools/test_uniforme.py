@@ -67,7 +67,7 @@ def test_army_profiles_name_existing_steps_and_options():
 def test_cloth_and_hair_indices_are_named():
     assert [t["indice"] for t in PASOS["telas"]] == list(range(len(PASOS["telas"])))
     assert [c["indice"] for c in PASOS["pelo_colores"]] == list(range(len(PASOS["pelo_colores"])))
-    assert [p["indice"] for p in PASOS["pieles"]] == list(range(6))
+    assert [p["indice"] for p in PASOS["pieles"]] == list(range(len(PASOS["pieles"])))
     for entry in PASOS["telas"] + PASOS["pelo_colores"] + PASOS["pieles"]:
         assert len(entry["color"]) == 7 and entry["color"].startswith("#")
     assert {"negro", "castano", "castano_claro", "rubio", "pelirrojo"} <= {c["slug"] for c in PASOS["pelo_colores"]}
@@ -95,3 +95,48 @@ def test_no_backwards_cap_step():
         front = _front(ejercito)
         for perfil in [front["base"], *front["puestos"].values()]:
             assert "cabeza_reves" not in perfil, ejercito
+
+
+def test_habit_is_always_black():
+    front = _front("confederacion")
+    capellan = front["puestos"]["Capellán"]
+    assert capellan["torso"] == {"Clerical": 1}
+    assert capellan["tela"] == {1: 1} and capellan["color_torso"] == {1: 1}
+    assert capellan["mangas"] == {"Larga": 1}
+    assert capellan["chaleco"] == {"Ninguno": 1} and capellan["poncho"] == {"Ninguno": 1}
+    assert set(capellan["accesorios"].values()) == {0}
+    for paso, valor in (("tela", 1), ("color_torso", 1), ("torso", "Clerical")):
+        reglas = [r for r in front["reglas"][paso] if "Capellán" in r["si"].get("puesto", [])]
+        assert reglas and all(r.get("solo") == [valor] for r in reglas), paso
+
+
+def _regla(nombre: str) -> dict:
+    texto = (Path(__file__).resolve().parent.parent / "resources" / "reglas" / f"{nombre}.md").read_text()
+    return yaml.safe_load(texto.split("---")[1])["valor"]
+
+
+def _piel_de(faccion: str) -> dict[str, float]:
+    por_faccion = _regla("fenotipo_por_faccion")[faccion]
+    ascendencias = _regla("fenotipo_ascendencias")
+    total: dict[str, float] = {}
+    for ascendencia, peso in por_faccion.items():
+        piel = ascendencias[ascendencia]["piel"]
+        suma = sum(piel.values())
+        for tono, p in piel.items():
+            total[tono] = total.get(tono, 0) + peso / sum(por_faccion.values()) * p / suma
+    return total
+
+
+def test_skin_palette_and_curves():
+    assert [t["slug"] for t in PASOS["pieles"]] == ["muy_clara", "clara", "oliva", "morena"]
+    rojo = _piel_de("ejercito_rojo")
+    assert abs(rojo["muy_clara"] - 0.45) < 1e-9
+    assert abs(rojo.get("oliva", 0) + rojo.get("morena", 0) - 0.45) < 1e-9
+    assert abs(rojo["clara"] - 0.10) < 1e-9
+    confederacion = _piel_de("fuerzas_armadas")
+    orden = [confederacion.get(t, 0) for t in ("muy_clara", "clara", "oliva", "morena")]
+    assert orden == sorted(orden, reverse=True)
+    assert 0.05 <= confederacion["morena"] <= 0.10
+    tonos = {t["slug"] for t in PASOS["pieles"]}
+    for tabla in _regla("fenotipo_ascendencias").values():
+        assert set(tabla["piel"]) <= tonos

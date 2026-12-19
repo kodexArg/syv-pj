@@ -30,22 +30,33 @@ base:
     Boina: 10
     Nada: 10
   calzado:
-    Borceguí: 1
+    Borceguí: 55
+    Zapatos: 30
+    Borceguí negro: 15
   tela:
     0: 1
   pantalon:
-    Largo: 1
+    Largo: 45
+    Corto: 20
+    Calza larga: 12
+    Pescador: 8
+    Calza pescadora: 8
+    Bermuda: 7
   torso:
     Camisa: 85
     Remera: 15
+  mangas:
+    Larga: 65
+    Arremangada: 25
+    Corta: 10
   color_torso:
     0: 1
   poncho:
     Ninguno: 1
   chaleco:
-    Táctico: 75
-    Ligero: 25
-    Ninguno: 0
+    Táctico: 55
+    Ligero: 40
+    Ninguno: 5
   color_chaleco:
     0: 4
     5: 1
@@ -85,18 +96,24 @@ puestos:
     cabeza:
       Nada: 1
     calzado:
-      Borceguí negro: 1
+      Zapatos: 1
     tela:
       1: 1
     pantalon:
       Largo: 1
     torso:
-      Camisa: 50
-      Remera: 50
+      Clerical: 1
+    mangas:
+      Larga: 1
     color_torso:
       1: 1
+    poncho:
+      Ninguno: 1
     chaleco:
       Ninguno: 1
+    accesorios:
+      Largavistas: 0
+      Reloj: 0
     espalda:
       Nada: 1
     brazo:
@@ -158,53 +175,26 @@ reglas:
   - si:
       puesto:
       - Capellán
-      sexo:
-      - Chica
-    pesos:
-      1: 50
-      8: 50
-      0: 0
-  - si:
-      puesto:
-      - Capellán
-      sexo:
-      - Chico
-    pesos:
-      1: 1
-      8: 0
-      0: 0
+    solo:
+    - 1
   color_torso:
   - si:
       puesto:
       - Capellán
-      sexo:
-      - Chica
-      tela:
-      - 1
-    pesos:
-      8: 1
-      1: 0
-      0: 0
+    solo:
+    - 1
+  torso:
   - si:
       puesto:
       - Capellán
-      sexo:
-      - Chica
-      tela:
-      - 8
-    pesos:
-      1: 1
-      8: 0
-      0: 0
+    solo:
+    - Clerical
+  calzado:
   - si:
       puesto:
       - Capellán
-      sexo:
-      - Chico
-    pesos:
-      1: 1
-      8: 0
-      0: 0
+    solo:
+    - Zapatos
   cuello_clerical:
   - si:
       puesto:

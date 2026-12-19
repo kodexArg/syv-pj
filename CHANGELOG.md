@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- group: piel-ropa-habito
+  priority: medium
+  changes:
+    - feat(resources/uniforme): `pieles` queda en 4 tonos (muy_clara, clara, oliva, morena); se van triguena `#9a6342` y oscura `#43281a`; `muy_oscura` apunta a morena (3)
+    - feat(resources/reglas): curvas de piel por ejército vía ascendencias: Rojo con dos jorobas (45 % muy clara, 45 % oliva+morena, 10 % clara) y Confederación sesgada a lo claro con morena al 6,8 %
+    - feat(resources/uniforme): Confederación más formal y con más shorts y calzas (pantalón corto, calzas, zapatos, chaleco ligero, manga larga)
+    - feat(resources/uniforme): el hábito de monja y sacerdote (Capellán de la Confederación) es siempre torso Clerical negro, pantalón largo negro, zapatos, sin chaleco ni accesorios
 - group: tags-especialidad
   priority: low
   changes:
