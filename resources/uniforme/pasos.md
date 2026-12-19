@@ -221,6 +221,22 @@ pasos:
     Rodete: 1
     Coleta: 1
     Afro: 1
+- nombre: barba
+  si:
+    sexo:
+    - Chico
+  opciones:
+    Ninguna: 1
+    Suave: 1
+    Completa: 1
+    Candado suave: 1
+- nombre: bigote
+  si:
+    sexo:
+    - Chico
+  opciones:
+    'No': 1
+    Sí: 1
 - nombre: calzado
   opciones:
     Borceguí: 75
@@ -423,5 +439,7 @@ Fuente única de las reglas de uniforme de **Cadena de Mando**. La API (`syv-pj-
 - **`lista`** sortea cada opción por separado, con su peso como porcentaje.
 - **`por_puesto`** toma `insignia_por_puesto`, con `defecto` si el puesto no figura.
 - **Telas, color de pelo y piel** son índices de Godot; `telas`, `pelo_colores` y `pieles` les dan nombre y color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el tag `pelo.*` de la hoja. `pieles` es la fuente de los tonos de piel del juego, de claro a oscuro: un tono se cambia acá. El tag `piel.*` se traduce con `piel_tono` de [reglas/cadena_de_mando](../reglas/cadena_de_mando.md) (`muy_oscura` también es 5); sin plantel, el juego sortea el tono desde la media del equipo. La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.
+
+- **Barba y bigote** son dos pasos independientes que solo corren para `Chico`: las mujeres nunca llevan barba ni bigote. `barba` es `Ninguna`, `Suave` (de pocos días), `Completa` o `Candado suave`; `bigote` es `No` o `Sí`. Los pesos son iguales y ningún perfil de ejército ni de puesto los toca, así que las 8 combinaciones salen con 1/8 cada una («sin barba» es `Ninguna` + `No`). No tienen paleta: se pintan con el color de pelo del personaje (`pelo_colores`).
 
 Fuera del uniforme: `piel`, `pelo` (color) y el sexo salen del fenotipo de la hoja; `rostro` y `equipo` son del render del juego.

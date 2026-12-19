@@ -71,3 +71,19 @@ def test_cloth_and_hair_indices_are_named():
     for entry in PASOS["telas"] + PASOS["pelo_colores"] + PASOS["pieles"]:
         assert len(entry["color"]) == 7 and entry["color"].startswith("#")
     assert {"negro", "castano", "castano_claro", "rubio", "pelirrojo"} <= {c["slug"] for c in PASOS["pelo_colores"]}
+
+
+def test_facial_hair_only_for_men_with_even_odds():
+    for nombre, valores in (("barba", ["Ninguna", "Suave", "Completa", "Candado suave"]), ("bigote", ["No", "Sí"])):
+        paso = STEPS[nombre]
+        assert paso["si"] == {"sexo": ["Chico"]}
+        assert list(paso["opciones"]) == valores
+        assert len(set(paso["opciones"].values())) == 1
+        assert "reglas" not in paso
+    pasos = [p["nombre"] for p in PASOS["pasos"]]
+    assert pasos.index("peinado") < pasos.index("barba") < pasos.index("bigote")
+    for ejercito in ("rojo", "confederacion"):
+        front = _front(ejercito)
+        for perfil in [front["base"], *front["puestos"].values()]:
+            assert not {"barba", "bigote"} & set(perfil), ejercito
+        assert not {"barba", "bigote"} & set(front.get("reglas", {})), ejercito
