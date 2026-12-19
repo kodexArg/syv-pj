@@ -30,33 +30,22 @@ base:
     Boina: 10
     Nada: 10
   calzado:
-    Borceguí: 55
-    Zapatos: 30
-    Borceguí negro: 15
+    Borceguí: 1
   tela:
     0: 1
   pantalon:
-    Largo: 45
-    Corto: 20
-    Calza larga: 12
-    Pescador: 8
-    Calza pescadora: 8
-    Bermuda: 7
+    Largo: 1
   torso:
     Camisa: 85
     Remera: 15
-  mangas:
-    Larga: 65
-    Arremangada: 25
-    Corta: 10
   color_torso:
     0: 1
   poncho:
     Ninguno: 1
   chaleco:
-    Táctico: 55
-    Ligero: 40
-    Ninguno: 5
+    Táctico: 75
+    Ligero: 25
+    Ninguno: 0
   color_chaleco:
     0: 4
     5: 1
@@ -96,7 +85,7 @@ puestos:
     cabeza:
       Nada: 1
     calzado:
-      Zapatos: 1
+      Borceguí negro: 1
     tela:
       1: 1
     pantalon:
@@ -194,7 +183,7 @@ reglas:
       puesto:
       - Capellán
     solo:
-    - Zapatos
+    - Borceguí negro
   cuello_clerical:
   - si:
       puesto:
