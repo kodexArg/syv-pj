@@ -227,6 +227,8 @@ Internamente ejecuta las cuatro fases de generación procedural documentadas en 
 
 Devuelve la misma carga que `GET /personaje`: un efímero listo para ser canonizado con `POST /canonizar`.
 
+`tag=ascendencia/<slug>`, `tag=piel/<slug>` y `tag=pelo/<slug>` fijan el fenotipo en vez de sortearlo; lo no fijado se sortea compatible con lo fijado. El pelo es lavado ([fenotipo_pelo](resources/reglas/fenotipo_pelo.md)): un pelo sin peso en la tabla de su piel (una tintura, `canoso`, rubio con piel morena) o una piel que la ascendencia no da responde `409`.
+
 ### 2.1. `GET /plantel`
 
 Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un ejército o los 32 de los dos. Devuelve cada personaje en el esquema que consume Godot, sin índices de Godot. La traducción de tags vive en [reglas/cadena_de_mando](resources/reglas/cadena_de_mando.md).

@@ -140,3 +140,36 @@ def test_skin_palette_and_curves():
     tonos = {t["slug"] for t in PASOS["pieles"]}
     for tabla in _regla("fenotipo_ascendencias").values():
         assert set(tabla["piel"]) <= tonos
+
+
+NATURALES = {"negro", "castano_oscuro", "castano", "castano_claro", "rubio", "pelirrojo"}
+
+
+def _pelo_de(faccion: str) -> dict[str, float]:
+    tabla = _regla("fenotipo_pelo")
+    total: dict[str, float] = {}
+    for tono, p in _piel_de(faccion).items():
+        for color, w in tabla[tono].items():
+            total[color] = total.get(color, 0) + p * w / sum(tabla[tono].values())
+    return total
+
+
+def test_washed_hair_is_natural_and_matches_the_skin():
+    tabla = _regla("fenotipo_pelo")
+    assert set(tabla) == {t["slug"] for t in PASOS["pieles"]}
+    paleta = {c["slug"] for c in PASOS["pelo_colores"]}
+    for tono, pesos in tabla.items():
+        assert sum(pesos.values()) == 100, tono
+        assert set(pesos) <= NATURALES <= paleta, tono
+    for tono in ("oliva", "morena"):
+        assert not {"rubio", "pelirrojo"} & set(tabla[tono])
+    assert tabla["muy_clara"]["rubio"] > tabla["clara"]["rubio"]
+    assert all("pelo" not in a for a in _regla("fenotipo_ascendencias").values())
+
+
+def test_hair_is_the_argentine_average_with_a_bit_more_blond_and_red():
+    for faccion in ("fuerzas_armadas", "ejercito_rojo"):
+        pelo = _pelo_de(faccion)
+        assert pelo["negro"] + pelo["castano_oscuro"] > 0.5
+        assert 0.06 <= pelo["rubio"] <= 0.12
+        assert 0.01 <= pelo["pelirrojo"] <= 0.03

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- group: pelo-lavado
+  priority: medium
+  changes:
+    - feat(resources/reglas): `fenotipo_pelo` da el color de pelo según la piel: pelo lavado (seis tonos naturales, sin tinturas ni canas), promedio argentino con rubios (~9 %) y pelirrojos (~2 %) algo exagerados, rubio y pelirrojo solo en pieles claras; cifras y fuentes en la regla
+    - feat(resources/reglas): `fenotipo_ascendencias` ya no lleva `pelo`; la ascendencia pondera solo la piel y las curvas de piel por ejército no cambian
+    - feat(API.md): `tag=ascendencia|piel|pelo/<slug>` en `/generar` fija el fenotipo y lo imposible responde 409
 - group: piel-ropa-habito
   priority: medium
   changes:
