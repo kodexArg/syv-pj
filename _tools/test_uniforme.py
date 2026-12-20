@@ -173,3 +173,22 @@ def test_hair_is_the_argentine_average_with_a_bit_more_blond_and_red():
         assert pelo["negro"] + pelo["castano_oscuro"] > 0.5
         assert 0.06 <= pelo["rubio"] <= 0.12
         assert 0.01 <= pelo["pelirrojo"] <= 0.03
+
+
+def test_vello_chica_names_existing_options():
+    for ejercito in ("rojo", "confederacion"):
+        vello = _front(ejercito).get("vello_chica") or {}
+        for paso, pesos in vello.items():
+            assert paso in ("barba", "bigote") and set(pesos) <= _options(STEPS[paso]), (ejercito, paso)
+
+
+def test_faction_hair_tables_stay_washed():
+    reglas = DIR.parent / "reglas"
+    general = yaml.safe_load((reglas / "fenotipo_pelo.md").read_text().split("---\n")[1])["valor"]
+    por_faccion = yaml.safe_load((reglas / "fenotipo_pelo_por_faccion.md").read_text().split("---\n")[1])["valor"]
+    for faccion, tablas in por_faccion.items():
+        for piel, tabla in tablas.items():
+            assert piel in general and sum(tabla.values()) == 100, (faccion, piel)
+            assert set(tabla) <= {c for t in general.values() for c in t}, (faccion, piel)
+            if piel not in ("muy_clara", "clara"):
+                assert not tabla.get("rubio") and not tabla.get("pelirrojo"), (faccion, piel)

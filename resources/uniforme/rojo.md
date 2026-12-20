@@ -85,6 +85,10 @@ base:
     Ninguno: 1
 puestos:
   Sargento:
+    barba:
+      Completa: 1
+    bigote:
+      Sí: 1
     cabeza:
       Boina: 1
     calzado:
@@ -159,7 +163,22 @@ reglas:
     pesos:
       Boina roja: 100
       Boina verde: 0
+  peinado:
+  - si:
+      puesto:
+      - Sargento
+    solo:
+    - Coleta
+vello_chica:
+  barba:
+    Ninguna: 297
+    Suave: 1
+    Completa: 1
+    Candado suave: 1
+  bigote:
+    'No': 99
+    Sí: 1
 ---
 # Uniforme — Ejército Rojo
 
-Perfil de uniforme del Ejército Rojo: `base`, `puestos` y `reglas`. `perfil` elige el puesto cuyo uniforme lleva la hoja, por su primer tag que coincida (si ninguno, `Soldado`). Ver [pasos](pasos.md).
+Perfil de uniforme del Ejército Rojo: `base`, `puestos` y `reglas`. El líder revolucionario (perfil `Sargento`) lleva siempre barba y bigote al máximo y el pelo largo (hoy `Completa`, `Sí` y `Coleta`, lo más largo del juego). `vello_chica` da barba (1 %) y bigote (1 %) a las mujeres, con un azar propio (`<semilla>:vello`) para no correr el resto del sorteo. `perfil` elige el puesto cuyo uniforme lleva la hoja, por su primer tag que coincida (si ninguno, `Soldado`). Ver [pasos](pasos.md).
