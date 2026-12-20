@@ -25,6 +25,8 @@ perfil:
   puesto: Criptógrafo
 faccion: fuerzas_armadas
 base:
+  barba:
+    Ninguna: 1
   cabeza:
     Casco: 80
     Boina: 10
@@ -82,6 +84,11 @@ puestos:
       Casco: 75
       Boina: 25
   Capellán:
+    barba:
+      Ninguna: 10
+      Suave: 30
+      Completa: 40
+      Candado suave: 20
     cabeza:
       Nada: 1
     calzado:
@@ -245,4 +252,4 @@ reglas:
 ---
 # Uniforme — Confederación
 
-Perfil de uniforme de la Confederación: `base`, `puestos` y `reglas`. `perfil` elige el puesto cuyo uniforme lleva la hoja, por su primer tag que coincida (si ninguno, `Soldado`). Ver [pasos](pasos.md).
+Perfil de uniforme de la Confederación: `base`, `puestos` y `reglas`. La barba está mal vista: nadie la lleva (`base`), salvo el capellán, que la lleva más que la media. Las mujeres nunca llevan barba ni bigote (no tienen `vello_chica`). `perfil` elige el puesto cuyo uniforme lleva la hoja, por su primer tag que coincida (si ninguno, `Soldado`). Ver [pasos](pasos.md).

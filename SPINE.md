@@ -187,6 +187,11 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
   las porta a Python y el juego genera su GDScript desde acá: no divergen. En las hojas de
   los dos ejércitos el uniforme es tag `uniforme.{paso}.{slug}` y reemplaza a
   `equipo.vestidura.*`; el perfil de puesto sale del rango o la especialidad (`perfil`).
+- **Barba, bigote y pelo por ejército**: en la Confederación la barba está mal vista y nadie la
+  lleva, salvo el capellán, que la lleva más que la media; sus mujeres nunca llevan barba ni bigote, y
+  sus pelirrojos superan la media (`fenotipo_pelo_por_faccion`, siempre en piel clara o muy clara). En
+  el Ejército Rojo el líder lleva siempre barba y bigote al máximo y el pelo largo, y las mujeres
+  llevan barba o bigote con un 1 % de chance (`vello_chica`, azar propio que no corre el resto).
 - **Escuadra y ejército**: la escuadra es entidad persistida (1 a 16 puestos, restricciones
   por escuadra y por puesto, una persona en una sola escuadra, se canoniza y se congela). El
   ejército es catálogo fijo (Rojo, Confederación) y su plantel sale de su escuadra

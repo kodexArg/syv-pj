@@ -170,7 +170,7 @@ Probabilidad de emitir sobrenombre: **50%** por personaje. El apodo está curado
 
 ### 2.5. Fenotipo — ascendencia, piel y pelo
 
-El fenotipo **no es azar libre**: sale de la facción. Primero se sortea la **ascendencia** con los pesos de la facción ([fenotipo_por_faccion](../resources/reglas/fenotipo_por_faccion.md)); después, el **tono de piel** con los pesos de esa ascendencia ([fenotipo_ascendencias](../resources/reglas/fenotipo_ascendencias.md)), y al final el **color de pelo** con los pesos de esa piel ([fenotipo_pelo](../resources/reglas/fenotipo_pelo.md)). Se emiten tres tags: `ascendencia/<slug>`, `piel/<slug>` y `pelo/<slug>`.
+El fenotipo **no es azar libre**: sale de la facción. Primero se sortea la **ascendencia** con los pesos de la facción ([fenotipo_por_faccion](../resources/reglas/fenotipo_por_faccion.md)); después, el **tono de piel** con los pesos de esa ascendencia ([fenotipo_ascendencias](../resources/reglas/fenotipo_ascendencias.md)), y al final el **color de pelo** con los pesos de esa piel ([fenotipo_pelo](../resources/reglas/fenotipo_pelo.md)), o con la tabla propia de la facción para esa piel si la tiene ([fenotipo_pelo_por_faccion](../resources/reglas/fenotipo_pelo_por_faccion.md)). Se emiten tres tags: `ascendencia/<slug>`, `piel/<slug>` y `pelo/<slug>`.
 
 - Una facción sin entrada en la regla no recibe fenotipo: queda librado al render (ver [apariencia.md §4](apariencia.md#4--sparse-por-diseño-lo-no-dicho-queda-librado-al-azar)).
 - El fenotipo es **apariencia visible**: no modifica atributos, rango, especialidad ni lealtad, y la prosa no lo convierte en rasgo de carácter.

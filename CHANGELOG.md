@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- group: vello-pelirrojos
+  priority: medium
+  changes:
+    - feat(resources/uniforme): Confederación sin barba (salvo el capellán, con más barba que la media) y mujeres sin barba ni bigote; líder revolucionario con barba `Completa`, bigote `Sí` y peinado `Coleta` siempre (lo más largo del juego hasta que haya piezas nuevas); `vello_chica` del Ejército Rojo: barba y bigote al 1 % para las mujeres, con azar propio
+    - feat(resources/reglas): `fenotipo_pelo_por_faccion` — la Confederación triplica los pelirrojos en piel muy clara y clara, con el pelo lavado
+    - test(_tools): `vello_chica` y las tablas por facción nombran opciones existentes y siguen lavadas
 - group: piel-heredada
   priority: medium
   changes:

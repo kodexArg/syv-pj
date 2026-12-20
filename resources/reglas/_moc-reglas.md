@@ -16,6 +16,7 @@ tags:
 - [Pesos de género](genero_pesos.md) — probabilidades para asignación de género
 - [Fenotipo: ascendencias](fenotipo_ascendencias.md) — tono de piel de cada ascendencia
 - [Fenotipo: pelo](fenotipo_pelo.md) — color de pelo natural según la piel, sin tinturas
+- [Fenotipo: pelo por facción](fenotipo_pelo_por_faccion.md) — tablas de pelo propias de una facción (pelirrojos de la Confederación)
 - [Fenotipo por facción](fenotipo_por_faccion.md) — pesos de ascendencia de cada facción
 - [Habilidades por especialidad](habilidad_por_especialidad.md) — habilidades asignadas según la especialidad del personaje
 - [Probabilidad de rasgo](rasgo_prob.md) — probabilidad de que un personaje tenga rasgos
