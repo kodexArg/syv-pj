@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- group: piezas-vestuario
+  priority: medium
+  changes:
+    - feat(resources/uniforme): piezas nuevas del juego — barba «Larga», bigote «Tupido», peinados «Muy largo» y «Media melena despeinada»; las dos primeras pesan 0 en el paso general y los peinados entran en `pelo_pesos` con peso mínimo (Muy largo 1 para los dos sexos, Media melena despeinada 1 para Chica) para pasar `autorizados.gd`
+    - feat(resources/uniforme): el líder revolucionario lleva barba Larga, bigote Tupido y peinado Muy largo (regla `pesos`, no `solo`)
 - group: vello-pelirrojos
   priority: medium
   changes:

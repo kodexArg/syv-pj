@@ -74,11 +74,16 @@ def test_cloth_and_hair_indices_are_named():
 
 
 def test_facial_hair_step_is_even_and_armies_bend_it():
-    for nombre, valores in (("barba", ["Ninguna", "Suave", "Completa", "Candado suave"]), ("bigote", ["No", "Sí"])):
+    # The game's newest pieces (Larga, Tupido) weigh 0 in the general step: only a profile uses them.
+    for nombre, valores, nuevas in (
+        ("barba", ["Ninguna", "Suave", "Completa", "Candado suave", "Larga"], ["Larga"]),
+        ("bigote", ["No", "Sí", "Tupido"], ["Tupido"]),
+    ):
         paso = STEPS[nombre]
         assert paso["si"] == {"sexo": ["Chico"]}
         assert list(paso["opciones"]) == valores
-        assert len(set(paso["opciones"].values())) == 1
+        assert all(paso["opciones"][v] == 0 for v in nuevas)
+        assert len({w for v, w in paso["opciones"].items() if v not in nuevas}) == 1
         assert "reglas" not in paso
     pasos = [p["nombre"] for p in PASOS["pasos"]]
     assert pasos.index("peinado") < pasos.index("barba") < pasos.index("bigote")
@@ -89,7 +94,9 @@ def test_facial_hair_step_is_even_and_armies_bend_it():
     assert capellan["Ninguna"] / sum(capellan.values()) < 0.25  # ...but the chaplain beats the 75 % average
     assert "vello_chica" not in conf  # Confederación women: never
     lider = rojo["puestos"]["Sargento"]
-    assert lider["barba"] == {"Completa": 1} and lider["bigote"] == {"Sí": 1}
+    assert lider["barba"] == {"Larga": 1} and lider["bigote"] == {"Tupido": 1}
+    peinado = rojo["reglas"]["peinado"][0]["pesos"]
+    assert peinado["Muy largo"] == 100 and sum(peinado.values()) == 100  # pesos, not solo (game rule)
     vello = rojo["vello_chica"]
     assert vello["barba"]["Ninguna"] / sum(vello["barba"].values()) == 0.99
     assert vello["bigote"]["No"] / sum(vello["bigote"].values()) == 0.99
@@ -198,3 +205,12 @@ def test_faction_hair_tables_stay_washed():
             assert set(tabla) <= {c for t in general.values() for c in t}, (faccion, piel)
             if piel not in ("muy_clara", "clara"):
                 assert not tabla.get("rubio") and not tabla.get("pelirrojo"), (faccion, piel)
+
+
+def test_every_hairstyle_weighs_more_than_zero_for_some_sex_and_new_ones_are_authorized():
+    # autorizados.gd rejects a hairstyle with weight 0 for the character's sex.
+    pesos = PASOS["pelo_pesos"]
+    assert list(STEPS["peinado"]["opciones"])[-2:] == ["Muy largo", "Media melena despeinada"]
+    assert set(STEPS["peinado"]["opciones"]) == set(pesos["Chica"]) == set(pesos["Chico"])
+    assert pesos["Chica"]["Media melena despeinada"] > 0  # the Confederación sergeant
+    assert pesos["Chico"]["Muy largo"] > 0 and pesos["Chica"]["Muy largo"] > 0  # the Rojo leader, any sex
