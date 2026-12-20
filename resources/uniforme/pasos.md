@@ -97,6 +97,8 @@ pelo_pesos:
     Rodete: 25
     Coleta: 17
     Afro: 25
+    Muy largo: 1
+    Media melena despeinada: 1
   Chico: &id002
     Pelado: 23
     Muy corto: 18
@@ -106,6 +108,8 @@ pelo_pesos:
     Rodete: 5
     Coleta: 9
     Afro: 27
+    Muy largo: 1
+    Media melena despeinada: 0
 insignia_por_puesto:
   Sargento: Sargento
   Cabo Primero: Cabo Primero
@@ -206,6 +210,8 @@ pasos:
     Rodete: 1
     Coleta: 1
     Afro: 1
+    Muy largo: 1
+    Media melena despeinada: 1
 - nombre: barba
   si:
     sexo:
@@ -215,6 +221,7 @@ pasos:
     Suave: 1
     Completa: 1
     Candado suave: 1
+    Larga: 0
 - nombre: bigote
   si:
     sexo:
@@ -222,6 +229,7 @@ pasos:
   opciones:
     'No': 1
     Sí: 1
+    Tupido: 0
 - nombre: calzado
   opciones:
     Borceguí: 75
