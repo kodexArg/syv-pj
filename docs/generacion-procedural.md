@@ -170,10 +170,12 @@ Probabilidad de emitir sobrenombre: **50%** por personaje. El apodo está curado
 
 ### 2.5. Fenotipo — ascendencia, piel y pelo
 
-El fenotipo **no es azar libre**: sale de la facción. Primero se sortea la **ascendencia** con los pesos de la facción ([fenotipo_por_faccion](../resources/reglas/fenotipo_por_faccion.md)); después, el **tono de piel** y el **color de pelo** con los pesos de esa ascendencia ([fenotipo_ascendencias](../resources/reglas/fenotipo_ascendencias.md)). Se emiten tres tags: `ascendencia/<slug>`, `piel/<slug>` y `pelo/<slug>`.
+El fenotipo **no es azar libre**: sale de la facción. Primero se sortea la **ascendencia** con los pesos de la facción ([fenotipo_por_faccion](../resources/reglas/fenotipo_por_faccion.md)); después, el **tono de piel** con los pesos de esa ascendencia ([fenotipo_ascendencias](../resources/reglas/fenotipo_ascendencias.md)), y al final el **color de pelo** con los pesos de esa piel ([fenotipo_pelo](../resources/reglas/fenotipo_pelo.md)). Se emiten tres tags: `ascendencia/<slug>`, `piel/<slug>` y `pelo/<slug>`.
 
 - Una facción sin entrada en la regla no recibe fenotipo: queda librado al render (ver [apariencia.md §4](apariencia.md#4--sparse-por-diseño-lo-no-dicho-queda-librado-al-azar)).
 - El fenotipo es **apariencia visible**: no modifica atributos, rango, especialidad ni lealtad, y la prosa no lo convierte en rasgo de carácter.
+- El pelo es **lavado**: solo tonos naturales, sin tinturas ni canas, con rubios y pelirrojos solo en pieles claras. Barba y bigote llevan el mismo color.
+- `ascendencia`, `piel` y `pelo` se pueden fijar con `tag=`: lo fijado reemplaza al sorteo y lo demás se sortea compatible. Una combinación imposible (un pelo que no es natural, o que no cuadra con la piel) responde 409.
 - El sorteo usa una semilla derivada propia, así que agregarlo no altera el resto de las fases de una misma semilla.
 
 ### 2.6. `slug` y `especialidad`

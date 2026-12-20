@@ -193,9 +193,11 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
   canonizada más reciente.
 - El **fenotipo** (tags
   `ascendencia`, `piel`, `pelo`) sale del catálogo: la facción pondera la ascendencia y la
-  ascendencia pondera piel y pelo (`reglas/fenotipo_por_faccion`,
-  `reglas/fenotipo_ascendencias`). Es solo apariencia, sin efecto mecánico. Confederación:
-  latina y caucásica, más bien blanca, 20% rubios, negros como excepción (2%). Ejército
+  ascendencia pondera la piel y la piel pondera el pelo (`reglas/fenotipo_por_faccion`,
+  `reglas/fenotipo_ascendencias`, `reglas/fenotipo_pelo`). El pelo es lavado: tonos
+  naturales sin tinturas, promedio argentino con rubios y pelirrojos algo exagerados, y
+  barba y bigote del mismo color. Es solo apariencia, sin efecto mecánico. Confederación:
+  latina y caucásica, más bien blanca, 9% rubios, negros como excepción (3%). Ejército
   Rojo: más variado, tendencia caucásica, con negros. Los índices de malla siguen siendo
   del render de Cadena de Mando.
 - **Confederación**: uniforme todo verde militar, escarapela moderna, azul como color
