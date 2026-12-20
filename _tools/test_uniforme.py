@@ -73,7 +73,7 @@ def test_cloth_and_hair_indices_are_named():
     assert {"negro", "castano", "castano_claro", "rubio", "pelirrojo"} <= {c["slug"] for c in PASOS["pelo_colores"]}
 
 
-def test_facial_hair_only_for_men_with_even_odds():
+def test_facial_hair_step_is_even_and_armies_bend_it():
     for nombre, valores in (("barba", ["Ninguna", "Suave", "Completa", "Candado suave"]), ("bigote", ["No", "Sí"])):
         paso = STEPS[nombre]
         assert paso["si"] == {"sexo": ["Chico"]}
@@ -82,11 +82,17 @@ def test_facial_hair_only_for_men_with_even_odds():
         assert "reglas" not in paso
     pasos = [p["nombre"] for p in PASOS["pasos"]]
     assert pasos.index("peinado") < pasos.index("barba") < pasos.index("bigote")
-    for ejercito in ("rojo", "confederacion"):
-        front = _front(ejercito)
-        for perfil in [front["base"], *front["puestos"].values()]:
-            assert not {"barba", "bigote"} & set(perfil), ejercito
-        assert not {"barba", "bigote"} & set(front.get("reglas", {})), ejercito
+    # The general step stays even; each army bends it in its own profile.
+    conf, rojo = _front("confederacion"), _front("rojo")
+    assert conf["base"]["barba"] == {"Ninguna": 1}  # Confederación: no beards...
+    capellan = conf["puestos"]["Capellán"]["barba"]
+    assert capellan["Ninguna"] / sum(capellan.values()) < 0.25  # ...but the chaplain beats the 75 % average
+    assert "vello_chica" not in conf  # Confederación women: never
+    lider = rojo["puestos"]["Sargento"]
+    assert lider["barba"] == {"Completa": 1} and lider["bigote"] == {"Sí": 1}
+    vello = rojo["vello_chica"]
+    assert vello["barba"]["Ninguna"] / sum(vello["barba"].values()) == 0.99
+    assert vello["bigote"]["No"] / sum(vello["bigote"].values()) == 0.99
 
 
 def test_no_backwards_cap_step():
