@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- group: piel-heredada
+  priority: medium
+  changes:
+    - fix(resources/reglas): `piel_tono` traduce las hojas viejas: `triguena` a oliva (2) y `oscura` a morena (3); antes salían sin tono y el juego sorteaba la piel
 - group: pelo-lavado
   priority: medium
   changes:
