@@ -7,7 +7,7 @@ doc: 1_trasfondo/facciones/ejercito-rojo.md
 tags: ["catalogo/faccion", "faccion/ejercito_rojo"]
 ---
 
-Ficha de lore: ejercito-rojo. El Ejército Rojo no tiene una identidad propia: es la unión de muchísimos pueblos libres del sur del continente, principalmente de la vieja Argentina. Se nombra a Bahía Blanca como su capital, pero de lo que pasa más al sur se sabe poco, y decir que esa población está «bajo su control» es decir muchísimo.
+Ficha de lore: ejercito-rojo. El Ejército Rojo no tiene una identidad propia: es la unión de muchísimos pueblos libres del sur del continente, principalmente de la vieja Argentina. Bahía Blanca fue su cuna, cuando todavía se llamaba Ejército del Sur. Capital no tiene: de lo que pasa más al sur se sabe poco, y decir que esa población está «bajo su control» es decir muchísimo.
 
 ## Iconografía
 
