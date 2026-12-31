@@ -85,7 +85,7 @@ La prosa del vínculo vive en el [historial.md](historial.md), en el hito que lo
 
 ```yaml
 historial:
-  - fecha: 2024-05-01
+  - fecha: 2168-05-01
     tipo: formacion_lealtad
     actores: [K9F2H3M4]
     descripcion: "Cabo Sosa lo saca a rastras de la Zanja bajo fuego. Desde entonces, confianza ciega."
