@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- group: frontera-en-silencio
+  priority: medium
+  changes:
+    - docs(PRD, README): en 2178 la Zanja de Alsina es una frontera en silencio, salvo Bahía Blanca; la gran batalla fue en 2168
+
 - group: zanja-de-alsina
   priority: medium
   changes:

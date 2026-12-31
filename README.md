@@ -10,7 +10,7 @@ aliases:
 
 `syv-pj` es el módulo de la entidad mínima de *Subordinación y Valor* (SyV): el personaje. No es una aplicación — es un conjunto de contratos, catálogos y reglas en Markdown que define qué es un personaje en este universo, cómo se clasifica, cómo muta en el tiempo y cómo se opera sobre él a través de una API. El módulo es autónomo: no depende de ningún otro repo y sirve de base para cualquier uso — diégesis y narrativa, juego de estrategia, juego de rol, generación de fichas visuales — sin favorecer ninguno.
 
-El universo en que habita este personaje es *Subordinación y Valor*: año 2178, la guerra arrastra dieciocho años en la Zanja de Alsina, la Confederación Argentina y el Ejército Rojo se enfrentan bajo el Anatema Mecánico — sin drones, sin computación en campo, con voz, gesto y banderín. El módulo es fiel a ese universo: usa su terminología, sus facciones, sus rangos, su espíritu. El consumidor decide el uso; `syv-pj` clasifica, almacena y entrega.
+El universo en que habita este personaje es *Subordinación y Valor*: año 2178, la guerra arrastra dieciocho años sin paz firmada, con la Zanja de Alsina como frontera, y la Confederación Argentina y el Ejército Rojo se enfrentan bajo el Anatema Mecánico — sin drones, sin computación en campo, con voz, gesto y banderín. El módulo es fiel a ese universo: usa su terminología, sus facciones, sus rangos, su espíritu. El consumidor decide el uso; `syv-pj` clasifica, almacena y entrega.
 
 ---
 
