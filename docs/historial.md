@@ -20,14 +20,14 @@ Arranca vacío. Un personaje recién canonizado se entrega con `historial: []` �
 
 ```yaml
 historial:
-  - fecha: 2024-03-12
+  - fecha: 2168-03-12
     tipo: agregar_tag
     actores: []
     descripcion: "Aprueba el curso de tirador; suma la habilidad de francotirador."
     encuentro: null
     metadata: { categoria: habilidad, valor: francotirador }
 
-  - fecha: 2024-05-01
+  - fecha: 2168-05-01
     tipo: combate
     actores: [K9F2H3M4, SLG3D7K2]
     descripcion: "Defiende la Zanja de Alsina y cae herido cubriendo la retirada."

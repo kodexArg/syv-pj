@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- group: ejemplos-2168
+  priority: low
+  changes:
+    - docs(historial, nemesis-y-aliados): los ejemplos de la Zanja de Alsina pasan de 2024 a 2168
+
 - group: frontera-en-silencio
   priority: medium
   changes:
