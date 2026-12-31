@@ -30,9 +30,9 @@ El módulo es:
 
 El personaje existe dentro de *Subordinación y Valor*:
 
-- **Año 2178.** La guerra arrastra dieciocho años. El frente es la **Zanja de Alsina**, una franja arrasada que cruza la Patagonia. Niebla helada, comunicaciones rotas, ningún bando logra ruptura.
+- **Año 2178.** La guerra arrastra dieciocho años. El frente es la **Zanja de Alsina**, una franja arrasada que cruza la Patagonia y que desde 2169 es la frontera de la Confederación. No hay paz firmada. Niebla helada, comunicaciones rotas, ningún bando logra ruptura.
 - **Confederación Argentina.** Estado centralizado con base en Ciudad Dársena. Escuadras regulares de once soldados, militarizadas, lideradas por un Sargento, cadena de mando formal. Suelen estar acompañados por miembros del Clero, usualmente la S.I.A. Sagrada Inquisición Argentina y/o del cuerpo de Capellanes. Menos común pueden asistir ingenieros o técnicos especialistas.
-- **Ejército Rojo.** Conglomerado de milicias obreras y portuarias nacidas de la revolución fabril de Bahía Blanca. Sin uniformes estandarizados; cada célula obedece a un Camarada o Puntero, y las particularidades, armamento y tamaño varían enormemente de acuerdo a la facción interna que la lidere,.
+- **Ejército Rojo.** Conglomerado de milicias obreras y portuarias nacidas de la revolución fabril de Bahía Blanca, su cuna, donde empezó como Ejército del Sur. Sin uniformes estandarizados; cada célula obedece a un Camarada o Puntero, y las particularidades, armamento y tamaño varían enormemente de acuerdo a la facción interna que la lidere,.
 - **Anatema Mecánico.** Prohibición universal de tecnología avanzada. La coordinación es voz, gesto y banderín. No hay drones, no hay computación en campo, no hay armamento inteligente.
 
 ---

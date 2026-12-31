@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- group: zanja-de-alsina
+  priority: medium
+  changes:
+    - docs(PRD): la Zanja de Alsina es la frontera desde 2169 y la guerra sigue; Bahía Blanca es la cuna del Ejército Rojo
+    - docs(resources/facciones): el Ejército Rojo no tiene capital; Bahía Blanca fue su cuna, como Ejército del Sur
+
 - group: piezas-vestuario
   priority: medium
   changes:
