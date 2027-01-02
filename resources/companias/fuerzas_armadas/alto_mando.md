@@ -1,7 +1,7 @@
 ---
 title: "Compañía tipo — Alto Mando, Confederación Argentina"
 slug: alto_mando
-nombre: Comando y Servicios
+nombre: Plana Mayor
 faccion: fuerzas_armadas
 numero: 1
 total: 120

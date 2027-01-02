@@ -1,7 +1,7 @@
 ---
 title: "Compañía tipo — Arsenales, Ejército Rojo"
 slug: arsenales
-nombre: El Taller
+nombre: Arsenales
 faccion: ejercito_rojo
 numero: 4
 total: 74
@@ -43,7 +43,7 @@ pelotones:
 
 # Compañía tipo — Arsenales, Ejército Rojo
 
-**El Taller**, la Compañía Nro. 4: 74 personas. Guarda la munición, el combustible y los víveres, y arregla lo que se rompe.
+**Arsenales**, la Compañía Nro. 4: 74 personas. Guarda la munición, el combustible y los víveres, y arregla lo que se rompe.
 
 La conduce un Adjunto, que entra por formación profesional. Sus escuadras las conduce un Cabo, también las de 11. Ser Líder Revolucionario es opcional.
 

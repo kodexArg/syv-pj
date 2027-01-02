@@ -6,7 +6,7 @@
   priority: high
   changes:
     - feat(resources/companias): compañía tipo de Alto Mando para los dos ejércitos, 120 personas en la Confederación y 250 en el Ejército Rojo
-    - feat(resources/companias): Intendencia, Sanidad, Arsenales y Transporte para los dos ejércitos; el Cuartel General queda completo
+    - feat(resources/companias): Intendencia, Sanitarios, Arsenales y Logística para los dos ejércitos, y Rancho aparte en el Ejército Rojo; el Cuartel General queda completo
     - test(_tools): `test_companias` comprueba tamaños, totales, mandos y slugs
     - docs(SPINE, PRD, casos-de-uso): composición de las fuerzas, Cuartel General y organización política del Ejército Rojo
 

@@ -5,14 +5,14 @@ nombre: Arsenales
 faccion: fuerzas_armadas
 numero: 4
 total: 74
-conduce: Teniente de Logística
+conduce: Teniente de Arsenales
 depende_de: Teniente Primero
 tags: ["catalogo/compania", "faccion/fuerzas_armadas"]
 rangos_propios: []
 pelotones:
 - nombre: Depósitos
-  conduce: Teniente de Logística
-  jefe: {puesto: Teniente de Logística, rango: teniente, profesion: furriel}
+  conduce: Teniente de Arsenales
+  jefe: {puesto: Teniente de Arsenales, rango: teniente, profesion: furriel}
   escuadras:
   - nombre: Depósito
     veces: 2

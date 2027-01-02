@@ -1,7 +1,7 @@
 ---
-title: "Compañía tipo — Sanidad, Confederación Argentina"
-slug: sanidad
-nombre: Sanidad
+title: "Compañía tipo — Sanitarios, Confederación Argentina"
+slug: sanitarios
+nombre: Sanitarios
 faccion: fuerzas_armadas
 numero: 3
 total: 86
@@ -38,8 +38,8 @@ pelotones:
     - {puesto: Conductor, cantidad: 2, rango: null, profesion: conductor}
 ---
 
-# Compañía tipo — Sanidad, Confederación Argentina
+# Compañía tipo — Sanitarios, Confederación Argentina
 
-**Sanidad**, la Compañía Nro. 3: 86 personas. Recoge a los heridos, los atiende y los devuelve a sus escuadras.
+**Sanitarios**, la Compañía Nro. 3: 86 personas. Recoge a los heridos, los atiende y los devuelve a sus escuadras.
 
-Su par es [la del otro ejército](../ejercito_rojo/sanidad.md). Cómo se lee: [_moc-companias](../_moc-companias.md).
+Su par es [la del otro ejército](../ejercito_rojo/sanitarios.md). Cómo se lee: [_moc-companias](../_moc-companias.md).

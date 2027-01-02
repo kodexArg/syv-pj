@@ -12,11 +12,12 @@ Una **compañía tipo** es la plantilla de una compañía: sus pelotones, sus es
 
 | Tipo | Confederación Argentina | Ejército Rojo |
 |---|---|---|
-| `alto_mando` | [Comando y Servicios](fuerzas_armadas/alto_mando.md) | [Plana Mayor](ejercito_rojo/alto_mando.md) |
-| `intendencia` | [Intendencia](fuerzas_armadas/intendencia.md) | [El Rancho](ejercito_rojo/intendencia.md) |
-| `sanidad` | [Sanidad](fuerzas_armadas/sanidad.md) | [El Hospital](ejercito_rojo/sanidad.md) |
-| `arsenales` | [Arsenales](fuerzas_armadas/arsenales.md) | [El Taller](ejercito_rojo/arsenales.md) |
-| `transporte` | [Transporte](fuerzas_armadas/transporte.md) | [Los Camiones](ejercito_rojo/transporte.md) |
+| `alto_mando` | [Plana Mayor](fuerzas_armadas/alto_mando.md) | [Plana Mayor](ejercito_rojo/alto_mando.md) |
+| `intendencia` | [Intendencia](fuerzas_armadas/intendencia.md) | [Intendencia](ejercito_rojo/intendencia.md) |
+| `sanitarios` | [Sanitarios](fuerzas_armadas/sanitarios.md) | [Sanitarios](ejercito_rojo/sanitarios.md) |
+| `arsenales` | [Arsenales](fuerzas_armadas/arsenales.md) | [Arsenales](ejercito_rojo/arsenales.md) |
+| `logistica` | [Logística](fuerzas_armadas/logistica.md) | [Logística](ejercito_rojo/logistica.md) |
+| `rancho` | dentro de Intendencia | [Rancho](ejercito_rojo/rancho.md) |
 
 ## Cómo se lee un archivo
 

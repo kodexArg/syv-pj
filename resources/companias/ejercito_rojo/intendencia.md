@@ -1,45 +1,41 @@
 ---
 title: "Compañía tipo — Intendencia, Ejército Rojo"
 slug: intendencia
-nombre: El Rancho
+nombre: Intendencia
 faccion: ejercito_rojo
 numero: 2
 total: 88
-conduce: Adjunto de Rancho
+conduce: Adjunto de Intendencia
 depende_de: Principal de Logística
 tags: ["catalogo/compania", "faccion/ejercito_rojo"]
 rangos_propios:
 - {slug: adjunto, nombre: Adjunto, requires: {require_all: [habilidad/md/2]}}
 pelotones:
-- nombre: Cocinas
-  conduce: Adjunto de Rancho
-  jefe: {puesto: Adjunto de Rancho, rango: adjunto, profesion: ranchero}
+- nombre: Barracas
+  conduce: Adjunto de Intendencia
+  jefe: {puesto: Adjunto de Intendencia, rango: adjunto, profesion: furriel}
   escuadras:
-  - nombre: Cocina
+  - nombre: Barraca
     veces: 6
     puestos:
-    - {puesto: Cabo, rango: cabo, profesion: ranchero}
-    - {puesto: Ranchero, cantidad: 6, rango: null, profesion: ranchero}
-- nombre: Raciones
-  conduce: Adjunto de Raciones
-  jefe: {puesto: Adjunto de Raciones, rango: adjunto, profesion: ranchero}
+    - {puesto: Cabo, rango: cabo, profesion: furriel}
+    - {puesto: Furriel, cantidad: 3, rango: null, profesion: furriel}
+    - {puesto: Artesano, cantidad: 3, rango: null, profesion: artesano}
+- nombre: Pertrechos
+  conduce: Adjunto de Pertrechos
+  jefe: {puesto: Adjunto de Pertrechos, rango: adjunto, profesion: furriel}
   escuadras:
-  - nombre: Raciones
-    veces: 3
+  - nombre: Pertrechos
+    veces: 4
     puestos:
-    - {puesto: Cabo, rango: cabo, profesion: ranchero}
-    - {puesto: Ranchero, cantidad: 10, rango: null, profesion: ranchero}
-  - nombre: Reparto
-    veces: 1
-    puestos:
-    - {puesto: Cabo, rango: cabo, profesion: conductor}
-    - {puesto: Conductor, cantidad: 10, rango: null, profesion: conductor}
+    - {puesto: Cabo, rango: cabo, profesion: furriel}
+    - {puesto: Furriel, cantidad: 10, rango: null, profesion: furriel}
 ---
 
 # Compañía tipo — Intendencia, Ejército Rojo
 
-**El Rancho**, la Compañía Nro. 2: 88 personas. Cocina para el Cuartel General y la reserva, y arma la ración de todo el cuerpo.
+**Intendencia**, la Compañía Nro. 2: 88 personas. Aloja, viste y equipa al cuerpo: levanta y mantiene las barracas y reparte los pertrechos.
 
 La conduce un Adjunto, que entra por formación profesional. Sus escuadras las conduce un Cabo, también las de 11. Ser Líder Revolucionario es opcional.
 
-Su par es [la del otro ejército](../fuerzas_armadas/intendencia.md). Cómo se lee: [_moc-companias](../_moc-companias.md).
+No cocina: de eso se ocupa [Rancho](rancho.md), que en el Ejército Rojo es una compañía aparte. Su par es [la del otro ejército](../fuerzas_armadas/intendencia.md). Cómo se lee: [_moc-companias](../_moc-companias.md).

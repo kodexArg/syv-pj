@@ -1,7 +1,7 @@
 ---
-title: "Compañía tipo — Sanidad, Ejército Rojo"
-slug: sanidad
-nombre: El Hospital
+title: "Compañía tipo — Sanitarios, Ejército Rojo"
+slug: sanitarios
+nombre: Sanitarios
 faccion: ejercito_rojo
 numero: 3
 total: 86
@@ -39,12 +39,12 @@ pelotones:
     - {puesto: Conductor, cantidad: 2, rango: null, profesion: conductor}
 ---
 
-# Compañía tipo — Sanidad, Ejército Rojo
+# Compañía tipo — Sanitarios, Ejército Rojo
 
-**El Hospital**, la Compañía Nro. 3: 86 personas. Recoge a los heridos, los atiende y los devuelve. Estudia el aire, el agua y las epidemias.
+**Sanitarios**, la Compañía Nro. 3: 86 personas. Recoge a los heridos, los atiende y los devuelve. Estudia el aire, el agua y las epidemias.
 
 La conduce un Adjunto, que entra por formación profesional. Sus escuadras las conduce un Cabo, también las de 11. Ser Líder Revolucionario es opcional.
 
 Donde la Confederación tiene una Capellanía, el Ejército Rojo tiene un Laboratorio.
 
-Su par es [la del otro ejército](../fuerzas_armadas/sanidad.md). Cómo se lee: [_moc-companias](../_moc-companias.md).
+Su par es [la del otro ejército](../fuerzas_armadas/sanitarios.md). Cómo se lee: [_moc-companias](../_moc-companias.md).

@@ -24,8 +24,8 @@ pelotones:
     - {puesto: Geógrafo, rango: null, profesion: null, lider_revolucionario: opcional, requires: {require_all: [habilidad/le/3, habilidad/mo/2]}, a_cargo: null, hace: "El terreno, el agua y el clima."}
     - {puesto: Matemático, rango: null, profesion: null, lider_revolucionario: opcional, requires: {require_all: [habilidad/cr/3]}, a_cargo: null, hace: "La cifra y el cálculo."}
     - {puesto: Ingeniero, rango: null, profesion: null, lider_revolucionario: opcional, requires: {require_all: [habilidad/tc/3]}, a_cargo: null, hace: "Máquinas, puentes y fortificación."}
-    - {puesto: Principal de Logística, rango: null, profesion: null, lider_revolucionario: opcional, requires: {require_all: [habilidad/it/3]}, a_cargo: "Arsenales, Transporte y El Rancho", hace: "Munición, comida y movimiento."}
-    - {puesto: Principal Sanitario, rango: null, profesion: null, lider_revolucionario: opcional, requires: {require_all: [habilidad/sa/3]}, a_cargo: Sanidad, hace: "La salud del cuerpo: heridos, epidemias y aire tóxico."}
+    - {puesto: Principal de Logística, rango: null, profesion: null, lider_revolucionario: opcional, requires: {require_all: [habilidad/it/3]}, a_cargo: "Intendencia, Rancho, Arsenales y Logística", hace: "Munición, comida y movimiento."}
+    - {puesto: Principal Sanitario, rango: null, profesion: null, lider_revolucionario: opcional, requires: {require_all: [habilidad/sa/3]}, a_cargo: Sanitarios, hace: "La salud del cuerpo: heridos, epidemias y aire tóxico."}
     - {puesto: Comisario, rango: comisario, profesion: null, lider_revolucionario: nunca, requires: {require_all: [habilidad/md/3]}, a_cargo: Paz Interior, hace: "Vigila que los que mandan den la talla y puede desplazarlos. No manda tropa de combate."}
   - nombre: Comunicaciones
     veces: 1

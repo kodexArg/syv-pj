@@ -71,8 +71,7 @@ def test_compania(ruta: Path):
 
     if "depende_de" in c:
         mando = _frontmatter(ruta.with_name("alto_mando.md"))
-        jefes = {q["puesto"] for d in (mando, _frontmatter(ruta.with_name("arsenales.md"))) for q in _puestos(d)}
-        assert c["depende_de"] in jefes
+        assert c["depende_de"] in {q["puesto"] for q in _puestos(mando)}
 
     propios = {(r.get("faccion", c["faccion"]), r["slug"]) for r in c["rangos_propios"]}
     for faccion, slug in propios:

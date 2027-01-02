@@ -1,18 +1,18 @@
 ---
-title: "Compañía tipo — Transporte, Confederación Argentina"
-slug: transporte
-nombre: Transporte
+title: "Compañía tipo — Logística, Confederación Argentina"
+slug: logistica
+nombre: Logística
 faccion: fuerzas_armadas
 numero: 5
 total: 90
-conduce: Teniente de Transporte
-depende_de: Teniente de Logística
+conduce: Teniente de Logística
+depende_de: Teniente Primero
 tags: ["catalogo/compania", "faccion/fuerzas_armadas"]
 rangos_propios: []
 pelotones:
 - nombre: Primer convoy
-  conduce: Teniente de Transporte
-  jefe: {puesto: Teniente de Transporte, rango: teniente, profesion: conductor}
+  conduce: Teniente de Logística
+  jefe: {puesto: Teniente de Logística, rango: teniente, profesion: conductor}
   escuadras:
   - nombre: Convoy
     veces: 4
@@ -30,8 +30,8 @@ pelotones:
     - {puesto: Conductor, cantidad: 10, rango: null, profesion: conductor}
 ---
 
-# Compañía tipo — Transporte, Confederación Argentina
+# Compañía tipo — Logística, Confederación Argentina
 
-**Transporte**, la Compañía Nro. 5: 90 personas. Lleva la munición y la comida a las compañías, y mueve a la infantería.
+**Logística**, la Compañía Nro. 5: 90 personas. Lleva la munición y la comida a las compañías, y mueve a la infantería.
 
-Su par es [la del otro ejército](../ejercito_rojo/transporte.md). Cómo se lee: [_moc-companias](../_moc-companias.md).
+Su par es [la del otro ejército](../ejercito_rojo/logistica.md). Cómo se lee: [_moc-companias](../_moc-companias.md).

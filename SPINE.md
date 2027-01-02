@@ -266,7 +266,7 @@ El consumidor decide cuántas usa y dónde.
 - **Compañía tipo**: la plantilla de un tipo de compañía, con sus pelotones, sus escuadras y
   su mando. No nombra a nadie. Vive en `resources/companias/<faccion>/<tipo>.md`; el mismo tipo
   lleva el mismo nombre de archivo en los dos ejércitos. Cerrada: `alto_mando`; en el catálogo,
-  `intendencia`, `sanidad`, `arsenales` y `transporte`.
+  `intendencia`, `sanitarios`, `arsenales`, `logistica` y, solo en el Rojo, `rancho`.
 - **Ejército por defecto**: la conformación clásica de la Confederación y la del Ejército
   Rojo, como lista de compañías tipo.
 
@@ -283,12 +283,11 @@ El Ejército Rojo es un ejército equivalente, no uno improvisado; cambia su org
 política. Su cuerpo lo conduce el **Comandante en Jefe del Ejército Rojo**, llamado
 Comandante: es el par del Capitán. Canon de Gabriel.
 
-**Máxima semejanza estructural, divergencia de registro.** Las dos cadenas de mando son lo más
-parecidas posible: mismos escalones, mismos tamaños y mismas funciones. La unidad se llama
-**Compañía** en los dos ejércitos. En la nomenclatura divergen por registro y organización
-política: la **Confederación Argentina** respeta la nomenclatura militar actual (Ejército
-Argentino; ej. **Intendencia**), mientras que el **Ejército Rojo** adopta nomenclatura
-coloquial (ej. **El Rancho**). Canon de Gabriel.
+**Máxima semejanza.** Las dos cadenas de mando son lo más parecidas posible: mismos escalones,
+mismos tamaños y mismas funciones. La unidad se llama **Compañía** en los dos ejércitos y las
+compañías llevan el mismo nombre: **Plana Mayor, Intendencia, Sanitarios, Arsenales y
+Logística**. La diferencia es que el Ejército Rojo tiene **Rancho** como compañía aparte: su
+Intendencia se ocupa de las barracas y los pertrechos, y no cocina. Canon de Gabriel.
 
 ### Ejército Rojo: Líderes y Comisarios
 
@@ -325,10 +324,8 @@ Canon de Gabriel. Define puestos, nunca personas.
 
 ### Un cuerpo: Cuartel General más infantería
 
-Un cuerpo son 25 compañías: las cinco del Cuartel General (en la Confederación, según
-nomenclatura del Ejército Argentino: Comando y Servicios, Intendencia, Sanidad, Arsenales y
-Transporte; en el Ejército Rojo, con su registro coloquial, empezando por El Rancho) y, al
-menos, veinte de infantería especializada, con escuadras tipificadas de 7, 11 o 16. El Cuartel
+Un cuerpo son las compañías del Cuartel General —cinco en la Confederación, seis en el
+Ejército Rojo— y, al menos, veinte de infantería especializada, con escuadras tipificadas de 7, 11 o 16. El Cuartel
 General da de comer a la reserva y arma la ración de todo el ejército.
 
 ### Cuartel General: Compañía Nro. 1 de la Confederación
@@ -339,7 +336,7 @@ Canon de Gabriel. Define puestos, nunca personas.
   Capitán (estrategia), Teniente Primero (logística), Capellán Mayor, Teniente de
   Inteligencia Militar, Criptógrafo Mayor, Inquisidor y Priora.
 - **Dependen del Capitán**: el Teniente Edecán y, de este, el Edecán.
-- **Del Teniente Primero**: el Teniente de Logística.
+- **Del Teniente Primero**: el Teniente de Logística y el Teniente de Arsenales.
 - **Del Capellán Mayor**: el Teniente Sanitario y el Teniente de Intendencia.
 - **Del Teniente de Inteligencia Militar**: el Oficial de Inteligencia.
 - **Del Criptógrafo Mayor**: dos Ayudantes Criptógrafos. Se ocupa solo de las
@@ -362,13 +359,9 @@ Canon de Gabriel. Define puestos, nunca personas.
 
 ## Decisiones abiertas (no escribir como cerradas hasta que el líder confirme)
 
-- **Nombres de las compañías del Cuartel General e infantería**: criterio fijado
-  (nomenclatura militar actual en la Confederación; registro coloquial en el Ejército Rojo,
-  con **Intendencia / El Rancho** cerrado). Falta cerrar el resto de los pares y quién conduce
-  cada compañía roja.
-- **Compañías 2 a 5 del Ejército Rojo**: están en el catálogo sin confirmar, salvo el nombre
-  El Rancho. Falta confirmar El Hospital, El Taller y Los Camiones, que las conduzcan Adjuntos y
-  que un Cabo conduzca escuadras de servicios de 11.
+- **Nombres de las compañías de infantería**: sin definir.
+- **Compañías de servicios del Ejército Rojo**: los nombres están cerrados. Falta confirmar que
+  las conduzcan Adjuntos, que un Cabo conduzca escuadras de 11 y la composición de Intendencia.
 - **Rango del Jefe de Escuadra rojo**: Líder Revolucionario es un reconocimiento, no un rango.
   Falta el rango de quien conduce una escuadra de armas. Hasta entonces, el catálogo de rangos
   conserva `lider_revolucionario`.
