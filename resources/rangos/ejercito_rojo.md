@@ -12,6 +12,9 @@ rangos:
   edad_min: 18
   edad_max: 40
   mando_default: cabo
+  requires:
+    require_all:
+    - habilidad/em/1
 - slug: soldado_revolucionario
   nombre: Soldado Revolucionario
   faccion: ejercito_rojo
@@ -23,6 +26,9 @@ rangos:
   edad_min: 18
   edad_max: 40
   mando_default: cabo
+  requires:
+    require_all:
+    - habilidad/em/2
 - slug: tecnico_voluntario
   nombre: Técnico Voluntario
   faccion: ejercito_rojo
@@ -34,6 +40,9 @@ rangos:
   edad_min: 18
   edad_max: 55
   mando_default: lider_revolucionario
+  requires:
+    require_all:
+    - habilidad/cr/1
 - slug: cabo
   nombre: Cabo
   faccion: ejercito_rojo
@@ -46,6 +55,10 @@ rangos:
   edad_max: 45
   mando_default: lider_revolucionario
   mando: escuadra
+  requires:
+    require_all:
+    - habilidad/em/2
+    - habilidad/md/1
 - slug: comisario
   nombre: Comisario del Partido
   faccion: ejercito_rojo
@@ -58,6 +71,10 @@ rangos:
   edad_max: 55
   mando_default: lider_revolucionario
   mando: escuadra
+  requires:
+    require_all:
+    - habilidad/em/2
+    - habilidad/md/1
 - slug: lider_revolucionario
   nombre: Líder Revolucionario
   faccion: ejercito_rojo
@@ -70,6 +87,10 @@ rangos:
   edad_max: 50
   mando_default: null
   mando: peloton
+  requires:
+    require_all:
+    - habilidad/em/2
+    - habilidad/md/2
 ---
 
 Escalera jerárquica del **Ejército Rojo** — ejercito-rojo.

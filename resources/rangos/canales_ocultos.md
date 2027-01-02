@@ -24,6 +24,9 @@ rangos:
   edad_max: 65
   mando_default: null
   mando: red_canales
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Canales Ocultos** — canales-ocultos.

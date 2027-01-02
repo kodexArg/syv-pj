@@ -24,6 +24,9 @@ rangos:
   edad_max: 90
   mando_default: null
   mando: enjambre
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Los Remanentes** — los-remanentes.

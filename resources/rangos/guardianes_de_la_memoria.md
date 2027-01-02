@@ -24,6 +24,9 @@ rangos:
   edad_max: 75
   mando_default: null
   mando: camara_archivos
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Guardianes de la Memoria** — guardianes-de-la-memoria.

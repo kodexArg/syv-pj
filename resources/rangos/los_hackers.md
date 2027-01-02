@@ -24,6 +24,9 @@ rangos:
   edad_max: 50
   mando_default: null
   mando: nodo_clandestino
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Los Hackers** — los-hackers.

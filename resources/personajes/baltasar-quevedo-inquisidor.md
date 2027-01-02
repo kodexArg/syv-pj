@@ -20,6 +20,9 @@ tags:
 - faccion/iglesia
 - subfaccion/inquisicion
 - rango/novicio
+- profesion/soldado
+- habilidad/em/2
+- entrenamiento/em/2
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/terco

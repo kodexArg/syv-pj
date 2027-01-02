@@ -12,6 +12,9 @@ rangos:
   edad_min: 18
   edad_max: 24
   mando_default: soldado_linea
+  requires:
+    require_all:
+    - habilidad/em/1
 - slug: soldado_linea
   nombre: Soldado
   faccion: fuerzas_armadas
@@ -23,6 +26,9 @@ rangos:
   edad_min: 19
   edad_max: 30
   mando_default: cabo
+  requires:
+    require_all:
+    - habilidad/em/2
 - slug: cabo
   nombre: Cabo
   faccion: fuerzas_armadas
@@ -35,6 +41,10 @@ rangos:
   edad_max: 35
   mando_default: sargento
   mando: escuadra
+  requires:
+    require_all:
+    - habilidad/em/2
+    - habilidad/md/1
 - slug: cabo_primero
   nombre: Cabo Primero
   faccion: fuerzas_armadas
@@ -47,6 +57,10 @@ rangos:
   edad_max: 40
   mando_default: sargento
   mando: escuadra
+  requires:
+    require_all:
+    - habilidad/em/2
+    - habilidad/md/1
 - slug: sargento
   nombre: Sargento
   faccion: fuerzas_armadas
@@ -59,6 +73,10 @@ rangos:
   edad_max: 45
   mando_default: teniente
   mando: peloton
+  requires:
+    require_all:
+    - habilidad/em/2
+    - habilidad/md/1
 - slug: oficial_criptografo
   nombre: Oficial Criptógrafo
   faccion: fuerzas_armadas
@@ -70,6 +88,9 @@ rangos:
   edad_min: 24
   edad_max: 50
   mando_default: sargento
+  requires:
+    require_all:
+    - habilidad/cr/2
 - slug: capellan
   nombre: Capellán
   faccion: fuerzas_armadas
@@ -81,6 +102,10 @@ rangos:
   edad_min: 28
   edad_max: 60
   mando_default: sargento
+  requires:
+    require_all:
+    - titulo/sacerdote
+    - habilidad/em/2
 - slug: teniente
   nombre: Teniente
   faccion: fuerzas_armadas
@@ -93,6 +118,11 @@ rangos:
   edad_max: 50
   mando_default: coronel
   mando: compania
+  requires:
+    require_all:
+    - habilidad/em/1
+    - habilidad/md/2
+    atributos: {mente: 5}
 - slug: coronel
   nombre: Coronel
   faccion: fuerzas_armadas
@@ -105,6 +135,11 @@ rangos:
   edad_max: 60
   mando_default: null
   mando: regimiento
+  requires:
+    require_all:
+    - habilidad/em/1
+    - habilidad/md/3
+    atributos: {mente: 5}
 ---
 
 Escalera jerárquica de **Fuerzas Armadas** — fuerzas-armadas.

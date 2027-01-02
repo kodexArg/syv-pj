@@ -19,6 +19,9 @@ atributos:
 tags:
 - faccion/resistencia_subterranea
 - rango/militante_resistencia
+- profesion/soldado
+- habilidad/em/2
+- entrenamiento/em/2
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/vanguardia

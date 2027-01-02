@@ -7,7 +7,7 @@ descripcion: Años de práctica le dan una calma que los reclutas no pueden fing
 peso_narrativo: 3
 requires:
   require_any:
-    - habilidad/tiro_de_precision
+    - habilidad/em/3
 efecto:
   - objetivo: attr.mente
     mod: 2
@@ -18,4 +18,4 @@ tags:
 
 Años de práctica le dan una calma que los reclutas no pueden fingir.
 
-Requiere: [tiro_de_precision](../habilidad/tiro_de_precision.md).
+Requiere: [em](../habilidad/em.md) III.

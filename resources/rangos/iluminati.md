@@ -24,6 +24,9 @@ rangos:
   edad_max: 80
   mando_default: null
   mando: circulo_interno
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Iluminati** — [iluminati]().

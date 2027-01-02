@@ -46,6 +46,10 @@ rangos:
   edad_max: 65
   mando_default: canonigo
   mando: parroquia
+  requires:
+    require_all:
+    - titulo/sacerdote
+    - habilidad/md/1
 - slug: canonigo
   nombre: Canónigo
   faccion: iglesia
@@ -58,6 +62,10 @@ rangos:
   edad_max: 70
   mando_default: obispo
   mando: dicasterio
+  requires:
+    require_all:
+    - titulo/sacerdote
+    - habilidad/md/1
 - slug: obispo
   nombre: Obispo
   faccion: iglesia
@@ -70,6 +78,10 @@ rangos:
   edad_max: 75
   mando_default: cardenal
   mando: diocesis
+  requires:
+    require_all:
+    - titulo/sacerdote
+    - habilidad/md/1
 - slug: cardenal
   nombre: Cardenal
   faccion: iglesia
@@ -82,6 +94,10 @@ rangos:
   edad_max: 80
   mando_default: null
   mando: curia
+  requires:
+    require_all:
+    - titulo/sacerdote
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Iglesia Católica** — [iglesia]().

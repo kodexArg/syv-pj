@@ -9,10 +9,17 @@ tags:
 
 # Habilidades — Mapa de contenido
 
-5 habilidades.
+12 campos, cada uno con niveles I a III.
 
-- [Combate cuerpo a cuerpo](combate_cuerpo_a_cuerpo.md)
-- [Liderazgo](liderazgo.md)
-- [Manejo de explosivos](manejo_de_explosivos.md)
-- [Primeros auxilios](primeros_auxilios.md)
-- [Tiro de precisión](tiro_de_precision.md)
+- [EM — Entrenamiento militar](em.md)
+- [MD — Mando](md.md)
+- [SA — Sanidad](sa.md)
+- [IT — Intendencia](it.md)
+- [TC — Técnica](tc.md)
+- [CR — Criptografía](cr.md)
+- [IM — Inteligencia militar](im.md)
+- [LE — Letras y artes](le.md)
+- [TR — Trato](tr.md)
+- [CA — Calle](ca.md)
+- [MO — Monte y río](mo.md)
+- [OC — Oculto](oc.md)

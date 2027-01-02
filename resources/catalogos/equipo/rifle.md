@@ -11,7 +11,7 @@ alcance: largo
 requires:
   require_any:
     - especialidad/combate/tirador
-    - habilidad/tiro_de_precision
+    - habilidad/em/3
 tags:
   - catalogo/equipo
   - equipo/arma/rifle
@@ -19,4 +19,4 @@ tags:
 
 Rifle con mira para tiro a distancia. Pide pulso y posición.
 
-Requiere: [tiro_de_precision](../habilidad/tiro_de_precision.md) o especialidad tirador. Relacionado: [tirador](../aspecto/tirador.md).
+Requiere: [em](../habilidad/em.md) III o especialidad tirador. Relacionado: [tirador](../aspecto/tirador.md).

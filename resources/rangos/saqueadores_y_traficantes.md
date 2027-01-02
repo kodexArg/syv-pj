@@ -24,6 +24,9 @@ rangos:
   edad_max: 60
   mando_default: null
   mando: cuadrilla
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Saqueadores y Traficantes** — saqueadores-y-traficantes.

@@ -20,8 +20,10 @@ aliases:
 | [_moc-especialidades](especialidades/_moc-especialidades.md) | Roles de personaje (`especialidad/oficio`, `especialidad/combate`, `especialidad/jerarquia`, `especialidad/narrativo`). Determinan atributos base y pool de tags disponibles en creación. |
 | [_moc-equipo](catalogos/equipo/_moc-equipo.md) | Ítems de equipo (`equipo/arma`, `equipo/utilitario`, `equipo/vestidura`). Cada ítem es un tag equipable con sus efectos declarados. |
 | [_moc-rasgos](catalogos/rasgo/_moc-rasgos.md) | Rasgos físicos observables (`rasgo/*`): cicatrices, tatuajes, marcas. Puramente descriptivos, sin efecto mecánico directo. |
-| [_moc-entrenamiento](catalogos/entrenamiento/_moc-entrenamiento.md) | Entrenamientos (`entrenamiento/*`): disciplinas aprendidas que habilitan ciertas habilidades o modifican atributos al crearlas. |
-| [_moc-habilidades](catalogos/habilidad/_moc-habilidades.md) | Habilidades (`habilidad/*`): habilitadores de tirada contra un `atributo_dominante`. Nunca aplican modificador directo. |
+| [_moc-entrenamiento](catalogos/entrenamiento/_moc-entrenamiento.md) | Entrenamiento (`entrenamiento/<sigla>/<n>`): curso hecho en un campo, que asegura ese nivel. No tiene catálogo propio. |
+| [_moc-habilidades](catalogos/habilidad/_moc-habilidades.md) | Habilidades (`habilidad/<sigla>/<n>`): doce campos con niveles 1 a 3, cada uno con su `atributo_dominante`. Nunca aplican modificador directo. |
+| [_moc-titulos](catalogos/titulo/_moc-titulos.md) | Títulos (`titulo/*`): se tienen o no se tienen; los da una institución. |
+| [_moc-profesiones](profesiones/_moc-profesiones.md) | Profesiones (`profesion/*`): lo que el personaje sabe ejercer, con sus requisitos de campo, título o atributo. |
 | [_moc-facciones](facciones/_moc-facciones.md) | Facciones del universo (`faccion/*`): los bloques de poder dentro de *Subordinación y Valor*. Cada facción define el pool de rangos, subfacciones y especialidades disponibles. |
 | [_moc-subfacciones](subfacciones/_moc-subfacciones.md) | Subfacciones (`subfaccion/*`): ramas, órdenes o células dentro de una facción mayor. |
 | [_moc-escuadras](escuadras/_moc-escuadras.md) | Escuadras tipo por facción: los 16 puestos de una escuadra, cada uno con su rango, su especialidad, su orden de mando y su vestimenta. Es la matriz para generar una escuadra completa puesto por puesto. |

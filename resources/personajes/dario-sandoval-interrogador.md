@@ -19,6 +19,13 @@ atributos:
 tags:
 - faccion/fuerzas_armadas
 - rango/cabo
+- profesion/inteligencia_militar
+- habilidad/em/2
+- habilidad/md/1
+- habilidad/im/2
+- entrenamiento/em/2
+- entrenamiento/md/1
+- entrenamiento/im/2
 - estado/disponible
 - ubicacion/barrios-del-muro
 - equipo/arma/pistola_9mm

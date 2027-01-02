@@ -20,6 +20,9 @@ tags:
 - faccion/iglesia
 - subfaccion/congregacion_caridad_divina
 - rango/novicio
+- profesion/camillero
+- habilidad/sa/1
+- entrenamiento/sa/1
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/religioso

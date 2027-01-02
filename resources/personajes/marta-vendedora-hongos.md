@@ -19,6 +19,9 @@ atributos:
 tags:
 - faccion/independiente
 - rango/sanadora_independiente
+- profesion/curandero
+- habilidad/sa/2
+- entrenamiento/sa/2
 - estado/disponible
 - ubicacion/tuberias
 - aspecto/veterano
