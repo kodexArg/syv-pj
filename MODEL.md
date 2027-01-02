@@ -16,7 +16,7 @@ aliases:
 >
 > Si una operación HTTP devuelve un campo, este documento lo tipifica. Si una operación lo muta, este documento fija la regla. **Sincronía absoluta con [API.md](API.md).**
 >
-> No prescribe tecnología. Castellano rioplatense, `snake_case_castellano`, tags en notación punto.
+> No prescribe tecnología. Castellano rioplatense, `snake_case_castellano`, tags en notación barra.
 
 ---
 
@@ -36,7 +36,7 @@ Resource principal. Servido por `GET /personaje/{slug}`, mutado por `POST /perso
 | `identidad.nombre` | `str` | inmutable | Legible. No único. |
 | `identidad.sobrenombre` | `str \| null` | mutable (sin hito) | `null` si no aplica. Ej. `"Flor"`. |
 | `identidad.rol` | `str \| null` | mutable vía hito `ascenso` / `cambio_rango` | Jerarquía legible (cómo se lo nombra por su lugar en la cadena de mando). Ej. `"Cabo Primero"`. Lectura humana del tag `rango/*`. `null` si no aplica. **No confundir con el viejo campo `rol` (legado), que nombraba la especialidad.** |
-| `identidad.especialidad` | `str \| null` | mutable vía hito `ascenso` / `cambio_especialidad` | Lectura humana del puesto, el tag `especialidad.*` (lo que *hace* hoy: apuntador, fusilero, médico, inquisidor…). Ej. `"Apuntador"`. `null` si no tiene; la vocación de pertenencia la da el `rango`. Narrativo. |
+| `identidad.especialidad` | `str \| null` | mutable vía hito `ascenso` / `cambio_especialidad` | Lectura humana del puesto, el tag `especialidad/*` (lo que *hace* hoy: apuntador, fusilero, médico, inquisidor…). Ej. `"Apuntador"`. `null` si no tiene; la vocación de pertenencia la da el `rango`. Narrativo. |
 | `identidad.genero` | `str` | inmutable | Catálogo abierto: `masculino \| femenino \| no_binario \| otro`. |
 | `identidad.edad` | `int` | mutable (sin hito) | Decisión narrativa. |
 | `atributos.cuerpo` | `int` (2..7) | vía hito `triple_cero` / `mejora_atributo` | Escala 2..7. En prosa: Físico. (← viejo `fis`.) |
@@ -45,7 +45,7 @@ Resource principal. Servido por `GET /personaje/{slug}`, mutado por `POST /perso
 | `apariencia.rostro` | `str \| null` | mutable (sin hito) | Párrafo descriptivo: la cara en primer plano (facciones, mirada, piel, pelo, gesto). Prosa agnóstica, ~40–80 palabras. |
 | `apariencia.figura` | `str \| null` | mutable (sin hito) | Párrafo descriptivo: cuerpo entero y porte — cómo se para, cómo *lleva* lo que viste (nunca **qué** lleva: eso son tags). Prosa agnóstica, ~40–80 palabras. |
 | `apariencia.presencia` | `str \| null` | mutable (sin hito) | Párrafo descriptivo: cómo ocupa el espacio, la luz, la impresión que deja. Prosa agnóstica, ~40–80 palabras. |
-| `tags[]` | `list<str>` (no multiconjunto) | vía hito `agregar_tag` / `quitar_tag` | Notación punto `<categoria>[.<subcategoria>].<slug>`. NO admite repetidos: ante un repetido gana el último valor. Incluye los vínculos relacionales `lealtad/*` / `aliado/*` / `nemesis/*` (ver §1.2). |
+| `tags[]` | `list<str>` (no multiconjunto) | vía hito `agregar_tag` / `quitar_tag` | Notación barra `<categoria>[/<subcategoria>]/<slug>`. NO admite repetidos: ante un repetido gana el último valor. Incluye los vínculos relacionales `lealtad/*` / `aliado/*` / `nemesis/*` (ver §1.2). |
 | `historia` | `str` | inmutable tras canonizar | 120–200 palabras. Congelada al canonizar. |
 | `historial[]` | `list<hito>` (embebida) | de solo añadir vía `POST /evento` | Ver §1.1. |
 | `metadatos.creado_en` | `str` ISO-8601 | inmutable | |
@@ -85,7 +85,7 @@ Tipos de hito sugeridos (catálogo abierto): `combate`, `ascenso`, `cambio_espec
 
 ### 1.2. Vínculos relacionales (tags `lealtad/*` / `aliado/*` / `nemesis/*`)
 
-Los vínculos del personaje **no son una colección aparte**: son **tags relacionales** dentro de `personaje.tags[]`, en forma plana `<categoria>.<slug>`.
+Los vínculos del personaje **no son una colección aparte**: son **tags relacionales** dentro de `personaje.tags[]`, en forma plana `<categoria>/<slug>`.
 
 | Categoría | Significado | Destino del `<slug>` |
 |---|---|---|
@@ -107,13 +107,13 @@ Catálogo curado de tags. Servido por `GET /meta/{categoria}`. El catálogo se s
 |---|---|---|---|
 | `slug` | `str` minúsculas + guion bajo | sí | Último segmento del tag. Sin acentos. |
 | `nombre` | `str` | sí | Nombre legible para humanos. |
-| `categoria` | `str` | sí | Primer segmento del tag en notación punto. |
+| `categoria` | `str` | sí | Primer segmento del tag en notación barra. |
 | `subcategoria` | `str \| null` | condicional | Obligatorio si `categoria ∈ {equipo, especialidad}`. Segmento intermedio. |
 | `descripcion` | `str` | sí | 1–3 frases. |
 | `origen` | `str` | no (por defecto `emergente`) | Catálogo: `canon \| emergente \| custom`. |
 | `efecto` | `str \| list<str> \| null` | condicional | Obligatorio si `categoria = rasgo` (sin `trigger`) o `categoria = efecto`. Modificadores sobre vocabulario canónico. Ver [docs/atributos.md](docs/atributos.md). |
 | `trigger` | `object \| null` | no | `{ evento, condicion, probabilidad?, trigger_action[] }`. Efectos reactivos. |
-| `requires` | `object \| null` | si `categoria = profesion` | `{ require_all[], require_any[], atributos{} }`. Prefijo `"no:"` para NOT. `atributos` son mínimos de `cuerpo`, `mente` o `alma`. Una entrada `habilidad.<sigla>.<n>` o `entrenamiento.<sigla>.<n>` se cumple con nivel mayor o igual a `n`. Condición dura en `rango`, `profesion` y `titulo`; documentación ejecutable en el resto. |
+| `requires` | `object \| null` | si `categoria = profesion` | `{ require_all[], require_any[], atributos{} }`. Prefijo `"no:"` para NOT. `atributos` son mínimos de `cuerpo`, `mente` o `alma`. Una entrada `habilidad/<sigla>/<n>` o `entrenamiento/<sigla>/<n>` se cumple con nivel mayor o igual a `n`. Condición dura en `rango`, `profesion` y `titulo`; documentación ejecutable en el resto. |
 | `excluye` | `list<str> \| null` | no | Tags incompatibles. |
 | `peso` | `int` (0..50) | si `categoria = equipo` | Unidad: kg. |
 | `peso_narrativo` | `int` (1..5) | no | Pista al sorteador procedural. |
@@ -122,14 +122,14 @@ Catálogo curado de tags. Servido por `GET /meta/{categoria}`. El catálogo se s
 | `niveles` | `object` | si `categoria = habilidad` | Nombre legible de los niveles `1`, `2` y `3`. |
 | `abarca` | `list<str>` | no | En `habilidad`: saberes que cubre el campo. |
 | `lo_da` | `str` | si `categoria = titulo` | Institución que otorga el título. |
-| `otorga` | `list<str>` | no | En `titulo`: niveles (`habilidad.<sigla>.<n>`) que vienen con él. |
-| `profesion` | `str` | si `categoria = especialidad`, salvo `sin_especialidad` | Tag `profesion.<slug>` que el puesto exige. |
+| `otorga` | `list<str>` | no | En `titulo`: niveles (`habilidad/<sigla>/<n>`) que vienen con él. |
+| `profesion` | `str` | si `categoria = especialidad`, salvo `sin_especialidad` | Tag `profesion/<slug>` que el puesto exige. |
 | `escuela` | `str \| null` | no | En `profesion`: nombre de la escuela sin la que no se ejerce. Cuando existe, `requires` pide además el `entrenamiento` del mismo campo y nivel. |
 | `puestos` | `list<str>` | no | En `profesion`: nombres con que se la ve ejercer. |
 | `tags_relacionados` | `list<str>` | no | Informativo. |
 | `metadatos` | `object` | no | `{ creado_en, ultima_actualizacion }`. |
 
-**Clave primaria sugerida**: tag completo en notación punto como cadena, o tupla `(categoria, subcategoria, slug)`.
+**Clave primaria sugerida**: tag completo en notación barra como cadena, o tupla `(categoria, subcategoria, slug)`.
 
 **Índice operativo**: índice invertido `tag_full → set<personaje.slug>` reconstruido desde `personaje.tags[]`.
 
@@ -158,7 +158,7 @@ Servido por `GET /meta/facciones`. Catálogo abierto, referenciado por la tabla 
 | Cardinalidad | Abierto-emergente. | Abierto-emergente. |
 | Ruta | `GET /meta/facciones` (dedicado). | `GET /meta/subfaccion` (genérico `/meta/{categoria}`). |
 | Referencia desde otras entidades | Tabla de rangos. | Ninguna. Solo aparece en `personaje.tags[]`. |
-| Membresía sobre personaje | Tag `faccion.{slug}` + `lealtad.{slug}`. | Tag `subfaccion.{slug}` + `lealtad.{slug}`. |
+| Membresía sobre personaje | Tag `faccion/{slug}` + `lealtad/{slug}`. | Tag `subfaccion/{slug}` + `lealtad/{slug}`. |
 
 `faccion` ancla la geometría operativa del juego (los rangos canónicos están definidos por facción; las batallas tienen bandos). Necesita identidad estable y ruta dedicada. `subfaccion` agrupa narrativamente — un tercio, una célula, un sindicato armado — y el catálogo crece por curaduría a demanda.
 
@@ -195,7 +195,7 @@ Objeto con las mismas claves que los parámetros de `GET /personajes` (ver [API.
 
 - El personaje existe y está canonizado.
 - Cumple `restricciones` de la escuadra y del puesto, y el `rango` y la `especialidad` del puesto si están fijados.
-- Su facción es la del ejército, salvo que `restricciones` del puesto fije otra `faccion` (así entra una Hermana de Batalla de `faccion.iglesia` en la Confederación).
+- Su facción es la del ejército, salvo que `restricciones` del puesto fije otra `faccion` (así entra una Hermana de Batalla de `faccion/iglesia` en la Confederación).
 - **Una persona está en una sola escuadra**, borrador o canonizada.
 
 Una asignación que no cumple devuelve `409` con el motivo.
@@ -222,7 +222,7 @@ Catálogo fijo, no editable: los ejércitos de Cadena de Mando, definidos en [re
 - **Efímeros no se persisten.** Un personaje generado pero no canonizado nunca toca la base de datos.
 - **Canonización es idempotente con semilla.** La tupla `(semilla, faccion, rango)` actúa como clave única; reintentos no crean duplicados. Sin semilla, cada `POST /canonizar` genera un personaje nuevo.
 - **Una escuadra canonizada no cambia.** Sus puestos y asignaciones quedan congelados; el plantel de un ejército sale de su escuadra canonizada más reciente.
-- **Un puesto de Cadena de Mando tiene un solo titular.** El tag `cadena_de_mando.{numero}` ubica al canonizado en el plantel. Si varios canonizados portan el mismo número, el titular es el de `canonizado_en` más reciente; los demás conservan el tag como registro.
+- **Un puesto de Cadena de Mando tiene un solo titular.** El tag `cadena_de_mando/{numero}` ubica al canonizado en el plantel. Si varios canonizados portan el mismo número, el titular es el de `canonizado_en` más reciente; los demás conservan el tag como registro.
 - **Tags fuera de catálogo se aceptan.** Cualquier valor en `personaje.tags[]` que no exista en `tag_catalogo` es legal — se persiste tal cual. La curaduría del catálogo se hace por proceso, no por constraint.
 - **`requires` es condición dura en `rango`, `profesion` y `titulo`.** El personaje porta el tag solo si cumple el requisito, lo otorgue el azar, la historia o una mano. Una `especialidad` se porta solo si se porta la `profesion` que declara.
 - **Las referencias de los tags relacionales (`lealtad/*`/`aliado/*`/`nemesis/*`) y de `historial[].actores[]` no son referencias de integridad.** Se aceptan referencias colgadas; la consistencia referencial no es responsabilidad de la capa de persistencia.

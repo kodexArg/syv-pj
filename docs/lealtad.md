@@ -13,12 +13,12 @@ aliases:
 > [!NOTE]
 > **En una línea**
 >
-> Una lealtad es una **etiqueta relacional**: `lealtad.{slug}`. El slug apunta a lo que sea —una facción, una subfacción, un grupo, una religión, incluso otro personaje—. Misma mecánica que [aliados y némesis](nemesis-y-aliados.md); acá va solo lo que cambia.
+> Una lealtad es una **etiqueta relacional**: `lealtad/{slug}`. El slug apunta a lo que sea —una facción, una subfacción, un grupo, una religión, incluso otro personaje—. Misma mecánica que [aliados y némesis](nemesis-y-aliados.md); acá va solo lo que cambia.
 
 `lealtad` es de la familia de etiquetas relacionales de [sistema-tags.md §4](sistema-tags.md). Todo lo que vale para `aliado/*` / `nemesis/*` vale acá (ver [nemesis-y-aliados.md](nemesis-y-aliados.md)): es un tag, se cuenta, se filtra y se enruta por su primer segmento.
 
 ```yaml
-lealtad.{slug}
+lealtad/{slug}
 ```
 
 - `lealtad/ejercito_rojo` — a una facción.

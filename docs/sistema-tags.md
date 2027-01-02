@@ -112,8 +112,8 @@ Las categorías curadas a la fecha. La tabla es **ilustrativa, no exhaustiva**: 
 | `efecto` | Bloque estructurado referenciable por otros tags. |
 | `equipo` | Equipo cargado. Subcategorías: `arma`, `utilitario`, `vestidura`. |
 | `especialidad` | El puesto o función (lo que *hace* hoy: fusilero, médico, inquisidor…). No pide nada propio: cita una `profesion`. Subcategorías: `oficio`, `jerarquia`, `narrativo`, `combate`. La vocación de pertenencia la da el `rango`. |
-| `uniforme` | Uniforme de Cadena de Mando, en forma `uniforme.{paso}.{slug}` (`uniforme.torso.camisa`, `uniforme.color_torso.negro`). Lo sortean las reglas de [uniforme](../resources/uniforme/pasos.md) en las hojas de los ejércitos del juego, donde reemplaza a `equipo.vestidura`. Uno por paso, salvo `accesorios`. |
-| `cadena_de_mando` | Puesto que ocupa el personaje en el plantel de Cadena de Mando, en forma plana `cadena_de_mando.{numero}` (`1`–`32`). El número ya dice el ejército y el puesto (ver [reglas/cadena_de_mando](../resources/reglas/cadena_de_mando.md)). Exactamente uno o ninguno. |
+| `uniforme` | Uniforme de Cadena de Mando, en forma `uniforme/{paso}/{slug}` (`uniforme/torso/camisa`, `uniforme/color_torso/negro`). Lo sortean las reglas de [uniforme](../resources/uniforme/pasos.md) en las hojas de los ejércitos del juego, donde reemplaza a `equipo/vestidura`. Uno por paso, salvo `accesorios`. |
+| `cadena_de_mando` | Puesto que ocupa el personaje en el plantel de Cadena de Mando, en forma plana `cadena_de_mando/{numero}` (`1`–`32`). El número ya dice el ejército y el puesto (ver [reglas/cadena_de_mando](../resources/reglas/cadena_de_mando.md)). Exactamente uno o ninguno. |
 | `lealtad` | Lealtad vigente. Apunta a cualquier entidad (facción, subfacción, grupo, religión, personaje…). Ver [§4 — Categoría relacional: `lealtad`](#4--categoría-relacional-lealtad). |
 | `aliado` | Vínculo de alianza vigente. Apunta a personaje, facción, subfacción o grupo. Ver [§5 — Categorías relacionales: `aliado` y `nemesis`](#5--categorías-relacionales-aliado-y-nemesis). |
 | `nemesis` | Enemistad vigente. Mismo destino que `aliado`, sin restricción de bando. Ver [§5 — Categorías relacionales: `aliado` y `nemesis`](#5--categorías-relacionales-aliado-y-nemesis). |
@@ -124,7 +124,7 @@ El motor acepta tags fuera del canon. La coherencia la sostiene la curaduría, n
 
 ## §4 — Categoría relacional: `lealtad`
 
-`lealtad` codifica un vínculo de adhesión vigente, en forma **plana** `lealtad.{slug}`. El slug es una **referencia** al destino —facción, subfacción, grupo, religión o incluso otro personaje (por su patente)—, no un slug libre; sin segmento intermedio que anuncie el tipo. No tiene entradas propias en el catálogo: la resolución apunta al catálogo de la entidad referida.
+`lealtad` codifica un vínculo de adhesión vigente, en forma **plana** `lealtad/{slug}`. El slug es una **referencia** al destino —facción, subfacción, grupo, religión o incluso otro personaje (por su patente)—, no un slug libre; sin segmento intermedio que anuncie el tipo. No tiene entradas propias en el catálogo: la resolución apunta al catálogo de la entidad referida.
 
 Misma mecánica que `aliado` / `nemesis` (§5). Detalle en [lealtad.md](lealtad.md).
 
@@ -135,8 +135,8 @@ Misma mecánica que `aliado` / `nemesis` (§5). Detalle en [lealtad.md](lealtad.
 Los vínculos personales **son tags relacionales**, de la misma familia que `lealtad` (§4). `aliado/*` codifica una alianza vigente; `nemesis/*`, una enemistad vigente. Su slug es una **referencia** al destino del vínculo:
 
 ```
-aliado.{slug}     →  personaje (patente), facción, subfacción o grupo
-nemesis.{slug}    →  ídem, sin restricción de bando
+aliado/{slug}     →  personaje (patente), facción, subfacción o grupo
+nemesis/{slug}    →  ídem, sin restricción de bando
 ```
 
 A diferencia de `lealtad` —que solo apunta a entidades de catálogo— estos pueden apuntar también a **otro personaje**, por su patente (`aliado/K9F2H3M4`). La referencia carga el identificador literal del destino: patente opaca para personajes, slug legible para entidades de catálogo (la asimetría de §2).
@@ -322,7 +322,7 @@ El catálogo es **andamiaje, no jaula**. Tres ejes de extensión sin permiso ni 
 
 1. **Nuevos valores dentro de una categoría existente** — `aspecto/pulso_firme`, `rasgo/cicatriz_quemadura`. Entran con `origen: emergente` la primera vez.
 2. **Nuevas subcategorías dentro de una familia** — `equipo/montura/caballo_criollo` agrega un nivel a `equipo/*`. El día que aparezca el primer caso real, no antes.
-3. **Categorías nuevas enteras** — `oficio_civil.herrero`, `vicio.fuma`, `mascota.perro_pastor`. El analizador solo necesita el primer segmento para enrutar.
+3. **Categorías nuevas enteras** — `oficio_civil/herrero`, `vicio/fuma`, `mascota/perro_pastor`. El analizador solo necesita el primer segmento para enrutar.
 
 **Garantía:** un tag desconocido no rompe la hoja.
 
@@ -344,7 +344,7 @@ efecto:
     mod: +1
 ```
 
-**Efecto reactivo / disparado (trigger):** el efecto se aplica ante un evento en partida. Se declara en un bloque `trigger` con `trigger-action` apuntando a entradas del catálogo `efecto.*`.
+**Efecto reactivo / disparado (trigger):** el efecto se aplica ante un evento en partida. Se declara en un bloque `trigger` con `trigger-action` apuntando a entradas del catálogo `efecto/*`.
 
 ```yaml
 trigger:
@@ -352,7 +352,7 @@ trigger:
   condicion: fallado
   probabilidad: "50%"
   trigger-action:
-    - efecto.panico_momentaneo
+    - efecto/panico_momentaneo
 ```
 
 > [!TIP]

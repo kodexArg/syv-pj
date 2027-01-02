@@ -134,7 +134,7 @@ SANAR = Σ modificadores_tags   (base 0)
 ```
 
 - Sin contratos que la modifiquen, vale `0`: el personaje no sabe atender heridas.
-- La aportan aspectos de competencia sanitaria (ver `aspecto.primeros_auxilios`, `aspecto.religioso` en [contratos](contratos.md)).
+- La aportan aspectos de competencia sanitaria (ver `aspecto/primeros_auxilios`, `aspecto/religioso` en [contratos](contratos.md)).
 
 ### 2.7. PERCEPCION
 
@@ -152,7 +152,7 @@ PERCEPCION = Σ modificadores_tags   (base 0)
 
 ## 3. Sistema de efectos: cómo los tags modifican atributos y estadísticas
 
-Un `efecto` es un paquete declarativo dentro de un contrato (`aspecto/*`, `efecto.*`) que apunta al vocabulario canónico de esta sección. Cada modificador es un objeto con datos **separados y extraíbles**: el **objetivo** (la variable), el **valor** y una **nota** opcional. La forma completa del contrato vive en [contratos](contratos.md).
+Un `efecto` es un paquete declarativo dentro de un contrato (`aspecto/*`, `efecto/*`) que apunta al vocabulario canónico de esta sección. Cada modificador es un objeto con datos **separados y extraíbles**: el **objetivo** (la variable), el **valor** y una **nota** opcional. La forma completa del contrato vive en [contratos](contratos.md).
 
 ### 3.1. Objetivo en notación punto
 

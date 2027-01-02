@@ -171,7 +171,7 @@ CUERPOS = {
         "- **`por_puesto`** toma `insignia_por_puesto`, con `defecto` si el puesto no figura.\n"
         "- **Telas y color de pelo** son índices de Godot; `telas` y `pelo_colores` les dan nombre y "
         "color (`#rrggbb`), y el juego genera sus paletas desde acá. `pelo_colores` traduce también el "
-        "tag `pelo.*` de la hoja. La hoja guarda cada decisión como tag `uniforme.<paso>.<slug>`.\n\n"
+        "tag `pelo/*` de la hoja. La hoja guarda cada decisión como tag `uniforme/<paso>/<slug>`.\n\n"
         "Fuera del uniforme: `piel`, `pelo` (color) y el sexo salen del fenotipo de la hoja; "
         "`rostro` y `equipo` son del render del juego.\n"
     ),

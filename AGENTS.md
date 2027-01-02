@@ -49,14 +49,14 @@ Toda la documentación de `syv-pj` es **de versión única**: refleja solo el es
 ## Convenciones de identificadores
 
 - **Slug de personaje** (`identidad.slug`): **patente opaca** `^[A-Z0-9]{8}$` (ej. `K9F2H3M4`). No es el nombre. Estable, inmutable, referenciable. Ver [docs/hoja-personaje.md §1.1](docs/hoja-personaje.md#11-slug--la-patente-del-personaje).
-- **Slug de catálogo** (tag, facción): legible, `lowercase_con_underscore`, sin acentos, sin guiones (`pistola`, `lider_de_escuadra`, `ejercito_rojo`). El separador uniforme es `_` para componer en notación punto sin ambigüedad.
-- **Tags**: notación punto `<categoria>[.<subcategoria>].<slug>`. **NO** es multiconjunto: ante repetidos gana el último valor. Ver [sistema-tags.md](docs/sistema-tags.md).
+- **Slug de catálogo** (tag, facción): legible, `lowercase_con_underscore`, sin acentos, sin guiones (`pistola`, `lider_de_escuadra`, `ejercito_rojo`). El separador uniforme es `_` para componer en notación barra sin ambigüedad.
+- **Tags**: notación barra `<categoria>[/<subcategoria>]/<slug>`. **NO** es multiconjunto: ante repetidos gana el último valor. El punto queda para lo que no es tag: rutas de campo (`identidad.slug`) y objetivos de efecto (`attr.*`, `stat.*`). Ver [sistema-tags.md](docs/sistema-tags.md).
 - **Campos estructurales en YAML**: `snake_case_castellano` (`atributos`, `historial`, `ultima_actualizacion`).
 
 > [!NOTE]
 > **Asimetría deliberada de slugs**
 >
-> La patente del personaje es opaca para ser estable a escala (dos personajes con el mismo nombre no colisionan; un cambio narrativo de nombre no invalida refs). El slug de catálogo es legible porque es la pieza humana de la dot notation. Una clase es para máquinas; la otra, para personas.
+> La patente del personaje es opaca para ser estable a escala (dos personajes con el mismo nombre no colisionan; un cambio narrativo de nombre no invalida refs). El slug de catálogo es legible porque es la pieza humana de la notación barra. Una clase es para máquinas; la otra, para personas.
 
 ---
 
