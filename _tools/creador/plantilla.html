@@ -76,6 +76,7 @@ main.wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px
 .row:last-child { border-bottom: 0; }
 .row > label, .row > .lbl { font-size: 13px; font-weight: 600; padding-top: 7px; color: var(--ink-2); }
 .row .hint { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+.row .hint.warn { color: var(--warn); }
 @media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr) auto; } .row > label, .row > .lbl { grid-column: 1 / -1; padding-top: 0; } }
 .fld { min-width: 0; }
 select, input[type="text"], input[type="number"], textarea { width: 100%; background: var(--field); border: 1px solid var(--rule); border-radius: 3px; padding: 6px 8px; min-width: 0; }
@@ -91,6 +92,7 @@ select { cursor: pointer; }
 .chip button { border: 0; background: transparent; cursor: pointer; color: var(--ink-3); padding: 0 4px; font-size: 15px; line-height: 1; }
 .chip button:hover { color: var(--neg); }
 .chips select { width: auto; max-width: 100%; font-size: 13px; padding: 4px 6px; }
+.chip select { border: 0; padding: 0 2px; font-family: var(--font-mono); font-weight: 600; }
 .chips input[type="text"] { width: auto; flex: 1 1 180px; font-family: var(--font-mono); font-size: 13px; padding: 4px 6px; }
 .desc { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; }
 .attrs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -206,7 +208,8 @@ const SUB = Object.fromEntries(D.subfacciones.map((s) => [s.slug, s]));
 const ASP = Object.fromEntries(D.aspectos.map((a) => [a.slug, a]));
 const RAS = Object.fromEntries(D.rasgos.map((a) => [a.slug, a]));
 const HAB = Object.fromEntries(D.habilidades.map((a) => [a.slug, a]));
-const ENT = Object.fromEntries(D.entrenamientos.map((a) => [a.slug, a]));
+const TIT = Object.fromEntries(D.titulos.map((a) => [a.slug, a]));
+const PRO = Object.fromEntries(D.profesiones.map((a) => [a.slug, a]));
 const EQ = Object.fromEntries(D.equipo.map((a) => [a.slug, a]));
 const EQ_BY = (sub) => D.equipo.filter((e) => e.subcategoria === sub);
 const RG = D.reglas;
@@ -218,6 +221,7 @@ const GENEROS = ["masculino", "femenino", "no_binario", "otro"];
 const GEN_LBL = { masculino: "Masculino", femenino: "Femenino", no_binario: "No binario", otro: "Otro" };
 const ATTR = ["cuerpo", "mente", "alma"];
 const CIUDADANO = { cuerpo: 2, mente: 2, alma: 2 };
+const ROM = ["", "I", "II", "III"];
 
 function poolEsp(f, subs) {
   const seen = new Map();
@@ -227,16 +231,18 @@ function poolEsp(f, subs) {
   }
   return [...seen.values()];
 }
+const espDe = () => poolEsp(S.v.faccion, S.v.subfacciones).find((e) => (e.slug || "") === (S.v.especialidad || ""));
 const espKeyName = (slug) => {
   if (!slug) return null;
-  for (const l of Object.values(D.especialidades)) { const e = l.find((x) => x.slug === slug); if (e) return e.nombre; }
+  // El mismo slug tiene nombre y profesión propios en cada pool: primero el del personaje.
+  for (const l of [poolEsp(S.v.faccion, S.v.subfacciones), ...Object.values(D.especialidades)]) { const e = l.find((x) => x.slug === slug); if (e) return e.nombre; }
   return slug.split("/").pop();
 };
 
 /* ---------- Azar con semilla ---------- */
 function hash(str) { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; }
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-const rngFor = (field) => mulberry(hash(S.seed + "|" + field + "|" + (S.salts[field] || 0)));
+const rngFor = (field, sub = "") => mulberry(hash(S.seed + "|" + field + "|" + (S.salts[field] || 0) + sub));
 function wpick(r, items, w) {
   const ws = items.map((x) => Math.max(0, Number(w(x)) || 0));
   let tot = ws.reduce((a, b) => a + b, 0);
@@ -252,22 +258,68 @@ function newSeed() { const c = "abcdefghjkmnpqrstuvwxyz23456789"; let s = ""; co
 function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
 /* ---------- Estado ---------- */
-const ORDER = ["faccion", "subfacciones", "rango", "mando", "especialidad", "genero", "edad", "nombre", "sobrenombre", "patente", "atributos", "entrenamientos", "habilidades", "aspectos", "rasgos", "lealtades", "arma", "utilitarios", "vestidura"];
+const ORDER = ["faccion", "subfacciones", "rango", "mando", "especialidad", "genero", "edad", "nombre", "sobrenombre", "patente", "atributos", "entrenamientos", "habilidades", "titulos", "aspectos", "rasgos", "lealtades", "arma", "utilitarios", "vestidura"];
 function blank() {
   return { seed: newSeed(), salts: {}, locks: {}, v: {}, notacion: "punto", aliados: [], nemesis: [], libres: [], historia: "", apariencia: { rostro: "", figura: "", presencia: "" }, creado_en: new Date().toISOString().replace(/\.\d+Z$/, "Z") };
 }
 let S = blank();
 const LS = "syv-pj-creador-v1";
 try { const raw = localStorage.getItem(LS); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (_) {}
+// Un estado guardado con listas de slugs no sirve para niveles por campo: se vuelve a sortear.
+for (const f of ["entrenamientos", "habilidades"]) if (Array.isArray(S.v[f])) { delete S.v[f]; delete S.locks[f]; }
 function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (_) {} }
 
 /* ---------- Requisitos y sesgos ---------- */
+function cumple(t, tags) {
+  if (t.startsWith("no:")) return !cumple(t.slice(3), tags);
+  const [cat, campo, n] = t.split("/");
+  if (!n || (cat !== "habilidad" && cat !== "entrenamiento")) return tags.has(t);
+  return [1, 2, 3].some((i) => i >= n && tags.has(`${cat}/${campo}/${i}`)); // nivel mayor o igual
+}
 function meets(req, tags) {
   if (!req) return true;
-  const has = (t) => (t.startsWith("no:") ? !tags.has(t.slice(3)) : tags.has(t));
+  const has = (t) => cumple(t, tags);
   if (req.require_all && !req.require_all.every(has)) return false;
-  if (req.require_any && !req.require_any.some(has)) return false;
-  return true;
+  if (req.require_any?.length && !req.require_any.some(has)) return false;
+  return Object.entries(req.atributos || {}).every(([a, n]) => S.v.atributos[a] >= n);
+}
+/* Lo que hay que dar para cumplir: nivel más alto por campo y títulos, con lo que estos piden. De require_any alcanza el primero. */
+function exigido(reqs) {
+  const niveles = {}, titulos = [];
+  const pedir = (r) => [...(r?.require_all || []), ...(r?.require_any || []).slice(0, 1)].forEach((t) => {
+    const [cat, x, n] = t.split("/");
+    if (n && (cat === "habilidad" || cat === "entrenamiento")) niveles[x] = Math.max(niveles[x] || 0, +n);
+    else if (cat === "titulo" && !titulos.includes(x)) { titulos.push(x); pedir(TIT[x]?.requires); }
+  });
+  reqs.forEach(pedir);
+  return { niveles, titulos };
+}
+function legible(t) {
+  if (t.startsWith("no:")) return "no tener " + legible(t.slice(3));
+  const [cat, x, n] = t.split("/");
+  if (n && HAB[x] && cat === "habilidad") return `${HAB[x].sigla} ${ROM[n]}`;
+  if (n && HAB[x] && cat === "entrenamiento") return `el curso de ${HAB[x].sigla} ${ROM[n]}`;
+  if (cat === "titulo") return "el título de " + (TIT[x]?.nombre || x);
+  return cat === "especialidad" ? "ser " + espKeyName(t) : fmtTag(t);
+}
+/* Lo que pide un requires, en nombres legibles; con `tags`, solo lo que falta. */
+function pide(req, tags) {
+  const falta = (t) => !tags || !cumple(t, tags);
+  const out = (req?.require_all || []).filter(falta).map(legible), any = req?.require_any || [];
+  if (any.length && any.every(falta)) out.push(any.map(legible).join(" o "));
+  for (const [a, n] of Object.entries(req?.atributos || {})) if (!tags || S.v.atributos[a] < n) out.push(`${a.toUpperCase()} ${n}`);
+  return new Intl.ListFormat("es").format(out);
+}
+/* Condiciones duras que hoy no se cumplen. */
+function avisos() {
+  const V = S.v, tags = new Set(rawTags());
+  const R = rangosDe(V.faccion).find((r) => r.slug === V.rango), P = PRO[espDe()?.profesion];
+  const out = {};
+  if (R && !meets(R.requires, tags)) out.rango = `${R.nombre} pide ${pide(R.requires, tags)}.`;
+  const tit = V.titulos.filter((x) => !tags.has("titulo/" + x)).map((x) => `El título de ${TIT[x]?.nombre} pide ${pide(TIT[x]?.requires, tags)}: no se emite.`);
+  if (tit.length) out.titulos = tit.join(" ");
+  if (P && !meets(P.requires, tags)) out.profesion = `${P.nombre} pide ${pide(P.requires, tags)}: la hoja sale sin la profesión ni la especialidad.`;
+  return out;
 }
 function bias(e, V) {
   let f = 1;
@@ -320,15 +372,27 @@ function generate() {
   if (!L.patente || V.patente == null) { const r = rngFor("patente"), c = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"; let p = ""; for (let i = 0; i < 8; i++) p += c[Math.floor(r() * c.length)]; V.patente = p; }
   // Fase 3 — Atributos
   if (!L.atributos || !V.atributos) V.atributos = { ...(R?.atributos_base || CIUDADANO) };
-  // Fase 4 — Formación
-  if (!L.entrenamientos) {
+  // Fase 4 — Formación: lo que piden el rango y la profesión de la especialidad
+  const reqs = [R?.requires, PRO[espDe()?.profesion]?.requires];
+  if (!L.titulos || !V.titulos) V.titulos = exigido(reqs).titulos;
+  const piso = exigido([...reqs, ...V.titulos.map((t) => ({ require_all: TIT[t]?.otorga }))]).niveles;
+  if (!L.entrenamientos || !V.entrenamientos) {
     const r = rngFor("entrenamientos");
-    const base = RG.entrenamiento_base_por_rango[V.rango] ?? RG.entrenamiento_base_por_rango.default;
-    const set = ENT[base] ? [base] : [];
-    if (r() < 0.25) { const extra = wpick(r, D.entrenamientos.filter((e) => !set.includes(e.slug)), (e) => e.peso_narrativo); if (extra) set.push(extra.slug); }
-    V.entrenamientos = set;
+    V.entrenamientos = { ...piso };
+    const otros = D.habilidades.filter((h) => !piso[h.slug]);
+    if (r() < 0.25 && otros.length) V.entrenamientos[otros[Math.floor(r() * otros.length)].slug] = 1;
   }
-  if (!L.habilidades) { const h = RG.habilidad_por_especialidad[V.especialidad]; V.habilidades = h && HAB[h] ? [h] : []; }
+  if (!L.habilidades || !V.habilidades) {
+    const { sube, baja } = RG.habilidad_variacion;
+    V.habilidades = {};
+    for (const { slug: c } of D.habilidades) {
+      const curso = V.entrenamientos[c] || piso[c];
+      if (!curso) continue;
+      const x = rngFor("habilidades", "|" + c)() * 100;
+      const n = Math.min(3, Math.max(piso[c] || 0, curso + (x < sube ? 1 : x < sube + baja ? -1 : 0)));
+      if (n) V.habilidades[c] = n;
+    }
+  }
   // Fase 5 — Aspectos y rasgos
   const tagsNow = new Set(rawTags(false));
   if (!L.aspectos) {
@@ -348,7 +412,7 @@ function generate() {
   if (!L.lealtades) V.lealtades = [V.faccion];
   // Fase 7 — Equipo
   const t2 = new Set(rawTags(false));
-  const espCombate = (V.especialidad || "").startsWith("especialidad/combate/");
+  const espCombate = [...t2].some((t) => t.startsWith("especialidad/combate/"));
   const poolCombate = pool.some((e) => (e.slug || "").startsWith("especialidad/combate/"));
   if (!L.arma) {
     const r = rngFor("arma");
@@ -368,16 +432,22 @@ function generate() {
 }
 
 /* ---------- Tags ---------- */
+const nivelTags = (cat, niveles) => D.habilidades.filter((h) => niveles?.[h.slug]).map((h) => `${cat}/${h.slug}/${niveles[h.slug]}`);
+// Lo que tiene condición dura sale de su campo: como tag libre la saltearía.
+const reservado = (t) => { const [c, x] = t.split("/"); return c === "profesion" || c === "especialidad" || (c === "titulo" && !!TIT[x]) || ((c === "habilidad" || c === "entrenamiento") && !!HAB[x]); };
 function rawTags(withAll = true) {
   const V = S.v, t = [];
   if (V.faccion) t.push("faccion/" + V.faccion);
   for (const s of V.subfacciones || []) t.push("subfaccion/" + s);
   if (V.rango) t.push("rango/" + V.rango);
   if (V.mando) t.push("mando/" + V.mando);
-  if (V.especialidad) t.push(V.especialidad);
-  t.push("estado/disponible");
-  for (const x of V.entrenamientos || []) t.push("entrenamiento/" + x);
-  for (const x of V.habilidades || []) t.push("habilidad/" + x);
+  const form = ["estado/disponible", ...nivelTags("entrenamiento", V.entrenamientos), ...nivelTags("habilidad", V.habilidades)];
+  const titulos = (V.titulos || []).map((x) => "titulo/" + x), tenidos = new Set([...form, ...titulos]);
+  form.push(...titulos.filter((x) => meets(TIT[x.split("/")[1]]?.requires, tenidos)));
+  // Profesión y especialidad: solo si se cumple el requires de la profesión.
+  const E = espDe(), P = PRO[E?.profesion];
+  if (E?.slug && meets(P?.requires, new Set([...t, ...form]))) { t.push(E.slug); if (P) form.push(P.slug); }
+  t.push(...form);
   if (!withAll) return t;
   for (const x of V.aspectos || []) t.push("aspecto/" + x);
   for (const x of V.rasgos || []) t.push("rasgo/" + x);
@@ -387,7 +457,7 @@ function rawTags(withAll = true) {
   if (V.arma) t.push("equipo/arma/" + V.arma);
   for (const x of V.utilitarios || []) t.push("equipo/utilitario/" + x);
   if (V.vestidura) t.push("equipo/vestidura/" + V.vestidura);
-  for (const x of S.libres) t.push(x);
+  for (const x of S.libres) if (!reservado(x)) t.push(x);
   const seen = new Map(); for (const x of t) { seen.delete(x); seen.set(x, 1); } // no multiconjunto: gana el último
   return [...seen.keys()];
 }
@@ -421,8 +491,8 @@ function derive() {
   ];
   for (const s of out) { const key = s.k.split(" ")[0].toLowerCase(); s.c = condTxt(key); }
   const attrCond = ATTR.map((a) => condTxt(a)).filter(Boolean).join(" · ");
-  const esp = S.v.especialidad || "";
-  const fza = esp === "especialidad/combate/heroe" ? 3 : esp === "especialidad/combate/lider" ? 2 : 1;
+  const esp = new Set(rawTags(false));
+  const fza = esp.has("especialidad/combate/heroe") ? 3 : esp.has("especialidad/combate/lider") ? 2 : 1;
   out.push({ k: "FZA aportada", v: fza, f: "héroe 3 · líder 2 · resto 1" });
   return { base: A, eff, stats: out, attrCond, mods };
 }
@@ -480,13 +550,17 @@ function renderForm() {
   const aspNm = (s) => { const a = ASP[s]; if (!a) return { n: s }; const ef = (a.efecto || []).map((m) => (m.mod != null ? (m.mod > 0 ? "+" : "") + m.mod : m.pct + "%") + " " + m.objetivo.split(".")[1].toUpperCase() + (m.condicion ? " (" + m.condicion + ")" : "")).join(", "); return { n: a.nombre + (ef ? " · " + ef : ""), d: a.descripcion }; };
   const rangoTabla = R?.atributos_base || CIUDADANO;
   const attrsDiffer = ATTR.some((a) => V.atributos[a] !== rangoTabla[a]);
+  const E = espDe(), P = PRO[E?.profesion], av = avisos();
+  const warn = (t) => (t ? `<div class="hint warn">${esc(t)}</div>` : "");
+  const nivelChips = (f) => D.habilidades.filter((h) => V[f][h.slug]).map((h) => { const n = V[f][h.slug]; return `<span class="chip" title="${esc(`${h.nombre} ${ROM[n]}: ${h.niveles[n]}. ${h.descripcion}`)}">${esc(h.sigla)}<select id="n-${f}-${h.slug}" data-nivel="${f}" data-campo="${h.slug}" aria-label="Nivel de ${esc(h.nombre)}">${[1, 2, 3].map((i) => opt(i, ROM[i], i === n)).join("")}</select><button type="button" data-rm="${f}" data-val="${h.slug}" aria-label="Quitar ${esc(h.sigla)}">×</button></span>`; }).join("");
+  const nivelAdder = (f) => adder(f, D.habilidades.map((h) => h.slug), Object.keys(V[f]), (s) => ({ n: `${HAB[s].sigla} · ${HAB[s].nombre}` }), "Agregar campo");
   const h = [];
   const fase = (n, t, p, body) => h.push(`<section class="fase"><div class="fase-h"><span class="fase-n">${n}</span><h2>${t}</h2><p>${p}</p></div>${body}</section>`);
 
   fase(1, "Afiliación", "facción · subfacción · rango · mando · especialidad",
     `<div class="row"><label for="f-faccion">Facción</label><div class="fld"><select id="f-faccion" data-set="faccion">${D.facciones.map((f) => opt(f.slug, f.nombre, f.slug === V.faccion)).join("")}</select><div class="desc">${esc(FAC[V.faccion]?.descripcion)}</div></div>${tools("faccion")}</div>
      <div class="row"><span class="lbl">Subfacción</span><div class="fld">${subs.length ? `<div class="chips">${chipList("subfacciones", V.subfacciones, nm(SUB))}${adder("subfacciones", subs.map((s) => s.slug), V.subfacciones, nm(SUB), "Agregar subfacción")}</div><div class="desc">${esc(V.subfacciones.map((s) => SUB[s]?.descripcion).join(" "))}</div>` : `<div class="hint">Esta facción no tiene subfacciones en el catálogo.</div>`}</div>${subs.length ? tools("subfacciones") : "<span></span>"}</div>
-     <div class="row"><label for="f-rango">Rango</label><div class="fld">${rangosDe(V.faccion).length ? `<select id="f-rango" data-set="rango">${rangosDe(V.faccion).map((r) => opt(r.slug, `${r.nombre} · ${r.edad_min}–${r.edad_max} años${r.mando ? " · mando " + r.mando : ""}`, r.slug === V.rango)).join("")}</select>` : `<div class="hint">Sin escalera de rangos: piso civil.</div>`}</div>${tools("rango")}</div>
+     <div class="row"><label for="f-rango">Rango</label><div class="fld">${rangosDe(V.faccion).length ? `<select id="f-rango" data-set="rango">${rangosDe(V.faccion).map((r) => opt(r.slug, `${r.nombre} · ${r.edad_min}–${r.edad_max} años${r.mando ? " · mando " + r.mando : ""}`, r.slug === V.rango)).join("")}</select>` : `<div class="hint">Sin escalera de rangos: piso civil.</div>`}${warn(av.rango)}</div>${tools("rango")}</div>
      <div class="row"><label for="f-mando">Mando</label><div class="fld"><input type="text" id="f-mando" data-text="mando" value="${esc(V.mando || "")}" placeholder="sin mando" spellcheck="false"><div class="hint">${R?.mando ? `El rango implica <code>mando/${esc(R.mando)}</code>.` : "El rango no implica mando. Escribí un slug para dárselo."}</div></div>${tools("mando")}</div>
      <div class="row"><label for="f-esp">Especialidad</label><div class="fld"><select id="f-esp" data-set="especialidad">${pool.map((e) => opt(e.slug || "", e.nombre + (e.slug ? " · " + e.slug.split("/")[1] : ""), (e.slug || "") === (V.especialidad || ""))).join("")}</select><div class="desc">${esc(espSel?.descripcion)}</div></div>${tools("especialidad")}</div>`);
 
@@ -500,9 +574,11 @@ function renderForm() {
   fase(3, "Atributos", "determinísticos por rango, escala 2..7",
     `<div class="row"><span class="lbl">Cuerpo · Mente · Alma</span><div class="fld"><div class="attrs">${ATTR.map((a) => `<div class="attr"><b>${a.toUpperCase()}</b><div class="step"><button type="button" data-step="${a}" data-d="-1" aria-label="Restar ${a}">−</button><output>${V.atributos[a]}</output><button type="button" data-step="${a}" data-d="1" aria-label="Sumar ${a}">+</button></div></div>`).join("")}</div><div class="hint">${R ? `Tabla de ${esc(R.nombre)}: ${rangoTabla.cuerpo} / ${rangoTabla.mente} / ${rangoTabla.alma}.` : "Piso civil: 2 / 2 / 2."}${attrsDiffer ? ` <span class="warn">Editado a mano: se aparta de la tabla.</span>` : ""}</div></div>${tools("atributos")}</div>`);
 
-  fase(4, "Formación", "entrenamiento base por rango · habilidad por especialidad",
-    `<div class="row"><span class="lbl">Entrenamiento</span><div class="fld"><div class="chips">${chipList("entrenamientos", V.entrenamientos, nm(ENT))}${adder("entrenamientos", Object.keys(ENT), V.entrenamientos, nm(ENT), "Agregar entrenamiento")}</div></div>${tools("entrenamientos")}</div>
-     <div class="row"><span class="lbl">Habilidades</span><div class="fld"><div class="chips">${chipList("habilidades", V.habilidades, (s) => ({ n: (HAB[s]?.nombre || s) + (HAB[s] ? " · " + HAB[s].atributo_dominante.toUpperCase() : ""), d: HAB[s]?.descripcion }))}${adder("habilidades", Object.keys(HAB), V.habilidades, nm(HAB), "Agregar habilidad")}</div><div class="hint">Una habilidad habilita la tirada contra su atributo dominante; no suma modificadores.</div></div>${tools("habilidades")}</div>`);
+  fase(4, "Formación", "entrenamiento y habilidad por campo · títulos · profesión",
+    `<div class="row"><span class="lbl">Entrenamiento</span><div class="fld"><div class="chips">${nivelChips("entrenamientos")}${nivelAdder("entrenamientos")}</div><div class="hint">El curso hecho, que asegura un nivel. Lo exigen el rango y la profesión.</div></div>${tools("entrenamientos")}</div>
+     <div class="row"><span class="lbl">Habilidades</span><div class="fld"><div class="chips">${nivelChips("habilidades")}${nivelAdder("habilidades")}</div><div class="hint">El nivel real. Habilita la tirada contra el atributo dominante del campo; no suma modificadores.</div></div>${tools("habilidades")}</div>
+     <div class="row"><span class="lbl">Títulos</span><div class="fld"><div class="chips">${chipList("titulos", V.titulos, nm(TIT))}${adder("titulos", Object.keys(TIT), V.titulos, nm(TIT), "Agregar título")}</div>${warn(av.titulos)}</div>${tools("titulos")}</div>
+     <div class="row"><span class="lbl">Profesión</span><div class="fld">${P ? `<div class="chips"><span class="chip" style="padding-right:8px" title="${esc(P.descripcion)}">${esc(P.nombre)}</span></div><div class="desc">Pide ${esc(pide(P.requires))}.${P.escuela ? ` Escuela: ${esc(P.escuela)}.` : ""}</div>${warn(av.profesion)}` : `<div class="hint">La especialidad no pide profesión.</div>`}<div class="hint">No se elige: sale de la especialidad.</div></div><span></span></div>`);
 
   const [amn, amx] = RG.aspecto_cuota_por_rango[V.rango] || RG.aspecto_cuota_por_rango.default;
   fase(5, "Aspectos", "carácter con contrato · rasgos físicos",
@@ -539,7 +615,7 @@ function conflicts() {
   for (const s of S.v.aspectos) {
     const a = ASP[s]; if (!a) continue;
     if (a.requiere_edad_min && S.v.edad < a.requiere_edad_min) out.push(`${a.nombre} pide ${a.requiere_edad_min} años o más.`);
-    if (!meets(a.requires, tags)) out.push(`${a.nombre} pide ${(a.requires.require_any || a.requires.require_all).join(" o ")}.`);
+    if (!meets(a.requires, tags)) out.push(`${a.nombre} pide ${pide(a.requires, tags)}.`);
     for (const x of a.excluye || []) if (S.v.aspectos.includes(x.split("/").pop())) out.push(`${a.nombre} excluye ${ASP[x.split("/").pop()]?.nombre}.`);
   }
   return [...new Set(out)];
@@ -557,7 +633,7 @@ function renderSheet() {
   const bar = (a) => { const b = d.base[a], e = d.eff[a]; let cells = ""; for (let i = 1; i <= 7; i++) cells += `<i class="${i <= Math.min(b, e) ? "on" : i <= Math.max(b, e) ? (e > b ? "mod" : "on off") : ""}"></i>`; return `<div class="bar"><span>${a.toUpperCase()}</span><div class="cells">${cells}</div><b>${e}${e !== b ? `<sup style="font-size:10px;color:var(--accent)">${e > b ? "+" : ""}${e - b}</sup>` : ""}</b></div>`; };
   const tags = rawTags();
   const cls = (t) => (S.libres.includes(t) ? "c-libre" : "c-" + t.split("/")[0]);
-  const prosa = S.historia.trim();
+  const prosa = S.historia.trim(), av = Object.values(avisos());
   $("#panelFicha").innerHTML = `
    <div class="ficha-head">
      <div style="min-width:0"><div class="eyebrow">Ficha de filiación · efímera</div>
@@ -568,6 +644,7 @@ function renderSheet() {
      <div class="patente" title="Patente opaca ^[A-Z0-9]{8}$"><small>PATENTE</small><span>${esc(V.patente)}</span></div>
    </div>
    <div class="ficha-body">
+     ${av.length ? `<div role="status">${av.map((a) => `<div class="hint warn">${esc(a)}</div>`).join("")}</div>` : ""}
      <div><p class="sec-t"><span>Atributos</span><span>escala 2..7</span></p><div class="bars">${ATTR.map(bar).join("")}</div>${d.attrCond ? `<div class="hint" style="font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-top:6px">Condicional: ${esc(d.attrCond)}</div>` : ""}</div>
      <div><p class="sec-t"><span>Estadísticas derivadas</span><span>en caliente, no se guardan</span></p><div class="stats">${d.stats.map((s) => `<div class="stat"><div class="k">${esc(s.k)}</div><div class="v">${esc(s.v)}</div><div class="f">${esc(s.f)}</div>${s.c ? `<div class="c">${esc(s.c)}</div>` : ""}</div>`).join("")}</div></div>
      <div><p class="sec-t"><span>Tags</span><span>${tags.length}</span></p><div class="tagwall">${tags.map((t) => `<span class="tag ${cls(t)}">${esc(fmtTag(t))}</span>`).join("")}</div></div>
@@ -584,13 +661,14 @@ function renderTop() {
 }
 
 /* ---------- Interacción ---------- */
-const MULTI = ["subfacciones", "entrenamientos", "habilidades", "aspectos", "rasgos", "lealtades", "utilitarios"];
+const MULTI = ["subfacciones", "titulos", "aspectos", "rasgos", "lealtades", "utilitarios"];
 function setField(f, val) { S.v[f] = val; S.locks[f] = true; generate(); renderAll(); }
 const form = $("#form");
 form.addEventListener("change", (e) => {
   const t = e.target;
   if (t.dataset.set) setField(t.dataset.set, t.value || (t.dataset.set === "especialidad" ? "" : null));
-  else if (t.dataset.add && t.value) setField(t.dataset.add, [...S.v[t.dataset.add], t.value]);
+  else if (t.dataset.nivel) setField(t.dataset.nivel, { ...S.v[t.dataset.nivel], [t.dataset.campo]: +t.value });
+  else if (t.dataset.add && t.value) { const cur = S.v[t.dataset.add]; setField(t.dataset.add, Array.isArray(cur) ? [...cur, t.value] : { ...cur, [t.value]: 1 }); }
 });
 form.addEventListener("input", (e) => {
   const t = e.target;
@@ -616,6 +694,7 @@ form.addEventListener("keydown", (e) => {
   if (f === "libres") {
     val = normTag(raw.toLowerCase() === raw ? raw : raw);
     if (!validTag(val)) { $("#libreErr").textContent = "Usá minúsculas, números y guion bajo en cada segmento, separados por punto."; return; }
+    if (reservado(val)) { $("#libreErr").textContent = "Ese tag tiene condiciones: fijalo en su campo (Afiliación o Formación)."; return; }
   } else {
     val = /^[A-Za-z0-9]{8}$/.test(raw) && /[0-9]/.test(raw) ? raw.toUpperCase() : raw.toLowerCase().replace(/\s+/g, "_");
     if (!/^([A-Z0-9]{8}|[a-z0-9_]+)$/.test(val)) return;
@@ -628,7 +707,7 @@ form.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.lock) { const f = b.dataset.lock; S.locks[f] = !S.locks[f]; generate(); renderAll(); }
   else if (b.dataset.roll) { const f = b.dataset.roll; S.locks[f] = false; S.salts[f] = (S.salts[f] || 0) + 1; generate(); renderAll(); }
-  else if (b.dataset.rm) { const f = b.dataset.rm; setField(f, S.v[f].filter((x) => x !== b.dataset.val)); }
+  else if (b.dataset.rm) { const f = b.dataset.rm, cur = S.v[f], x = b.dataset.val; setField(f, Array.isArray(cur) ? cur.filter((y) => y !== x) : Object.fromEntries(Object.entries(cur).filter(([k]) => k !== x))); }
   else if (b.dataset.rmx) { const f = b.dataset.rmx; S[f] = S[f].filter((x) => x !== b.dataset.val); save(); renderAll(); }
   else if (b.dataset.step) { const a = b.dataset.step; const v = Math.max(1, Math.min(7, S.v.atributos[a] + +b.dataset.d)); setField("atributos", { ...S.v.atributos, [a]: v }); }
   else if (b.id === "askHistoria") askHistoria();
@@ -668,12 +747,15 @@ $("#dlJson").addEventListener("click", () => doSave(fileBase() + ".json", JSON.s
 
 function contexto() {
   const V = S.v, sub = V.subfacciones.map((s) => `${SUB[s].nombre}: ${SUB[s].descripcion}`).join("\n");
+  const tags = new Set(rawTags()), P = PRO[espDe()?.profesion];
   const lines = [
     `Facción: ${FAC[V.faccion]?.nombre} — ${FAC[V.faccion]?.descripcion}`,
     sub ? "Subfacción: " + sub : "",
     ...V.aspectos.map((s) => `Aspecto ${ASP[s]?.nombre}: ${ASP[s]?.descripcion}`),
     ...V.rasgos.map((s) => `Rasgo ${RAS[s]?.nombre}: ${RAS[s]?.descripcion}`),
-    ...V.entrenamientos.map((s) => `Entrenamiento ${ENT[s]?.nombre}: ${ENT[s]?.descripcion}`),
+    ...D.habilidades.flatMap((h) => { const c = V.entrenamientos[h.slug], n = V.habilidades[h.slug]; return [c && `Entrenamiento ${h.nombre} ${ROM[c]}: curso de ${h.niveles[c]}. ${h.descripcion}`, n && `Habilidad ${h.nombre} ${ROM[n]}: rinde como ${h.niveles[n]}. ${h.descripcion}`]; }),
+    ...V.titulos.filter((s) => tags.has("titulo/" + s)).map((s) => `Título ${TIT[s]?.nombre}: ${TIT[s]?.descripcion}`),
+    P && tags.has(P.slug) ? `Profesión ${P.nombre}: ${P.descripcion}` : "",
     ...[V.arma, ...V.utilitarios, V.vestidura].filter(Boolean).map((s) => `Equipo ${EQ[s]?.nombre}: ${EQ[s]?.descripcion}`),
   ];
   return lines.filter(Boolean).join("\n");

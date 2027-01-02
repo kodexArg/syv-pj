@@ -2,7 +2,7 @@
 """Arma el creador de personajes: un HTML autónomo con los catálogos de resources/.
 
 Lee facciones, subfacciones, rangos, especialidades, catálogos (aspecto, rasgo,
-habilidad, entrenamiento, equipo), reglas y depósitos de nombres; los incrusta
+habilidad, título, equipo), profesiones, reglas y depósitos de nombres; los incrusta
 como JSON en `plantilla.html` y escribe `creador-personajes.html` al lado.
 
 Determinista: misma entrada, misma salida. Solo lee `resources/`; no lo modifica.
@@ -84,7 +84,8 @@ def extraer():
     for f in archivos("rangos"):
         fm, _ = frontmatter(f)
         d["rangos"][os.path.basename(f)[:-3]] = [
-            {k: r.get(k) for k in ("slug", "nombre", "probabilidad", "atributos_base", "edad_min", "edad_max", "mando")
+            {k: r.get(k) for k in ("slug", "nombre", "probabilidad", "atributos_base", "edad_min", "edad_max", "mando",
+                                   "requires")
              if r.get(k) is not None}
             for r in fm.get("rangos", [])
         ]
@@ -95,13 +96,18 @@ def extraer():
             fm, cuerpo = frontmatter(f)
             slug = None if fm["slug"] == "sin_especialidad" else fm["slug"]
             lista.append({"slug": slug, "nombre": fm["nombre"], "probabilidad": fm.get("probabilidad", 1),
-                          "descripcion": primer_parrafo(cuerpo)})
+                          "profesion": fm.get("profesion"), "descripcion": primer_parrafo(cuerpo)})
         d["especialidades"][os.path.basename(os.path.normpath(carpeta))] = lista
     d["aspectos"] = catalogo("aspecto", ("slug", "nombre", "descripcion", "origen", "peso_narrativo", "efecto",
                                           "excluye", "requires", "requiere_edad_min", "sesgo_faccion"))
     d["rasgos"] = catalogo("rasgo", ("slug", "nombre", "descripcion", "peso_narrativo"))
-    d["habilidades"] = catalogo("habilidad", ("slug", "nombre", "descripcion", "atributo_dominante"))
-    d["entrenamientos"] = catalogo("entrenamiento", ("slug", "nombre", "descripcion", "peso_narrativo"))
+    d["habilidades"] = catalogo("habilidad", ("slug", "sigla", "nombre", "descripcion", "atributo_dominante", "niveles"))
+    d["titulos"] = catalogo("titulo", ("slug", "nombre", "descripcion", "otorga", "requires"))
+    # En las fichas de profesión, `slug` es el tag completo (profesion/medico).
+    d["profesiones"] = [
+        {**campos(f, ("slug", "nombre", "requires", "escuela")), "descripcion": primer_parrafo(frontmatter(f)[1])}
+        for f in archivos("profesiones")
+    ]
     d["equipo"] = catalogo("equipo", ("slug", "nombre", "descripcion", "subcategoria", "peso", "peso_sorteo",
                                       "sesgo_faccion", "sesgo_especialidad", "sesgo_rango", "alcance",
                                       "tipo_accion", "requires"))
