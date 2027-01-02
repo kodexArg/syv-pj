@@ -22,7 +22,7 @@ aliases:
 
 ## Entidades
 
-Cuatro entidades persistidas: `personaje`, `tag_catalogo`, `faccion` y `escuadra`. Un catálogo fijo: `ejercito`. Una colección embebida: `hito`. Destrezas, rasgos, ventajas, equipo y los **vínculos** (lealtades, aliados, némesis) son **tags** y viven como entradas de `tag_catalogo` o como referencias relacionales en `personaje.tags[]`.
+Cuatro entidades persistidas: `personaje`, `tag_catalogo`, `faccion` y `escuadra`. Un catálogo fijo: `ejercito`. Una colección embebida: `hito`. Habilidades, entrenamientos, títulos, profesiones, aspectos, rasgos, equipo y los **vínculos** (lealtades, aliados, némesis) son **tags** y viven como entradas de `tag_catalogo` o como referencias relacionales en `personaje.tags[]`.
 
 ---
 
@@ -36,7 +36,7 @@ Resource principal. Servido por `GET /personaje/{slug}`, mutado por `POST /perso
 | `identidad.nombre` | `str` | inmutable | Legible. No único. |
 | `identidad.sobrenombre` | `str \| null` | mutable (sin hito) | `null` si no aplica. Ej. `"Flor"`. |
 | `identidad.rol` | `str \| null` | mutable vía hito `ascenso` / `cambio_rango` | Jerarquía legible (cómo se lo nombra por su lugar en la cadena de mando). Ej. `"Cabo Primero"`. Lectura humana del tag `rango/*`. `null` si no aplica. **No confundir con el viejo campo `rol` (legado), que nombraba la especialidad.** |
-| `identidad.especialidad` | `str \| null` | mutable vía hito `ascenso` / `cambio_especialidad` | Función táctica (lo que *hace*: apuntador, fusilero, médico, inquisidor…). Ej. `"Apuntador"`. `null` si no tiene; la vocación de pertenencia la da el `rango`. Narrativo. |
+| `identidad.especialidad` | `str \| null` | mutable vía hito `ascenso` / `cambio_especialidad` | Lectura humana del puesto, el tag `especialidad.*` (lo que *hace* hoy: apuntador, fusilero, médico, inquisidor…). Ej. `"Apuntador"`. `null` si no tiene; la vocación de pertenencia la da el `rango`. Narrativo. |
 | `identidad.genero` | `str` | inmutable | Catálogo abierto: `masculino \| femenino \| no_binario \| otro`. |
 | `identidad.edad` | `int` | mutable (sin hito) | Decisión narrativa. |
 | `atributos.cuerpo` | `int` (2..7) | vía hito `triple_cero` / `mejora_atributo` | Escala 2..7. En prosa: Físico. (← viejo `fis`.) |
@@ -113,11 +113,19 @@ Catálogo curado de tags. Servido por `GET /meta/{categoria}`. El catálogo se s
 | `origen` | `str` | no (por defecto `emergente`) | Catálogo: `canon \| emergente \| custom`. |
 | `efecto` | `str \| list<str> \| null` | condicional | Obligatorio si `categoria = rasgo` (sin `trigger`) o `categoria = efecto`. Modificadores sobre vocabulario canónico. Ver [docs/atributos.md](docs/atributos.md). |
 | `trigger` | `object \| null` | no | `{ evento, condicion, probabilidad?, trigger_action[] }`. Efectos reactivos. |
-| `requires` | `object \| null` | no | `{ require_all[], require_any[] }`. Prefijo `"no:"` para NOT. Documentación ejecutable, no validación dura. |
+| `requires` | `object \| null` | si `categoria = profesion` | `{ require_all[], require_any[], atributos{} }`. Prefijo `"no:"` para NOT. `atributos` son mínimos de `cuerpo`, `mente` o `alma`. Una entrada `habilidad.<sigla>.<n>` o `entrenamiento.<sigla>.<n>` se cumple con nivel mayor o igual a `n`. Condición dura en `rango`, `profesion` y `titulo`; documentación ejecutable en el resto. |
 | `excluye` | `list<str> \| null` | no | Tags incompatibles. |
 | `peso` | `int` (0..50) | si `categoria = equipo` | Unidad: kg. |
 | `peso_narrativo` | `int` (1..5) | no | Pista al sorteador procedural. |
 | `atributo_dominante` | `str` \| `null` | si `categoria = habilidad` | `cuerpo \| mente \| alma`. |
+| `sigla` | `str` | si `categoria = habilidad` | Sigla del campo en mayúscula (`EM`). En el tag va en minúscula. |
+| `niveles` | `object` | si `categoria = habilidad` | Nombre legible de los niveles `1`, `2` y `3`. |
+| `abarca` | `list<str>` | no | En `habilidad`: saberes que cubre el campo. |
+| `lo_da` | `str` | si `categoria = titulo` | Institución que otorga el título. |
+| `otorga` | `list<str>` | no | En `titulo`: niveles (`habilidad.<sigla>.<n>`) que vienen con él. |
+| `profesion` | `str` | si `categoria = especialidad`, salvo `sin_especialidad` | Tag `profesion.<slug>` que el puesto exige. |
+| `escuela` | `str \| null` | no | En `profesion`: nombre de la escuela sin la que no se ejerce. Cuando existe, `requires` pide además el `entrenamiento` del mismo campo y nivel. |
+| `puestos` | `list<str>` | no | En `profesion`: nombres con que se la ve ejercer. |
 | `tags_relacionados` | `list<str>` | no | Informativo. |
 | `metadatos` | `object` | no | `{ creado_en, ultima_actualizacion }`. |
 
@@ -125,7 +133,7 @@ Catálogo curado de tags. Servido por `GET /meta/{categoria}`. El catálogo se s
 
 **Índice operativo**: índice invertido `tag_full → set<personaje.slug>` reconstruido desde `personaje.tags[]`.
 
-**Categorías de referencia** (abiertas — enumeradas en [docs/sistema-tags.md](docs/sistema-tags.md)): `faccion`, `subfaccion`, `rango`, `mando`, `estado`, `salud`, `mental`, `rasgo`, `ventaja`, `destreza`, `efecto`, `equipo` (`.arma` / `.utilitario` / `.vestidura`), `especialidad` (`.oficio` / `.jerarquia` / `.narrativo` / `.combate`), `cadena_de_mando` (puesto en el plantel, ver §6), `uniforme` (`.{paso}`, uniforme de Cadena de Mando), y las relacionales `lealtad`, `aliado`, `nemesis`.
+**Categorías de referencia** (abiertas — enumeradas en [docs/sistema-tags.md](docs/sistema-tags.md)): `faccion`, `subfaccion`, `rango`, `mando`, `estado`, `salud`, `moral`, `mental`, `rasgo`, `aspecto`, `habilidad` (`.{sigla}.{n}`), `entrenamiento` (`.{sigla}.{n}`), `titulo`, `profesion`, `ascendencia`, `piel`, `pelo`, `efecto`, `equipo` (`.arma` / `.utilitario` / `.vestidura`), `especialidad` (`.oficio` / `.jerarquia` / `.narrativo` / `.combate`), `cadena_de_mando` (puesto en el plantel, ver §6), `uniforme` (`.{paso}`, uniforme de Cadena de Mando), y las relacionales `lealtad`, `aliado`, `nemesis`.
 
 ---
 
@@ -215,6 +223,7 @@ Catálogo fijo, no editable: los ejércitos de Cadena de Mando, definidos en [re
 - **Una escuadra canonizada no cambia.** Sus puestos y asignaciones quedan congelados; el plantel de un ejército sale de su escuadra canonizada más reciente.
 - **Un puesto de Cadena de Mando tiene un solo titular.** El tag `cadena_de_mando.{numero}` ubica al canonizado en el plantel. Si varios canonizados portan el mismo número, el titular es el de `canonizado_en` más reciente; los demás conservan el tag como registro.
 - **Tags fuera de catálogo se aceptan.** Cualquier valor en `personaje.tags[]` que no exista en `tag_catalogo` es legal — se persiste tal cual. La curaduría del catálogo se hace por proceso, no por constraint.
+- **`requires` es condición dura en `rango`, `profesion` y `titulo`.** El personaje porta el tag solo si cumple el requisito, lo otorgue el azar, la historia o una mano. Una `especialidad` se porta solo si se porta la `profesion` que declara.
 - **Las referencias de los tags relacionales (`lealtad/*`/`aliado/*`/`nemesis/*`) y de `historial[].actores[]` no son referencias de integridad.** Se aceptan referencias colgadas; la consistencia referencial no es responsabilidad de la capa de persistencia.
 - **Idioma de los datos**: castellano rioplatense. Tags en minúscula + guion bajo, sin acentos. Campos YAML en `snake_case_castellano`.
 - **`extras` es opaco.** La API lo acepta, almacena y devuelve tal cual, sin inspeccionar ni validar su contenido.

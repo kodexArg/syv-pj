@@ -24,7 +24,7 @@ aliases:
 
 `GET /meta/{categoria}` devuelve el catálogo curado de esa categoría de tag. La estructura de cada entrada es la definida en [docs/sistema-tags.md](docs/sistema-tags.md).
 
-Las categorías curadas de referencia (`destreza`, `rasgo`, `ventaja`, `equipo`, `especialidad`, etc.) se detallan en [docs/sistema-tags.md](docs/sistema-tags.md#3--categorías-de-referencia). Categorías nuevas se exponen automáticamente bajo `/meta/{categoria}` desde que existen — no requieren entrada en este archivo.
+Las categorías curadas de referencia (`aspecto`, `habilidad`, `titulo`, `profesion`, `equipo`, `especialidad`, etc.) se detallan en [docs/sistema-tags.md](docs/sistema-tags.md#3--categorías-de-referencia). Categorías nuevas se exponen automáticamente bajo `/meta/{categoria}` desde que existen — no requieren entrada en este archivo.
 
 Para sub-categorías: `GET /meta/equipo/arma`, `GET /meta/especialidad/oficio`, etc. La ruta y el tag interno comparten la **misma notación de barras**: `/meta/equipo/arma` carga el catálogo del tag `equipo/arma`. (Los `campos=` de poda siguen usando puntos —`identidad.slug`—, porque direccionan el árbol de la respuesta, no tags.)
 
@@ -37,6 +37,8 @@ Para sub-categorías: `GET /meta/equipo/arma`, `GET /meta/especialidad/oficio`, 
 - `GET /meta/uniforme/paletas` — paletas de color de Cadena de Mando, leídas de [uniforme](resources/uniforme/pasos.md) (ver §4.5).
 - `GET /meta/ascendencia` — ascendencias con su nombre, desde [fenotipo_ascendencias](resources/reglas/fenotipo_ascendencias.md) (ver §4.6).
 - `GET /meta/especialidad` — especialidades de todos los pools, desde `resources/especialidades/` (ver §4.7).
+- `GET /meta/profesion` — profesiones con sus requisitos, desde `resources/profesiones/` (ver §4.8).
+- `GET /meta/titulo` — títulos, desde `resources/catalogos/titulo/` (ver §4.9).
 
 ---
 
@@ -179,6 +181,7 @@ Efecto: añade el hito, aplica su efecto sobre los campos vigentes, actualiza `m
 
 - **404** si el slug no existe.
 - **409** si el personaje es un personaje de ejemplo inmutable.
+- **409** si un hito `agregar_tag`, `quitar_tag`, `ascenso` o `cambio_especialidad` dejaría un `rango`, una `profesion` o un `titulo` sin su [`requires`](docs/sistema-tags.md#64-sistema-requires). La respuesta dice qué falta y el hito no se registra.
 
 Tipos de hito y sus efectos sobre la ficha:
 
@@ -206,7 +209,9 @@ Efecto: asigna `identidad.slug` (patente `^[A-Z0-9]{8}$` generada en el servidor
 
 Idempotente por `(semilla, faccion, rango)`: si ya existe un canonizado con esa combinación, devuelve el existente sin crear duplicado.
 
-**En lote.** El cuerpo también puede ser una lista de efímeros (hasta `100`). Devuelve la lista de fichas canonizadas en el mismo orden, con la misma idempotencia por cada una. Así el gestor genera N personas disponibles de una vez.
+**409** con lo que falta si la hoja porta un `rango`, una `profesion` o un `titulo` sin su [`requires`](docs/sistema-tags.md#64-sistema-requires); no se guarda.
+
+**En lote.** El cuerpo también puede ser una lista de efímeros (hasta `100`). Devuelve la lista de fichas canonizadas en el mismo orden, con la misma idempotencia por cada una. Así el gestor genera N personas disponibles de una vez. Un lote se guarda entero o no se guarda: si una hoja da `409`, no se canoniza ninguna.
 
 Una hoja de `GET /plantel?formato=hoja` se canoniza tal cual: su tag `cadena_de_mando.{numero}` la ubica en el plantel canonizado (ver §2.1).
 
@@ -333,6 +338,7 @@ atributos_base:
   mente: int
   alma: int
 mando_default: str      # slug de rango inmediato superior
+requires: object | null # lo que exige portar el rango (ver docs/sistema-tags.md §6.4)
 ```
 
 ### 4.3. `GET /meta/tipos_hito`
@@ -368,7 +374,16 @@ Devuelve las ascendencias de [fenotipo_ascendencias](resources/reglas/fenotipo_a
 
 ### 4.7. `GET /meta/especialidad`
 
-Devuelve una entrada por archivo de `resources/especialidades/<pool>/`, ordenada por pool y por archivo: su frontmatter tal cual (`slug`, `nombre`, `probabilidad`, `tags`). Una especialidad que existe en varios pools aparece una vez por pool; `tags` incluye su `pool.<pool>`. `GET /meta/especialidad/<subcategoria>` (`combate`, `oficio`, …) filtra por el tag `especialidad.<subcategoria>`.
+Devuelve una entrada por archivo de `resources/especialidades/<pool>/`, ordenada por pool y por archivo: su frontmatter tal cual (`slug`, `nombre`, `probabilidad`, `profesion`, `tags`; las entradas `sin_especialidad` no llevan `profesion`). Una especialidad que existe en varios pools aparece una vez por pool; `tags` incluye su `pool.<pool>`. `GET /meta/especialidad/<subcategoria>` (`combate`, `oficio`, …) filtra por el tag `especialidad.<subcategoria>`.
+
+### 4.8. `GET /meta/profesion`
+
+Devuelve una entrada por profesión de `resources/profesiones/`, con su frontmatter: `slug`, `nombre`, `requires`, `escuela`, `puestos` y `tags`.
+
+### 4.9. `GET /meta/titulo`
+
+Devuelve una entrada por título de `resources/catalogos/titulo/`, con su frontmatter: `slug`, `nombre`, `categoria`, `descripcion`, `lo_da`, `tags` y, si los tiene, `otorga` y `requires`.
+
 ---
 
 ## 5. Encuentro (entidad implícita)
@@ -457,6 +472,8 @@ Congela la escuadra: fija `metadatos.canonizado_en` y devuelve la escuadra. Las 
 | GET | `/meta/{categoria}` | Catálogo de una categoría de tag |
 | GET | `/meta/facciones` | Facciones canónicas con lore |
 | GET | `/meta/rangos` | Rangos con tabla determinística de atributos |
+| GET | `/meta/profesion` | Profesiones con sus requisitos |
+| GET | `/meta/titulo` | Títulos y quién los da |
 | GET | `/meta/tipos_hito` | Enumeración sugerida de tipos de hito |
 | GET | `/meta/encuentro/nuevo` | Genera patente de encuentro |
 | GET | `/meta/uniforme/paletas` | Paletas de color de Cadena de Mando (telas, pelo, piel) |

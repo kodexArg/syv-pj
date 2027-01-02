@@ -50,7 +50,7 @@ El orden no es arbitrario: la **prosa es siempre la última fase**, porque el mo
 Fase 1 — Afiliación   → facción, subfacción, rango, mando, especialidad
 Fase 2 — Identidad    → género, edad, nombre, sobrenombre, fenotipo
 Fase 3 — Atributos    → cuerpo, mente, alma
-Fase 4 — Formación    → entrenamiento, habilidades
+Fase 4 — Formación    → entrenamiento, habilidades, profesión y títulos
 Fase 5 — Aspectos     → aspecto/* (carácter mecánicamente activo)
 Fase 6 — Vínculos     → lealtad/*, aliado/*, nemesis/*
 Fase 7 — Equipo       → arma, utilitario, vestidura
@@ -83,7 +83,7 @@ Exactamente un tag `faccion/*`. Las facciones disponibles no se fijan en este fl
 
 ### 1.2. Subfacción
 
-Al menos un tag `subfaccion/*`, y puede tener varios. Se sortean entre las subfacciones **compatibles con la facción** de §1.1 que la documentación defina (cada subfacción declara su `faccion_padre` en el catálogo: una facción o una lista, si sirve a más de una). Una subfacción con `probabilidad: 0` nunca sale por sorteo: solo entra provista, como el **Ejército Regular** que fija cada escuadra tipo. La subfacción afina de qué tropa específica viene el combatiente, y más adelante sesga su formación y su equipo.
+Al menos un tag `subfaccion/*`, y puede tener varios. Se sortean entre las subfacciones **compatibles con la facción** de §1.1 que la documentación defina (cada subfacción declara su `faccion_padre` en el catálogo: una facción o una lista, si sirve a más de una). Una subfacción con `probabilidad: 0` nunca sale por sorteo: solo entra provista, como el **Ejército Regular** que fija cada escuadra tipo. La subfacción afina de qué tropa específica viene el combatiente, y más adelante sesga su equipo.
 
 ### 1.3. Rango
 
@@ -123,7 +123,9 @@ Algunos rangos **implican** mando (`cabo` ⇒ `mando: escuadra`, `sargento` ⇒ 
 
 ### 1.5. Especialidad (determinístico)
 
-Cerrada la cadena de subordinación, la especialidad se deriva **sin azar**: mapeo directo desde rango (y mando). P. ej. un `rango/sargento` con `mando: peloton` en `fuerzas_armadas` deriva a `especialidad/combate/lider`. No se sortea: es determinístico. (Este es el tag `especialidad/*` de la hoja; no confundir con `identidad.especialidad`, que es narrativo — ver [hoja-personaje.md §1.2](hoja-personaje.md).)
+Cerrada la cadena de subordinación, la especialidad se deriva **sin azar**: mapeo directo desde rango (y mando). P. ej. un `rango/sargento` con `mando: peloton` en `fuerzas_armadas` deriva a `especialidad/combate/lider`. No se sortea: es determinístico. (Este es el tag `especialidad/*` de la hoja; `identidad.especialidad` es su lectura humana — ver [hoja-personaje.md §1.2](hoja-personaje.md).)
+
+La especialidad es el **puesto**: lo que el combatiente hace hoy. No pide nada propio: su ficha cita una **profesión** (`profesion: profesion/<slug>`), y Formación (Fase 4) le da al personaje lo que esa profesión exige. El puesto queda en la hoja solo si se cumple (§4.3).
 
 La **lealtad de base** del combatiente a su facción se siembra más adelante, en la fase de Vínculos (§6) — el hogar único de todas las etiquetas relacionales.
 
@@ -181,7 +183,7 @@ El fenotipo **no es azar libre**: sale de la facción. Primero se sortea la **as
 ### 2.6. `slug` y `especialidad`
 
 - `slug`: diferido al servidor al persistir (patente `^[A-Z0-9]{8}$`); en memoria volátil queda `null`.
-- `especialidad`: arranca `null` (sin especialidad; la vocación de pertenencia la da el `rango`). La especialidad **operativa**, si la hay, se fijó además como tag `especialidad/*` en la Afiliación (§1.5).
+- `especialidad`: la lectura humana del puesto fijado en la Afiliación (§1.5); `null` si no tiene. La vocación de pertenencia la da el `rango`.
 
 ---
 
@@ -211,22 +213,36 @@ Los `atributos_base` viven en el archivo de rangos de cada facción (no en códi
 
 ## Fase 4 — Formación
 
-Lo que el combatiente **sabe hacer**: el adiestramiento recibido (`entrenamiento/*`) y las habilidades que habilita (`habilidad/*`). Es la primera capa de etiquetas sorteadas; define la competencia antes de que la prosa y el equipo la luzcan.
+Lo que el combatiente **sabe hacer**. Formación le da lo que exigen su rango y la profesión de su especialidad, para que la hoja salga cumpliendo sus `requires` (ver [sistema-tags.md §6.4](sistema-tags.md#64-sistema-requires)). En cada campo vale el nivel más alto que se le pida, contando los que traiga un título exigido en `otorga`.
 
-> **Entrada:** rango, especialidad, subfacción (Fase 1). · **Salida:** etiquetas `entrenamiento/*` y `habilidad/*`.
+> **Entrada:** rango y especialidad, con su profesión (Fase 1). · **Salida:** etiquetas `entrenamiento/*`, `habilidad/*`, `titulo/*` y `profesion/*`.
 
 ### 4.1. Entrenamiento (`entrenamiento/*`)
 
-Adiestramiento o formación recibida (militar, sanitaria, técnica). Parte es **determinista** —un rango trae una base de entrenamiento implícita— y parte se **sortea** ponderado por la subfacción (una subfacción de zapadores sesga hacia `entrenamiento/demolicion`; una sanitaria, hacia `entrenamiento/medico_de_campo`).
+El curso hecho en un campo, que asegura un nivel.
+
+- Un `entrenamiento/<sigla>/<n>` por cada campo exigido, con el nivel pedido.
+- Con 25% de probabilidad, un curso más en otro campo, de nivel 1.
 
 ### 4.2. Habilidades (`habilidad/*`)
 
-Una **habilidad** habilita una tirada contra su `atributo_dominante`; no modifica atributos (ver [contratos.md §6](contratos.md)). Se asignan coherentes con el rango, la especialidad y el entrenamiento — el mapeo real vive en `resources/reglas/habilidad_por_especialidad.md`, indexado por especialidad exacta:
+El nivel real en cada campo. Habilita una tirada contra el `atributo_dominante` del campo; no modifica atributos (ver [contratos.md §6](contratos.md)).
 
-- `especialidad/combate/tirador` → `habilidad/tiro_de_precision`.
-- `especialidad/oficio/medico` (formación sanitaria) → `habilidad/primeros_auxilios`.
+Parte del nivel que asegura el curso y se mueve según [habilidad_variacion](../resources/reglas/habilidad_variacion.md): 60% queda igual, 25% sube un nivel, 15% baja uno. El máximo es 3.
 
-Algunas son determinísticas (la especialidad las implica), otras se sortean ponderado. Sus `requires` se anclan al rango, la especialidad y el entrenamiento —todo ya fijado—; el arma que las haga lucir se elige después, en Equipo (Fase 7), de forma coherente con ellas.
+- En un campo exigido nunca queda por debajo de lo exigido.
+- En el curso extra la variación corre completa: si baja de 1, no deja habilidad.
+
+### 4.3. Profesión y títulos (`profesion/*`, `titulo/*`)
+
+- Los títulos exigidos se agregan a la hoja (`titulo/sacerdote`).
+- El tag `profesion/<slug>` y la especialidad se emiten solo si se cumplen. Si alguien fija habilidades a mano y deja de cumplir, los dos tags no se emiten y se dice qué falta.
+
+> **Ejemplo — un médico**
+>
+> `especialidad/oficio/medico` cita `profesion/medico`, que pide `SA III`. El personaje recibe `entrenamiento/sa/3`, `habilidad/sa/3` y la profesión.
+
+El arma que haga lucir esas habilidades se elige después, en Equipo (Fase 7), de forma coherente con ellas.
 
 ---
 
@@ -240,7 +256,7 @@ Quién **es** el combatiente bajo presión: su carácter mecánicamente activo. 
 
 1. Cuota típica: **0–3** aspectos, según configuración por rango.
 2. Cada aspecto elegible se pondera por su `peso_narrativo` (1..5) — sugerencia de frecuencia, no probabilidad estricta (ver [sistema-tags.md §6.3](sistema-tags.md)).
-3. Se respetan `requires` y `excluye`: por eso esta fase va **después** de Formación — sus precondiciones (habilidades, rango, entrenamiento) ya están en la hoja. Y se evita lo incoherente (no se sortea `cobarde` junto a `vanguardia`).
+3. Se respetan `requires` y `excluye`: por eso esta fase va **después** de Formación — sus precondiciones (habilidades, rango, entrenamiento) ya están en la hoja: `aspecto/tirador` pide `habilidad/em/3`. Y se evita lo incoherente (no se sortea `cobarde` junto a `vanguardia`).
 4. **Coherencia con la identidad**: la edad sesga el depósito. Un combatiente de 19 años no saca `aspecto/veterano`; uno de 55, sí lo tiene a tiro.
 5. **Sorpresa narrativa**: con baja probabilidad puede caer un aspecto de `origen: narrativo` (siempre positivo, sin `requires`) — el golpe de suerte, el `ojo_de_aguila` (ver [contratos.md §5.4](contratos.md)).
 
@@ -282,7 +298,7 @@ Las tres son etiquetas **relacionales** de la misma familia: su slug referencia 
 
 ## Fase 7 — Equipo
 
-La **última capa material** antes de la prosa: lo que el combatiente carga. Se decide al final —cuando ya sabemos su rango, su formación y sus vínculos— para que el kit sea coherente con todo lo anterior (a la `especialidad/combate/tirador` con `habilidad/tiro_de_precision` le toca un arma de alcance largo, no un fusil de `rango/recluta`).
+La **última capa material** antes de la prosa: lo que el combatiente carga. Se decide al final —cuando ya sabemos su rango, su formación y sus vínculos— para que el kit sea coherente con todo lo anterior (a la `especialidad/combate/tirador`, o a quien tiene `habilidad/em/3`, le toca un arma de alcance largo, no un fusil de `rango/recluta`).
 
 > **Entrada:** afiliación (Fase 1) y formación (Fase 4). · **Salida:** etiquetas `equipo/*`.
 
@@ -385,8 +401,8 @@ semilla  (+ campos provistos como entrada)
 [Fase 3] Atributos    cuerpo, mente, alma
         │  (tabla rango → atributos, cero azar)
         ▼
-[Fase 4] Formación    entrenamiento → habilidades
-        │  (determinista + ponderado por subfacción)
+[Fase 4] Formación    entrenamiento → habilidades → profesión y títulos
+        │  (lo que exigen el rango y la profesión; variación sorteada)
         ▼
 [Fase 5] Aspectos     aspecto/* (+ rasgo/*)   ·   estados de campaña NO se sortean
         │  (ponderado por peso_narrativo, sesgado por edad)

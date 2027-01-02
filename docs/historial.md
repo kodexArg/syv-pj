@@ -23,9 +23,9 @@ historial:
   - fecha: 2168-03-12
     tipo: agregar_tag
     actores: []
-    descripcion: "Aprueba el curso de tirador; suma la habilidad de francotirador."
+    descripcion: "Termina el curso de EM III y queda como especialista de combate."
     encuentro: null
-    metadata: { categoria: habilidad, valor: francotirador }
+    metadata: { categoria: habilidad, valor: em/3 }
 
   - fecha: 2168-05-01
     tipo: combate

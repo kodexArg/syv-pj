@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+- group: profesiones-por-campo
+  priority: high
+  changes:
+    - feat(resources/catalogos): la habilidad es un nivel en uno de doce campos (`habilidad/<sigla>/<n>`), el entrenamiento se anota por campo y nivel sin catálogo propio y hay cuatro títulos; las habilidades y los entrenamientos sueltos se borran
+    - feat(resources/profesiones): 53 profesiones con sus requisitos; cada especialidad cita la suya y es el puesto, sin requisitos propios
+    - feat(resources/rangos): los rangos piden campos, títulos y atributos mínimos; `requires` pasa a ser condición dura en rango, profesión y título
+    - feat(resources/reglas): `habilidad_variacion` (igual 60, sube 25, baja 15) reemplaza a las reglas de habilidad por especialidad y de entrenamiento base por rango
+    - feat(_tools/creador): Formación da lo que exigen el rango y la profesión, y sin cumplirlos no emite profesión ni especialidad
+    - docs(SPINE, MODEL, API, docs): el modelo de rango, profesión y puesto; `409` con lo que falta al registrar un hito o canonizar; catálogos `/meta/profesion` y `/meta/titulo`
+
 - group: ejemplos-2168
   priority: low
   changes:
