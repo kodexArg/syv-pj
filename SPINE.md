@@ -254,8 +254,124 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
   mostaza o caqui, musculosas y chalecos; casco laxo. El líder revolucionario lleva
   poncho rojo y gorra con estrella roja. El radio operador es técnico voluntario.
 
+## Fuerzas: de la tropa al ejército
+
+Además del personaje, `syv-pj` **describe** la composición de las fuerzas. Es definición,
+agnóstica al juego: qué hay y quiénes lo forman, nunca precios, mapas, movimiento ni combate.
+El consumidor decide cuántas usa y dónde.
+
+- **Cadena de piezas**: puesto (tipo de tropa) → escuadra → pelotón → compañía → ejército.
+  Cada pieza se define una sola vez y la de arriba la cita por slug.
+- **Puesto**: un tipo de tropa. Cita un rango y una profesión; no repite sus requisitos.
+- **Compañía tipo**: la plantilla de un tipo de compañía, con sus pelotones, sus escuadras y
+  su mando. No nombra a nadie. Vive en `resources/companias/<faccion>/<tipo>.md`; el mismo tipo
+  lleva el mismo nombre de archivo en los dos ejércitos. Cerrada: `alto_mando`.
+- **Ejército por defecto**: la conformación clásica de la Confederación y la del Ejército
+  Rojo, como lista de compañías tipo.
+
+### Quién conduce qué
+
+Cabo, Cabo Primero o Sargento → escuadra (hasta 7, 11 y 16). Teniente o Líder Revolucionario →
+pelotón. Una compañía son dos pelotones y la conduce el teniente de su primer pelotón. El
+Capitán conduce el cuerpo entero desde el Cuartel General.
+
+**Compañía Nro. 1, la excepción de tamaño**: 120 personas en la Confederación y 250 en el
+Ejército Rojo, con más de dos pelotones. Canon de Gabriel.
+
+El Ejército Rojo es un ejército equivalente, no uno improvisado; cambia su organización
+política. Su cuerpo lo conduce el **Comandante en Jefe del Ejército Rojo**, llamado
+Comandante: es el par del Capitán. Canon de Gabriel.
+
+**Máxima semejanza estructural, divergencia de registro.** Las dos cadenas de mando son lo más
+parecidas posible: mismos escalones, mismos tamaños y mismas funciones. La unidad se llama
+**Compañía** en los dos ejércitos. En la nomenclatura divergen por registro y organización
+política: la **Confederación Argentina** respeta la nomenclatura militar actual (Ejército
+Argentino; ej. **Intendencia**), mientras que el **Ejército Rojo** adopta nomenclatura
+coloquial (ej. **El Rancho**). Canon de Gabriel.
+
+### Ejército Rojo: Líderes y Comisarios
+
+Canon de Gabriel. Define puestos, nunca personas.
+
+- **El Partido Rojo reúne a todos**, Líderes Revolucionarios incluidos. Es un gobierno de
+  partido único, con corrientes internas y una fuerte línea doctrinaria.
+- **Líder Revolucionario no es un rango: es un reconocimiento que la persona porta**, y que
+  un puesto puede exigir como requisito. Es difícil de conseguir: lo levanta un pueblo o el
+  Partido por contribuciones importantes. Suele ser una persona excepcional en su campo, que
+  puede coincidir o no con su profesión.
+- **Al jefe de escuadra** solo se le pide ser Líder Revolucionario y tener buena Mente y
+  buena Alma. No se le exige instrucción militar.
+- **El Comisario del Partido nunca es un Líder Revolucionario.** Es el par del Inquisidor:
+  no vela por el Anatema, sino por que los Líderes den la talla, y puede desplazarlos del
+  cargo. Pertenece a una facción medular del Partido que vela por la Ética Comunista y casi
+  nunca se manifiesta. Suele ser el mayor estratega que reconoce el Partido.
+- **La Plana Mayor roja es una sala de guerra de 11**: el Comandante, que puede no tener
+  instrucción militar; el **Subcomandante**, su segundo, de fuerte instrucción militar; otros
+  mandos de armas; **Principales**, que conducen un área; especialistas asignados, sin
+  ayudantes (Geógrafo, Matemático, Ingeniero); y un Comisario. Al Comandante y a los
+  Subcomandantes se les exige ser Líder Revolucionario; en los demás asientos es opcional; el
+  Comisario no lo es nunca. La palabra no va en el nombre del asiento. Composición
+  aprobada: `resources/companias/ejercito_rojo/alto_mando.md`.
+- **El pelotón de Paz Interior**, de la Compañía Nro. 1, responde al Comisario, no al
+  Comandante: trata con los pueblos del sur.
+- **El Ejército Rojo tiene una escuadra de Centinelas**, en la Compañía Nro. 1. Lectura vigente,
+  a confirmar: cuida la sala de guerra y es el par de las Hermanas de Batalla en esa función.
+- **El Partido es hiperprofesional**: expertos formados en universidades de papel y tinta,
+  bajo un Anatema Mecánico estricto; profesionales impecables y científicos de primera línea.
+  Sus grados recuerdan a una carrera científica, al modo del CONICET, y no llevan apodos.
+- **Los oficios** entran por formación profesional. Sus compañías las conducen mandos
+  medios; en la sala responde por ellos un Principal.
+
+### Un cuerpo: Cuartel General más infantería
+
+Un cuerpo son 25 compañías: las cinco del Cuartel General (en la Confederación, según
+nomenclatura del Ejército Argentino: Comando y Servicios, Intendencia, Sanidad, Arsenales y
+Transporte; en el Ejército Rojo, con su registro coloquial, empezando por El Rancho) y, al
+menos, veinte de infantería especializada, con escuadras tipificadas de 7, 11 o 16. El Cuartel
+General da de comer a la reserva y arma la ración de todo el ejército.
+
+### Cuartel General: Compañía Nro. 1 de la Confederación
+
+Canon de Gabriel. Define puestos, nunca personas.
+
+- **La mesa de los siete** es el alto mando del Cuartel General y forma la **Escuadra Nro. 1**:
+  Capitán (estrategia), Teniente Primero (logística), Capellán Mayor, Teniente de
+  Inteligencia Militar, Criptógrafo Mayor, Inquisidor y Priora.
+- **Dependen del Capitán**: el Teniente Edecán y, de este, el Edecán.
+- **Del Teniente Primero**: el Teniente de Logística.
+- **Del Capellán Mayor**: el Teniente Sanitario y el Teniente de Intendencia.
+- **Del Teniente de Inteligencia Militar**: el Oficial de Inteligencia.
+- **Del Criptógrafo Mayor**: dos Ayudantes Criptógrafos. Se ocupa solo de las
+  comunicaciones y **no tiene voto**.
+- **De la Priora**: dos Hermanas de Batalla, la seguridad del Cuartel General.
+  La Priora y sus Hermanas también conducen al mando y hacen las tareas de ese tipo,
+  cerca de la mesa: no hay chofer del mando ni puesto aparte para eso.
+- **Las Hermanas de Batalla son todas iguales**: no diferencian funciones y son siempre
+  especialistas en guardia personal. En una escuadra responden al suboficial a cargo, con
+  límites que deciden ellas. Las **custodes** son el único escalafón reconocible: en la
+  guardia de la plana mayor solo responden a la Priora. Fuente: `syv-docs`,
+  `hermanas-de-batalla`.
+- **Edecanes y criptógrafos trabajan unidos**, como una sola unidad: el edecán lleva la
+  palabra del mando y el criptógrafo la cifra y la transmite.
+- **El Inquisidor está completamente solo.**
+- El Teniente Primero y el Capellán Mayor se reparten la estrategia, con el Criptógrafo
+  Mayor como enlace. Lectura vigente: el Capitán fija el objetivo y tiene la última palabra;
+  el primero prepara los medios y el segundo, la gente.
+- No es el Alto Mando nacional, que está en Córdoba.
+
 ## Decisiones abiertas (no escribir como cerradas hasta que el líder confirme)
 
+- **Nombres de las compañías del Cuartel General e infantería**: criterio fijado
+  (nomenclatura militar actual en la Confederación; registro coloquial en el Ejército Rojo,
+  con **Intendencia / El Rancho** cerrado). Falta cerrar el resto de los pares y quién conduce
+  cada compañía roja.
+- **Compañías 2 a 5 del Ejército Rojo**: está cerrado el nombre El Rancho. A confirmar: El
+  Hospital, El Taller y Los Camiones, conducidas por Adjuntos.
+- **Rango del Jefe de Escuadra rojo**: Líder Revolucionario es un reconocimiento, no un rango.
+  Falta el rango de quien conduce una escuadra de armas. Hasta entonces, el catálogo de rangos
+  conserva `lider_revolucionario`.
+- **Rangos que usan las compañías tipo**: Capitán, Teniente Primero, Capellán Mayor, Priora y
+  Adjunto viven en `rangos_propios` de cada plantilla. Falta llevarlos a `resources/rangos/`.
 - **`ventaja`**: el viejo tipo "recompensa positiva al azar sin `requires`" ya
   no es categoría propia. Propuesta a confirmar: se pliega en `aspecto`, distinguido
   por `origen`/polaridad, no por tipo. Hasta confirmar, no se escribe `ventaja` como categoría.
