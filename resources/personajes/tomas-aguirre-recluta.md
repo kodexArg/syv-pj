@@ -19,6 +19,9 @@ atributos:
 tags:
 - faccion/fuerzas_armadas
 - rango/recluta
+- profesion/soldado
+- habilidad/em/2
+- entrenamiento/em/2
 - estado/disponible
 - ubicacion/barrios-del-muro
 - equipo/arma/fusil_recluta

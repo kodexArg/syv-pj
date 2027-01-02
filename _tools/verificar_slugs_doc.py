@@ -8,12 +8,14 @@ entrenamientos/habilidades/aspectos that don't exist as real resource files
 never created, a `veterano_de_campo` aspecto that doesn't match the real
 `veterano` slug).
 
-Checks four tag families, each backtick-quoted with its own prefix:
+Checks these tag families, each backtick-quoted with its own prefix:
   - `faccion/<slug>`        → resources/facciones/<slug>.md (frontmatter slug:)
   - `rango/<slug>`          → any `slug: <slug>` inside a `rangos:` list in
                               resources/rangos/*.md
-  - `entrenamiento/<slug>`  → resources/catalogos/entrenamiento/<slug>.md
-  - `habilidad/<slug>`      → resources/catalogos/habilidad/<slug>.md
+  - `entrenamiento/<sigla>/<n>` and `habilidad/<sigla>/<n>`
+                            → resources/catalogos/habilidad/<sigla>.md, n in 1..3
+  - `titulo/<slug>`         → resources/catalogos/titulo/<slug>.md
+  - `profesion/<slug>`      → resources/profesiones/<slug>.md
   - `aspecto/<slug>`        → resources/catalogos/aspecto/<slug>.md
   - `especialidad/<path>`   → resources/especialidades/**/*.md (frontmatter slug:)
 
@@ -33,7 +35,7 @@ DOC = ROOT / "docs" / "generacion-procedural.md"
 RESOURCES = ROOT / "resources"
 
 TAG_PATTERN = re.compile(
-    r"`(faccion|rango|entrenamiento|habilidad|aspecto|especialidad)/([a-z_][a-z0-9_/]*)`"
+    r"`(faccion|rango|entrenamiento|habilidad|aspecto|especialidad|profesion|titulo)/([a-z_][a-z0-9_/]*)`"
 )
 
 
@@ -72,14 +74,26 @@ def _rango_slugs() -> set[str]:
     return slugs
 
 
+def _niveles_por_campo() -> set[str]:
+    """`<sigla>/<n>` for every field in the catalog, levels 1 to 3."""
+    siglas = _frontmatter_slugs(RESOURCES / "catalogos" / "habilidad")
+    return {f"{sigla}/{n}" for sigla in siglas for n in (1, 2, 3)}
+
+
 def load_catalogs() -> dict[str, set[str]]:
+    niveles = _niveles_por_campo()
     return {
         "faccion": _frontmatter_slugs(RESOURCES / "facciones"),
         "rango": _rango_slugs(),
-        "entrenamiento": _frontmatter_slugs(RESOURCES / "catalogos" / "entrenamiento"),
-        "habilidad": _frontmatter_slugs(RESOURCES / "catalogos" / "habilidad"),
+        "entrenamiento": niveles,
+        "habilidad": niveles,
         "aspecto": _frontmatter_slugs(RESOURCES / "catalogos" / "aspecto"),
         "especialidad": _especialidad_slugs(),
+        "profesion": {
+            s.removeprefix("profesion/")
+            for s in _frontmatter_slugs(RESOURCES / "profesiones")
+        },
+        "titulo": _frontmatter_slugs(RESOURCES / "catalogos" / "titulo"),
     }
 
 

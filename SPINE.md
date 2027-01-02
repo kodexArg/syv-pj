@@ -40,7 +40,7 @@ personaje**. Documentación + reglas + especificación de diseño en **Markdown*
   `K9F2H3M4`). No es el nombre. Estable, inmutable, referenciable.
 - **Slug de tag / entidad de catálogo**: legible, `lowercase_con_underscore`, sin
   acentos (`pistola`, `lider_de_escuadra`, `ejercito_rojo`).
-- **Tags**: notación punto. Por defecto `<categoria>.<slug>` (2 segmentos); `<slug>` suelto es válido; el 3er segmento `<categoria>.<parent>.<slug>` es rareza (huérfanos subjetivos). Los vínculos relacionales (`lealtad.*`/`aliado.*`/`nemesis.*`) son planos: `<categoria>.<slug>`. **NO es multiconjunto**: ante repetidos, el motor se queda con el último valor.
+- **Tags**: notación punto. Por defecto `<categoria>.<slug>` (2 segmentos); `<slug>` suelto es válido; el 3er segmento `<categoria>.<parent>.<slug>` es rareza (huérfanos subjetivos), salvo en `habilidad` y `entrenamiento`, donde es el nivel (`habilidad.em.2`). Los vínculos relacionales (`lealtad.*`/`aliado.*`/`nemesis.*`) son planos: `<categoria>.<slug>`. **NO es multiconjunto**: ante repetidos, el motor se queda con el último valor.
 - **Campos YAML**: `snake_case_castellano`.
 - **Azar portable**: probabilidades en **porcentaje**; modificadores sobre
   atributos/estadísticas como **delta entero** (`(+1) ALMA`); modificadores sobre
@@ -88,14 +88,24 @@ auditoría → **es tag**. Sin excepciones: los vínculos personales también.
   sub-categorías, nuevas categorías enteras.
 - Cuatro campos siempre obligatorios en una entrada de catálogo: `slug`, `nombre`,
   `categoria`, `descripcion`. El resto es condicional/opcional.
-- `requires` (`require_all`/`require_any`, con prefijo `no:` para NOT) es
-  **documentación ejecutable**, no validación dura.
+- `habilidad.<sigla>.<n>` es el nivel real en un campo y `entrenamiento.<sigla>.<n>`
+  el curso hecho en ese campo. La sigla va en minúscula en el tag y `n` es 1, 2 o 3; en
+  prosa se abrevia `EM II`. Un solo tag por campo en cada categoría; en `entrenamiento`,
+  el más alto.
+- `titulo.<slug>` es un título: se tiene o no se tiene. `profesion.<slug>` es la
+  profesión.
+- `requires` (`require_all`/`require_any`, con prefijo `no:` para NOT, y un bloque
+  opcional `atributos` de mínimos) es **condición dura** en `rango`, `profesion` y
+  `titulo`: el tag se porta solo si se cumple, lo otorgue el azar, la historia o una
+  mano. En el resto es documentación ejecutable.
+- Una entrada `habilidad.<sigla>.<n>` o `entrenamiento.<sigla>.<n>` de un `requires` se
+  cumple con nivel **mayor o igual** a `n`; las demás, con el tag exacto.
 - **Etiquetas huérfanas / subjetivas**: se admite un tag comunicativo sin entrada de
-  catálogo todavía (`habilidad.personal.pianista`); su referencia se completa luego
+  catálogo todavía (`aspecto.personal.pianista`); su referencia se completa luego
   en la historia del personaje.
 - Categorías de referencia (abiertas, ilustrativas — el universo de tags es abierto e
   infinito): `faccion, subfaccion, rango, mando, estado, salud, moral, mental,
-  rasgo, aspecto, habilidad, entrenamiento, efecto, equipo(.arma/.utilitario/
+  rasgo, aspecto, habilidad, entrenamiento, titulo, profesion, efecto, equipo(.arma/.utilitario/
   .vestidura), especialidad(.oficio/.jerarquia/.narrativo/.combate)`, y las relacionales
   `lealtad, aliado, nemesis`.
 
@@ -104,14 +114,19 @@ auditoría → **es tag**. Sin excepciones: los vínculos personales también.
 Concepto unificador: un **contrato** es una palabra o frase corta (el "nombre") que,
 al aplicarse, **entrega un paquete declarado**: modificadores numéricos,
 penalizaciones y/o habilitaciones. El nombre es la cara legible; el efecto, la letra
-chica. Ver [docs/habilidades.md](docs/contratos.md).
+chica. Ver [docs/contratos.md](docs/contratos.md).
 
 - **aspecto** — identidad mecánicamente activa (carácter, condición, marca con peso
   mecánico). Declara `efecto` (pasivo, lista de deltas sobre el vocabulario canónico)
   o `trigger` + `trigger-action` (reactivo). Polaridad mixta. `requires` solo si
   asume una condición previa.
-- **habilidad** — habilitador de tirada contra su `atributo_dominante` (`cuerpo|mente|alma`);
-  nunca aplica modificador directo.
+- **habilidad** — el nivel real en un campo. Los campos son doce y los niveles van de 1 a 3
+  (I ayuda, II ejerce, III dirige). Habilita la tirada contra el `atributo_dominante`
+  (`cuerpo|mente|alma`) del campo; nunca aplica modificador directo.
+- **entrenamiento** — el curso hecho en un campo, que asegura un nivel. La habilidad puede
+  quedar por encima o por debajo.
+- **titulo** y **profesion** — contratos de requisitos: el título lo da una institución y
+  puede traer niveles (`otorga`); la profesión declara lo que exige el oficio (`requires`).
 - **efecto** — bloque estructurado referenciable (`efecto.*`); inline (pasivo) o
   externo (disparado por un disparador).
 
@@ -124,6 +139,23 @@ chica. Ver [docs/habilidades.md](docs/contratos.md).
 
 Modelar aspecto/habilidad/efecto como variantes del mismo patrón-contrato:
 `nombre legible → paquete declarado`.
+
+## Rango, profesión y puesto
+
+El **rango** pide lo de mandar, la **profesión** pide lo del oficio y la **especialidad**
+es el puesto —lo que el personaje hace hoy—, que cita una profesión y no pide nada propio.
+
+- Un requisito es siempre una de tres cosas: un campo con nivel, un título o un atributo
+  mínimo (`cuerpo`, `mente`, `alma`; solo en casos contados). La condición religiosa no se
+  mide con niveles: es un título.
+- Una `especialidad` se porta solo si se porta la `profesion` que declara.
+- Quién conduce qué: Cabo, Cabo Primero o Sargento, una escuadra (`MD I`); Teniente o Líder
+  Revolucionario, un pelotón (`MD II`).
+- Ejemplo: el Capellán pide `titulo.sacerdote` y `habilidad.em.2`. Cumplido el sacerdocio
+  y el nivel de soldado, puede serlo.
+- Catálogos: [campos](resources/catalogos/habilidad/_moc-habilidades.md),
+  [títulos](resources/catalogos/titulo/_moc-titulos.md) y
+  [profesiones](resources/profesiones/_moc-profesiones.md).
 
 ## Vocabulario canónico de atributos y estadísticas (efectos apuntan solo acá)
 
@@ -162,6 +194,11 @@ Fases: (1) identidad sorteada (nombre/género/edad de depósitos; fenotipo por f
 (3) tags sorteados ponderados desde catálogo, (4) prosa por LLM (se congela al
 canonizar), (5) relaciones sembradas. `(semilla, faccion, rango)` reproduce el mismo
 efímero; el canonizado pierde reproducibilidad tras el primer hito.
+
+**Formación** le da al personaje lo que exigen su rango y la profesión de su especialidad:
+títulos, entrenamientos, habilidades y profesión. La habilidad real se aparta de lo que
+asegura el curso según `resources/reglas/habilidad_variacion.md`, sin quedar por debajo de
+lo exigido. Detalle en [docs/generacion-procedural.md](docs/generacion-procedural.md#fase-4--formación).
 
 ## Escuadras tipo (matriz de Cadena de Mando)
 
@@ -232,7 +269,7 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
 
 - `README.md`, `PRD.md`, `MODEL.md`, `API.md`, `AGENTS.md` (raíz)
 - `docs/hoja-personaje.md` (núcleo), `docs/sistema-tags.md`,
-  `docs/habilidades.md`, `docs/atributos.md`,
+  `docs/contratos.md`, `docs/atributos.md`,
   `docs/generacion-procedural.md`, `docs/open-close.md`,
   `docs/diegesis.md`, `docs/casos-de-uso.md`
 

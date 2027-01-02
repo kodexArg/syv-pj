@@ -35,6 +35,9 @@ rangos:
   edad_max: 65
   mando_default: magnate
   mando: red_comercial
+  requires:
+    require_all:
+    - habilidad/md/1
 - slug: magnate
   nombre: Magnate
   faccion: gremio_de_comercio
@@ -47,6 +50,9 @@ rangos:
   edad_max: 75
   mando_default: null
   mando: consejo_gremial
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Gremio de Comercio** — gremio-de-comercio.

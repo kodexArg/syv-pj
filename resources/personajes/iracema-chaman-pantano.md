@@ -19,6 +19,11 @@ atributos:
 tags:
 - faccion/shipibo_conibo
 - rango/meraya
+- profesion/curandero
+- habilidad/md/1
+- habilidad/sa/2
+- entrenamiento/md/1
+- entrenamiento/sa/2
 - estado/disponible
 - ubicacion/tuberias
 - aspecto/expresion_trance

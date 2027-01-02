@@ -35,6 +35,9 @@ rangos:
   edad_max: 75
   mando_default: null
   mando: terreiro
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Los Umbanda** — los-umbanda.

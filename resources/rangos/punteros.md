@@ -24,6 +24,9 @@ rangos:
   edad_max: 45
   mando_default: puntero
   mando: banda
+  requires:
+    require_all:
+    - habilidad/md/1
 - slug: puntero
   nombre: Puntero
   faccion: punteros
@@ -36,6 +39,9 @@ rangos:
   edad_max: 60
   mando_default: null
   mando: turf
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Punteros** — barrios-del-muro.

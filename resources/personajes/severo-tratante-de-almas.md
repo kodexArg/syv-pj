@@ -19,6 +19,11 @@ atributos:
 tags:
 - faccion/traficantes_de_almas
 - rango/tratante
+- profesion/maleante
+- habilidad/md/1
+- habilidad/ca/2
+- entrenamiento/md/1
+- entrenamiento/ca/2
 - estado/disponible
 - ubicacion/tuberias
 - aspecto/veterano

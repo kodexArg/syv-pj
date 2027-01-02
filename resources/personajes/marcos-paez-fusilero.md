@@ -19,6 +19,9 @@ atributos:
 tags:
 - faccion/fuerzas_armadas
 - rango/soldado_linea
+- profesion/soldado
+- habilidad/em/3
+- entrenamiento/em/2
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/tirador

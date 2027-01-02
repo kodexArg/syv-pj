@@ -19,6 +19,11 @@ atributos:
 tags:
 - faccion/resistencia_subterranea
 - rango/cabecilla
+- profesion/inteligencia_militar
+- habilidad/md/1
+- habilidad/im/2
+- entrenamiento/md/1
+- entrenamiento/im/2
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/instinto

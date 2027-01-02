@@ -19,6 +19,11 @@ atributos:
 tags:
 - faccion/fuerzas_armadas
 - rango/cabo
+- profesion/soldado
+- habilidad/em/2
+- habilidad/md/1
+- entrenamiento/em/2
+- entrenamiento/md/1
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/terco

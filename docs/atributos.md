@@ -134,7 +134,7 @@ SANAR = Σ modificadores_tags   (base 0)
 ```
 
 - Sin contratos que la modifiquen, vale `0`: el personaje no sabe atender heridas.
-- La aportan aspectos y habilidades de competencia sanitaria (ver `primeros_auxilios`, `religioso` en [contratos](contratos.md)).
+- La aportan aspectos de competencia sanitaria (ver `aspecto.primeros_auxilios`, `aspecto.religioso` en [contratos](contratos.md)).
 
 ### 2.7. PERCEPCION
 

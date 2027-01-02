@@ -22,6 +22,12 @@ Hay que regenerarla cada vez que cambia un catálogo, una regla o un depósito d
 ## Decisiones de sorteo que no están en los docs
 
 - La facción se pondera por el campo `probabilidad` del catálogo; una facción con `0` solo sale elegida a mano.
-- Las especialidades de combate siempre llevan arma; el resto, con 60% si su facción tiene especialidades de combate y 35% si no.
+- Las especialidades de combate (las que la hoja llega a portar) siempre llevan arma; el resto, con 60% si su facción tiene especialidades de combate y 35% si no.
 - `sesgo_faccion`, `sesgo_especialidad` y `sesgo_rango` multiplican el peso de sorteo: no excluyen.
-- Hay 25% de sumar un segundo entrenamiento, ponderado por `peso_narrativo`.
+- El curso extra (25%) sale uniforme entre los campos que no se exigen. Con los entrenamientos fijados a mano no se suma ninguno.
+- La variación de cada habilidad tiene semilla propia por campo: tocar un campo no mueve el sorteo de los otros.
+- Un campo exigido lleva su habilidad aunque a mano se le saque el curso.
+- De un `require_any` de rango o profesión se da la primera entrada.
+- Lo que un título trae en `otorga` vale para los títulos que figuran en la hoja, también los agregados a mano.
+- Si una mano deja de cumplir: el título, la profesión y la especialidad no se emiten; el rango se conserva, porque toda la hoja depende de él, y se avisa qué falta. `identidad.especialidad` conserva el nombre.
+- Los tags libres no admiten profesiones, especialidades, títulos del catálogo ni niveles de un campo: esos salen de su campo.

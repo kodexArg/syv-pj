@@ -20,6 +20,12 @@ atributos:
 tags:
 - faccion/iglesia
 - rango/sacerdote
+- profesion/medico
+- titulo/sacerdote
+- habilidad/md/1
+- habilidad/sa/3
+- entrenamiento/md/1
+- entrenamiento/sa/3
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/veterano

@@ -19,6 +19,11 @@ atributos:
 tags:
 - faccion/fuerzas_armadas
 - rango/soldado_linea
+- profesion/enfermero
+- habilidad/em/2
+- habilidad/sa/2
+- entrenamiento/em/2
+- entrenamiento/sa/2
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/manos_temblorosas

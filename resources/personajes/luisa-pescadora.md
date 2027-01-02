@@ -19,6 +19,9 @@ atributos:
 tags:
 - faccion/gremio_de_pescadores
 - rango/marinero
+- profesion/marinero
+- habilidad/mo/2
+- entrenamiento/mo/2
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/veterano

@@ -35,6 +35,9 @@ rangos:
   edad_max: 65
   mando_default: null
   mando: hermandad
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Kuna Mbarete** — kuna-mbarete.

@@ -124,9 +124,9 @@ rol:
 especialidad:
   tipo:       string | null
   default:    null
-  proposito:  Especialidad táctica narrativa (lo que el personaje *hace*). La vocación de pertenencia la da el `rol`.
+  proposito:  Lectura humana del puesto (lo que el personaje *hace* hoy). La vocación de pertenencia la da el `rol`.
   ejemplos:   ["Fusilero", "Inquisidor", "Médico de campaña"]
-  aclaracion: Se materializa además como tag especialidad/* en tags[] (la capa operativa).
+  aclaracion: Se materializa además como tag especialidad/* en tags[] (la capa operativa). El puesto no pide nada propio; cita una profesión y se porta solo si se porta ese tag profesion/*.
 
 género:
   tipo:        string
@@ -225,7 +225,7 @@ N3 — cierre común:    fuera de la hoja. Fondo oscuro + spot + triggers técni
 
 ## §3 — Tags
 
-Lista plana de cadenas en notación punto. Es la **fuente de verdad de todo lo discreto** del personaje: rango, mando, equipo, salud, estado mental, rasgos, aspectos, habilidades, lealtades a facción/subfacción y los **vínculos personales** —aliados y némesis— como etiquetas relacionales.
+Lista plana de cadenas en notación punto. Es la **fuente de verdad de todo lo discreto** del personaje: rango, mando, equipo, salud, estado mental, rasgos, aspectos, habilidades, entrenamientos, títulos, profesión, lealtades a facción/subfacción y los **vínculos personales** —aliados y némesis— como etiquetas relacionales.
 
 > [!IMPORTANT]
 > **El contrato vive en sistema-tags.md**
@@ -237,6 +237,8 @@ forma:   <categoria>[.<subcategoria>].<slug>
 tipo:    list[str]                # NO multiconjunto — ante repetidos gana el último valor
 default: []
 ```
+
+En `habilidad` y `entrenamiento` el último segmento es el nivel: `habilidad.em.2` es nivel 2 en el campo `em`.
 
 ### 3.1. Derivaciones desde etiquetas (no persistidas)
 
@@ -262,7 +264,7 @@ Todas se cuentan y se filtran como cualquier tag. La prosa de un vínculo person
 
 ### 3.3. Extensibilidad
 
-El catálogo canónico es andamiaje, no jaula: etiqueta nueva, subcategoría nueva o categoría nueva entera entran **sin migración**. Una etiqueta desconocida no rompe la hoja. La mitigación es curaduría, no validación. Detalle en [sistema-tags.md](sistema-tags.md).
+El catálogo canónico es andamiaje, no jaula: etiqueta nueva, subcategoría nueva o categoría nueva entera entran **sin migración**. Una etiqueta desconocida no rompe la hoja. La mitigación es curaduría, no validación. La excepción es `requires` en `rango`, `profesion` y `titulo`, que es condición dura. Detalle en [sistema-tags.md](sistema-tags.md).
 
 ### 3.4. Vínculos personales
 

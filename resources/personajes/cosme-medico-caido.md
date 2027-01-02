@@ -19,6 +19,9 @@ atributos:
 tags:
 - faccion/resistencia_subterranea
 - rango/militante_resistencia
+- profesion/medico
+- habilidad/sa/3
+- entrenamiento/sa/3
 - estado/disponible
 - ubicacion/tuberias
 - aspecto/veterano

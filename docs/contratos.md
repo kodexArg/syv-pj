@@ -16,7 +16,7 @@ aliases:
 > [!NOTE]
 > **Concepto central**
 >
-> Un **contrato** es la información que vive **detrás** de ciertos tags. El [tag](sistema-tags.md) es el **link** —un puntero que puede o no llevar algo detrás—; el contrato es ese algo: un **paquete declarado** de modificadores numéricos, habilitadores de tirada y/o efectos referenciables. El nombre es la cara legible; el paquete es la letra chica. Tres categorías traen contrato siempre: **`aspecto`**, **`habilidad`** y **`efecto`**.
+> Un **contrato** es la información que vive **detrás** de ciertos tags. El [tag](sistema-tags.md) es el **link** —un puntero que puede o no llevar algo detrás—; el contrato es ese algo: un **paquete declarado** de modificadores numéricos, habilitadores de tirada, efectos referenciables y/o requisitos. El nombre es la cara legible; el paquete es la letra chica. Cinco categorías traen contrato siempre: **`aspecto`**, **`habilidad`**, **`efecto`**, **`titulo`** y **`profesion`**.
 
 > [!WARNING]
 > **Vocabulario unificado**
@@ -27,21 +27,21 @@ aliases:
 
 ## §1 — Tag y contrato: el link y la información
 
-Un [tag](sistema-tags.md) es un **link**: un identificador discreto que se posa sobre el personaje y apunta a algo. Como todo link, puede llevar información detrás **o no llevarla** — un tag huérfano como `habilidad/personal/pianista` afirma el hecho sin describir su alcance hasta que alguien escriba su referencia en el catálogo.
+Un [tag](sistema-tags.md) es un **link**: un identificador discreto que se posa sobre el personaje y apunta a algo. Como todo link, puede llevar información detrás **o no llevarla** — un tag huérfano como `aspecto/personal/pianista` afirma el hecho sin describir su alcance hasta que alguien escriba su referencia en el catálogo.
 
-Un **contrato** es esa información: la entrada de catálogo (`tags/<categoria>/<slug>.yaml`) que vive detrás del link. **No todos los tags tienen contrato.** `rango/sargento`, `faccion/confederados`, `lealtad/ejercito_rojo` o `aliado/K9F2H3M4` son tags puros —clasificatorios o relacionales—, sin paquete mecánico. Pero los tags de tres categorías traen contrato **siempre**:
+Un **contrato** es esa información: la entrada de catálogo (`tags/<categoria>/<slug>.yaml`) que vive detrás del link. **No todos los tags tienen contrato.** `rango/sargento`, `faccion/confederados`, `lealtad/ejercito_rojo` o `aliado/K9F2H3M4` son tags puros —clasificatorios o relacionales—, sin paquete mecánico. Pero los tags de cinco categorías traen contrato **siempre**:
 
 | | Tag | Contrato |
 |---|---|---|
 | Qué es | un link discreto sobre el personaje | la información detrás del link |
-| ¿Siempre presente? | sí — es la unidad atómica del esquema | no — solo bajo `aspecto/*`, `habilidad/*`, `efecto.*` |
+| ¿Siempre presente? | sí — es la unidad atómica del esquema | no — solo bajo `aspecto/*`, `habilidad/*`, `efecto.*`, `titulo/*`, `profesion/*` |
 | Dónde vive | en `tags[]` de la [hoja](hoja-personaje.md) | en el catálogo `tags/<categoria>/<slug>.yaml` |
-| Qué entrega | la afirmación de un hecho | un **paquete**: modificadores, habilitadores, efectos |
+| Qué entrega | la afirmación de un hecho | un **paquete**: modificadores, habilitadores, efectos, requisitos |
 
 > [!TIP]
 > **Lo que no trae contrato sigue siendo tag**
 >
-> `rango/*`, `faccion/*`, `lealtad/*`, `aliado/*`, `nemesis/*` no declaran paquete mecánico: son links puros (ver [sistema-tags](sistema-tags.md), [nemesis-y-aliados.md](nemesis-y-aliados.md), [lealtad.md](lealtad.md)). Y un contrato puede, además del paquete, **referenciar información adicional** —incluso prosa: quién sabe lo que el contrato escriba detrás del tag.
+> `rango/*`, `faccion/*`, `lealtad/*`, `aliado/*`, `nemesis/*` no declaran paquete mecánico: son links puros (ver [sistema-tags](sistema-tags.md), [nemesis-y-aliados.md](nemesis-y-aliados.md), [lealtad.md](lealtad.md)). El `rango` puede declarar `requires` (ver [sistema-tags §6.4](sistema-tags.md#64-sistema-requires)). Y un contrato puede, además del paquete, **referenciar información adicional** —incluso prosa: quién sabe lo que el contrato escriba detrás del tag.
 
 ---
 
@@ -54,7 +54,7 @@ De ahí se sigue lo central: **aspecto, habilidad y efecto son mecánicamente la
 | Tipo | Papel semántico | Qué entrega |
 |---|---|---|
 | `aspecto` | identidad mecánicamente activa | modificadores (pasivos) o un disparador |
-| `habilidad` | habilitador de tirada | acceso binario a un chequeo |
+| `habilidad` | nivel en un campo | acceso a un chequeo, con su nivel |
 | `efecto` | bloque referenciable | modificadores, aplicados por referencia o inline |
 
 > [!IMPORTANT]
@@ -89,10 +89,12 @@ Este patrón tiene tres variantes según el **tipo de contrato:**
 | Tipo | Naturaleza | Efecto | `requires` | Polaridad |
 |---|---|---|---|---|
 | `aspecto` | Identidad mecánicamente activa | pasivo o disparado | condicional (salvo origen narrativo) | mixta |
-| `habilidad` | Habilitador de tirada | ninguno directo | condicional | neutra |
+| `habilidad` | Habilitador de tirada | ninguno directo | no declara | neutra |
 | `efecto` | Bloque referenciable | pasivo o externo | no aplica | mixta |
+| `titulo` | Lo que da una institución | puede traer niveles (`otorga`) | condicional, duro | neutra |
+| `profesion` | Oficio | ninguno directo | obligatorio, duro | neutra |
 
-La categoría en el tag sigue el mismo patrón: `aspecto/vanguardia`, `habilidad/tiro_de_precision`, `efecto.panico_momentaneo`.
+La categoría en el tag sigue el mismo patrón: `aspecto/vanguardia`, `habilidad/em/2`, `efecto.panico_momentaneo`.
 
 ### 4.1. El paquete: `efecto[]` estructurado
 
@@ -247,7 +249,7 @@ efecto:
 Un aspecto puede declarar `requires` cuando asume una condición previa en la hoja:
 
 ```yaml
-slug: tirador_experto
+slug: tirador
 nombre: "Tirador experto"
 categoria: aspecto
 descripcion: >
@@ -257,8 +259,7 @@ efecto:
     mod: +2
 requires:
   require_any:
-    - habilidad/tiro_de_precision
-    - rango/tirador_designado
+    - habilidad/em/3
 ```
 
 Esto es documentación ejecutable. El motor no lo impone; el generador y el curador lo respetan. Ver [§6.4 de sistema-tags](sistema-tags.md#64-sistema-requires).
@@ -292,35 +293,61 @@ La vía canónica para ganar un aspecto narrativo es el `historial[]`: un hito `
 
 ## §6 — Habilidad: habilitador de tirada
 
-Una **habilidad** (lo que antes era *destreza*) no modifica atributos ni estadísticas directamente. Su función es binaria: **habilitar un chequeo** contra el `atributo_dominante` declarado en su entrada de catálogo.
+Una **habilidad** es el nivel real de un personaje en un **campo**: un área amplia de saber. Su tag es `habilidad/<sigla>/<n>`, con un solo tag por campo. No modifica atributos ni estadísticas: **habilita un chequeo** contra el `atributo_dominante` del campo.
 
-El motor pregunta: ¿el personaje tiene `habilidad/X`? Si sí, puede hacer la tirada. Si no, la acción no es posible (o se resuelve con penalización según regla del motor).
+Los campos son doce: `EM` Entrenamiento militar, `MD` Mando, `SA` Sanidad, `IT` Intendencia, `TC` Técnica, `CR` Criptografía, `IM` Inteligencia militar, `LE` Letras y artes, `TR` Trato, `CA` Calle, `MO` Monte y río y `OC` Oculto.
+
+| Nivel | Qué significa |
+|---|---|
+| 1 (I) | Ayuda. Trabaja bajo la mirada de otro. |
+| 2 (II) | Ejerce. Hace el trabajo solo y responde por él. |
+| 3 (III) | Dirige. Resuelve lo difícil, conduce a otros y enseña. |
+
+El motor pregunta: ¿el personaje tiene habilidad en el campo? Si sí, puede hacer la tirada. Si no, la acción no es posible (o se resuelve con penalización según regla del motor).
+
+El **entrenamiento** (`entrenamiento/<sigla>/<n>`) es el curso hecho en el campo, que asegura un nivel. La habilidad es lo que el personaje tiene de verdad, y puede ser mayor o menor. El entrenamiento no tiene catálogo propio: se anota por campo y nivel.
 
 ### 6.1. Estructura
 
+Cada campo es una entrada de `resources/catalogos/habilidad/<sigla>.md`:
+
 ```yaml
-slug: primeros_auxilios
-nombre: "Primeros auxilios"
+slug: em
+sigla: EM
+nombre: Entrenamiento militar
 categoria: habilidad
-descripcion: >
-  Sabe estabilizar una herida bajo presión. No es médico — pero mantiene
-  al compañero con vida hasta que llegue alguien que lo sea.
-atributo_dominante: alma
+descripcion: Pelea, arma y disciplina de tropa.
+atributo_dominante: cuerpo
+niveles:
+  1: Recluta
+  2: Soldado de línea
+  3: Especialista de combate
+abarca: [fusilería, armas cortas, tiro de precisión]   # y el resto del campo
+tags:
+- catalogo/habilidad
+- habilidad/em
 ```
 
 ```yaml
-slug: tiro_de_precision
-nombre: "Tiro de precisión"
+slug: sa
+sigla: SA
+nombre: Sanidad
 categoria: habilidad
-descripcion: >
-  Disparo deliberado a distancia con arma larga. Necesita tiempo,
-  posición y visión — pero cuando conecta, conecta bien.
+descripcion: "Curar: del primer auxilio a la cirugía."
 atributo_dominante: mente
+niveles:
+  1: Camillero
+  2: Enfermero
+  3: Médico
+abarca: [primeros auxilios, medicina, cirugía]   # y el resto del campo
+tags:
+- catalogo/habilidad
+- habilidad/sa
 ```
 
 ### 6.2. Por qué la habilidad no modifica estadísticas
 
-Una habilidad habilitada no te hace mejor en el atributo; te da acceso a aplicarlo. La diferencia importa: un personaje con `MENTE 3` y `habilidad/tiro_de_precision` puede intentar ese disparo. Uno con `MENTE 5` sin la habilidad no puede. El nivel del atributo determina qué tan bien saldrá la tirada; la habilidad determina si puede hacerse.
+Una habilidad no te hace mejor en el atributo; te da acceso a aplicarlo. La diferencia importa: un personaje con `CUERPO 3` y `habilidad/em/2` puede intentar ese disparo. Uno con `CUERPO 5` sin habilidad en `em` no puede. El nivel del atributo determina qué tan bien saldrá la tirada; la habilidad determina si puede hacerse.
 
 Esto evita inflación de estadísticas por acumulación de habilidades y mantiene limpia la separación entre **capacidad** (atributos) y **conocimiento** (habilidades).
 
@@ -380,7 +407,7 @@ Cuando el motor sirve un personaje, recorre sus etiquetas y aplica contratos:
 
 1. **Aspectos pasivos** — suma sus `efecto` al cálculo de estadísticas en caliente (incluye los de origen narrativo: sin diferencia mecánica en tiempo de ejecución).
 2. **Aspectos reactivos** — registra sus `trigger` para evaluarlos ante eventos de partida.
-3. **Habilidades** — marca el habilitador binario. El motor lo consulta cuando una acción requiere la habilidad.
+3. **Habilidades** — marca cada campo y su nivel. El motor lo consulta cuando una acción requiere la habilidad.
 4. **Efectos activos** — aplicados directamente o referenciados vía `trigger-action`.
 
 Ningún contrato modifica la hoja persistida. Todo cálculo es **en caliente** sobre los atributos base `cuerpo`, `mente`, `alma`. Las estadísticas (`INICIATIVA`, `MORAL`, etc.) no se guardan — se derivan al servir. Ver [hoja-personaje](hoja-personaje.md) para la estructura de la hoja y [atributos](atributos.md) para las fórmulas de derivación.
@@ -457,16 +484,23 @@ efecto:
     mod: +1
 ```
 
-### Habilidad de demolición
+### Campo de mando
 
 ```yaml
-slug: manejo_de_explosivos
-nombre: "Manejo de explosivos"
+slug: md
+sigla: MD
+nombre: Mando
 categoria: habilidad
-descripcion: >
-  Sabe preparar, colocar y detonar cargas. También sabe cuándo
-  no hacerlo — que es la mitad del oficio.
-atributo_dominante: mente
+descripcion: "Conducir gente: decidir, ordenar y sostener la obediencia."
+atributo_dominante: alma
+niveles:
+  1: Conduce una escuadra
+  2: Conduce un pelotón o una compañía
+  3: Conduce un cuerpo
+abarca: [liderazgo, táctica, planeamiento, estrategia]
+tags:
+- catalogo/habilidad
+- habilidad/md
 ```
 
 ---
@@ -476,10 +510,12 @@ atributo_dominante: mente
 Los contratos se extienden igual que cualquier etiqueta — sin migración, sin permiso (es el pool de §3 creciendo):
 
 - **Nuevo aspecto:** agregar `tags/aspecto/{slug}.yaml` con los cuatro campos obligatorios y el campo `efecto` (o `trigger`). Marcá `origen: narrativo` si es una recompensa de hito (sin `requires`, positivo).
-- **Nueva habilidad:** agregar `tags/habilidad/{slug}.yaml` con `atributo_dominante`.
+- **Nuevo campo:** agregar `resources/catalogos/habilidad/{sigla}.md` con `sigla`, `niveles` y `atributo_dominante`.
+- **Nuevo título:** agregar `resources/catalogos/titulo/{slug}.md` con `lo_da` y, si corresponde, `otorga` y `requires`.
+- **Nueva profesión:** agregar `resources/profesiones/{slug}.md` con su `requires`.
 - **Nuevo efecto:** agregar `tags/efecto/{slug}.yaml` con la lista de modificadores estructurados.
 
-Un contrato desconocido no rompe la hoja. La coherencia la garantiza la curaduría del catálogo, no la validación de esquema. Detalle de los campos de catálogo en [§6 de sistema-tags](sistema-tags.md#6--campos-del-archivo-de-catálogo).
+Un contrato desconocido no rompe la hoja. La coherencia la garantiza la curaduría del catálogo, no la validación de esquema, salvo el `requires` de `rango`, `profesion` y `titulo`, que es condición dura. Detalle de los campos de catálogo en [§6 de sistema-tags](sistema-tags.md#6--campos-del-archivo-de-catálogo).
 
 ---
 
@@ -575,6 +611,55 @@ efecto:
 `stat.sanar` arranca en `0`; este aspecto la lleva a `+2`. Sin `condicion`: la competencia sanitaria está siempre disponible.
 
 > [!NOTE]
-> **Aspecto y habilidad homónimos**
+> **Aspecto y habilidad sobre el mismo oficio**
 >
-> `aspecto/primeros_auxilios` (aporta `stat.sanar`) y `habilidad/primeros_auxilios` (habilita la tirada contra `alma`) coexisten: el aspecto entrega la capacidad numérica; la habilidad, el acceso a la tirada. Son contratos de tipo distinto sobre el mismo oficio.
+> `aspecto/primeros_auxilios` (aporta `stat.sanar`) y `habilidad/sa/1` (habilita la tirada de sanidad contra `mente`) coexisten: el aspecto entrega la capacidad numérica; la habilidad, el acceso a la tirada. Son contratos de tipo distinto.
+
+---
+
+## §12 — Título: se tiene o no se tiene
+
+Un **título** (`titulo/<slug>`) no lleva nivel y lo da una institución. La condición religiosa es un título, nunca un campo. Hay [cuatro](../resources/catalogos/titulo/_moc-titulos.md):
+
+- `sacerdote` — lo da el Seminario, al ordenarlo.
+- `religiosa` — lo da su congregación, al profesar.
+- `inquisidor` — lo da el Tribunal de la Inquisición, a un sacerdote: `requires: {require_all: [titulo/sacerdote]}`.
+- `hermana_de_batalla` — lo da su orden.
+
+Un título declara `lo_da` y puede declarar `otorga`, los niveles que vienen con él:
+
+```yaml
+slug: hermana_de_batalla
+nombre: Hermana de Batalla
+categoria: titulo
+descripcion: Religiosa de armas de la Santa Inquisición Argentina. Una plantilla cerrada, igual para todas.
+lo_da: Su orden.
+otorga:
+- habilidad/em/3
+- habilidad/tc/1
+tags:
+- catalogo/titulo
+- titulo/hermana_de_batalla
+```
+
+---
+
+## §13 — Profesión: lo que el personaje sabe
+
+Una **profesión** (`profesion/<slug>`) es el único perfil con requisitos de oficio. Su ficha vive en [`resources/profesiones/`](../resources/profesiones/_moc-profesiones.md) y declara un `requires`, que es [condición dura](sistema-tags.md#64-sistema-requires):
+
+```yaml
+slug: profesion/capellan
+nombre: Capellán
+requires:
+  require_all:
+  - titulo/sacerdote
+  - habilidad/em/2
+escuela: null
+puestos: [Capellán]
+tags: ["profesion/capellan", "catalogo/profesion"]
+```
+
+- `escuela` nombra la escuela sin la que no se ejerce; `null` si no hay ninguna. Cuando existe, `requires` pide además el `entrenamiento` del mismo campo y nivel: un Médico pide `habilidad/sa/3` y `entrenamiento/sa/3`.
+- `puestos` son los nombres con que se la ve ejercer. No piden nada propio: cada [`especialidad`](sistema-tags.md#3--categorías-de-referencia) cita su profesión.
+

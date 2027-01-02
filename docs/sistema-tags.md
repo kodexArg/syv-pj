@@ -55,6 +55,8 @@ También es perfectamente válido `<slug>`
 
 En raras excepciones, se recurre al tercer segmento `<categoria>/<parent>/<slug>`.
 
+En `habilidad` y `entrenamiento` el tercer segmento es el **nivel**: `<categoria>/<sigla>/<n>`, con la sigla del campo en minúscula y `n` igual a 1, 2 o 3. `habilidad/em/2` es nivel 2 en el campo `em`; en prosa se abrevia `EM II`.
+
 - El **primer segmento** es la categoría (eje semántico mayor):
 	- `habilidad/*`
 	- `aspecto/*`
@@ -62,7 +64,7 @@ En raras excepciones, se recurre al tercer segmento `<categoria>/<parent>/<slug>
 	- ...
 - Los **segmentos intermedios** son subcategorías anidadas, usualmente el segmento intermedio es el slug del tag padre.
 - El **último segmento** es el slug específico.
-	- `habilidad/nadar`
+	- `rasgo/cicatriz_quemadura`
 	- `arma/pistola_9mm`
 
 **Reglas del slug de tag:** minúsculas, guiones bajos como único separador, sin acentos, sin espacios, sin caracteres especiales. Ejemplos: `pistola`, `precision`, `ejercito_rojo`, `lider_de_escuadra`.
@@ -74,9 +76,13 @@ En raras excepciones, se recurre al tercer segmento `<categoria>/<parent>/<slug>
 
 **Prohibido multiconjunto:** `tags[]` no puede funcionar como un multiconjunto. Por ejemplo, tres `equipo/utilitario/cargador` **NO** significan tres cargadores físicos; el motor se queda con el último valor (que deberá estar en la referencia del tag, o será `vacío`).
 
-**Huérfanos:** se invita a dejar tags huérfanos con conceptos que pueden llenarse luego, cuando el tag es suficientemente comunicativo, como "aspecto/cicatriz_perturbadora". Otro ejemplo más feliz de tags huérfanos: `habilidad/personal/pianista`, y no sabremos qué tan bueno es hasta que creemos la referencia del tag en la historia del personaje; es decir, un tag subjetivo.
+Con los niveles vale lo mismo: hay un solo tag `habilidad` por campo y un solo tag `entrenamiento` por campo, el más alto.
+
+**Huérfanos:** se invita a dejar tags huérfanos con conceptos que pueden llenarse luego, cuando el tag es suficientemente comunicativo, como "aspecto/cicatriz_perturbadora". Otro ejemplo más feliz de tags huérfanos: `aspecto/personal/pianista`, y no sabremos qué tan bueno es hasta que creemos la referencia del tag en la historia del personaje; es decir, un tag subjetivo.
 
 **Resolución contra el catálogo:** el parser troza el tag por `/` y mapea segmentos a directorios. `arma/pistola_9mm` resuelve a `tags/arma/pistola_9mm.yaml`. La barra es deliberada: la jerarquía del dominio y la del catálogo en disco son una sola — el tag anida en el árbol exactamente como anida en el catálogo.
+
+El nivel es la excepción: no abre archivo. `habilidad/em/2` y `entrenamiento/em/2` resuelven a la misma entrada, la del campo [`em`](../resources/catalogos/habilidad/em.md).
 
 ---
 
@@ -96,21 +102,23 @@ Las categorías curadas a la fecha. La tabla es **ilustrativa, no exhaustiva**: 
 | `mental` | Estado de concentración actual. Acumulable. |
 | `rasgo` | Rasgo físico observable y **sin efecto** (cicatriz, tatuaje, constitución). Si tiene peso mecánico es un `aspecto`, no un `rasgo` (ver [contratos](contratos.md)). |
 | `aspecto` | Identidad mecánicamente activa. Ver [contratos](contratos.md). |
-| `habilidad` | Habilitador de tirada contra atributo dominante. Ver [contratos](contratos.md). |
-| `entrenamiento` | Adiestramiento o formación recibida (militar, sanitaria, técnica). |
+| `habilidad` | Nivel real en un campo: `habilidad/<sigla>/<n>`. Un solo tag por campo. Habilita la tirada contra el atributo dominante del campo. Los [doce campos](../resources/catalogos/habilidad/_moc-habilidades.md) y sus niveles: ver [contratos](contratos.md). |
+| `entrenamiento` | Curso hecho en un campo: `entrenamiento/<sigla>/<n>`. Asegura ese nivel. Un solo tag por campo, el más alto. |
+| `titulo` | [Título](../resources/catalogos/titulo/_moc-titulos.md) que se tiene o no se tiene; lo da una institución. La condición religiosa es un título. |
+| `profesion` | [Profesión](../resources/profesiones/_moc-profesiones.md): lo que el personaje sabe. Es el único perfil con requisitos de oficio. |
 | `ascendencia` | Ascendencia visible (`caucasica`, `latina`, `negra`). Solo apariencia: sin efecto mecánico. Exactamente una o ninguna. |
 | `piel` | Tono de piel (`muy_clara`, `clara`, `oliva`, `morena`), derivado de la ascendencia. Solo apariencia. |
 | `pelo` | Color de pelo natural (`rubio`, `castano`, `negro`…), derivado de la ascendencia. Solo apariencia. |
 | `efecto` | Bloque estructurado referenciable por otros tags. |
 | `equipo` | Equipo cargado. Subcategorías: `arma`, `utilitario`, `vestidura`. |
-| `especialidad` | Especialidad táctica (lo que *hace*: fusilero, médico, inquisidor…). Subcategorías: `oficio`, `jerarquia`, `narrativo`, `combate`. La vocación de pertenencia la da el `rango`. |
+| `especialidad` | El puesto o función (lo que *hace* hoy: fusilero, médico, inquisidor…). No pide nada propio: cita una `profesion`. Subcategorías: `oficio`, `jerarquia`, `narrativo`, `combate`. La vocación de pertenencia la da el `rango`. |
 | `uniforme` | Uniforme de Cadena de Mando, en forma `uniforme.{paso}.{slug}` (`uniforme.torso.camisa`, `uniforme.color_torso.negro`). Lo sortean las reglas de [uniforme](../resources/uniforme/pasos.md) en las hojas de los ejércitos del juego, donde reemplaza a `equipo.vestidura`. Uno por paso, salvo `accesorios`. |
 | `cadena_de_mando` | Puesto que ocupa el personaje en el plantel de Cadena de Mando, en forma plana `cadena_de_mando.{numero}` (`1`–`32`). El número ya dice el ejército y el puesto (ver [reglas/cadena_de_mando](../resources/reglas/cadena_de_mando.md)). Exactamente uno o ninguno. |
 | `lealtad` | Lealtad vigente. Apunta a cualquier entidad (facción, subfacción, grupo, religión, personaje…). Ver [§4 — Categoría relacional: `lealtad`](#4--categoría-relacional-lealtad). |
 | `aliado` | Vínculo de alianza vigente. Apunta a personaje, facción, subfacción o grupo. Ver [§5 — Categorías relacionales: `aliado` y `nemesis`](#5--categorías-relacionales-aliado-y-nemesis). |
 | `nemesis` | Enemistad vigente. Mismo destino que `aliado`, sin restricción de bando. Ver [§5 — Categorías relacionales: `aliado` y `nemesis`](#5--categorías-relacionales-aliado-y-nemesis). |
 
-El motor acepta tags fuera del canon. La coherencia la sostiene la curaduría, no la integridad referencial.
+El motor acepta tags fuera del canon. La coherencia la sostiene la curaduría, no la integridad referencial. La excepción es `requires` en `rango`, `profesion` y `titulo`, que es condición dura ([§6.4](#64-sistema-requires)).
 
 ---
 
@@ -167,6 +175,8 @@ descripcion:
   regla: 1-3 frases canónicas sobre el significado del tag.
 ```
 
+Las fichas de `especialidad` y `profesion` llevan el tag completo en `slug` y la descripción en el cuerpo.
+
 ### 6.2. Campos obligatorios condicionales
 
 Obligatorios solo cuando la categoría lo demanda:
@@ -174,6 +184,31 @@ Obligatorios solo cuando la categoría lo demanda:
 ```yaml
 subcategoria:
   obligatorio_si: categoria ∈ {equipo, especialidad}
+
+requires:
+  obligatorio_si: categoria = profesion
+  uso: Lo que exige el oficio. Ver §6.4.
+
+sigla:
+  obligatorio_si: categoria = habilidad
+  uso: Sigla del campo en mayúscula (EM). En el tag va en minúscula.
+
+niveles:
+  obligatorio_si: categoria = habilidad
+  uso: Nombre legible de cada nivel (1, 2, 3).
+
+atributo_dominante:
+  obligatorio_si: categoria = habilidad
+  enum: [cuerpo, mente, alma]
+
+profesion:
+  obligatorio_si: categoria = especialidad (salvo sin_especialidad)
+  tipo: tag profesion/*
+  uso: La profesión que el puesto exige.
+
+lo_da:
+  obligatorio_si: categoria = titulo
+  uso: Institución que otorga el título, en prosa.
 
 peso:
   obligatorio_si: categoria = equipo
@@ -210,7 +245,10 @@ origen:
   default: emergente
 
 requires:
-  uso: Precondiciones de coherencia documentada. Ver §6.4.
+  uso: Precondiciones del tag. Obligatorio en profesion (§6.2). Ver §6.4.
+
+otorga:
+  uso: Solo en titulo. Niveles (habilidad/<sigla>/<n>) que vienen con el título.
 
 excluye:
   uso: Tags incompatibles con este. Simétrico al prefijo no: de requires.
@@ -228,34 +266,53 @@ metadatos:
 
 ### 6.4. Sistema `requires`
 
-El bloque `requires` declara cuándo un tag es coherente sobre un personaje. Tiene dos subbloques combinables:
+El bloque `requires` declara qué necesita un personaje para portar un tag. Tiene tres subbloques combinables:
 
 ```yaml
 require_all:
   semantica: El personaje debe tener TODOS estos tags.
 
 require_any:
-  semantica: Basta con UNO de estos tags.
+  semantica: Basta con UNO de estos tags. Opcional.
+
+atributos:
+  semantica: Mínimos de cuerpo, mente o alma. Opcional.
 ```
+
+**Niveles:** una entrada `habilidad/<sigla>/<n>` o `entrenamiento/<sigla>/<n>` se cumple con nivel **mayor o igual** a `n`: quien tiene `habilidad/em/3` cumple `habilidad/em/2`. El resto de las entradas se cumple con el tag exacto.
 
 **Modificador NOT:** prefijá cualquier entrada con `"no:"` para invertir la condición. Es una cadena con prefijo literal — consultable con `startswith("no:")`, obvio a la lectura humana.
 
 ```yaml
+# Un rango: condición dura
 requires:
   require_all:
-    - rango/sargento
+    - habilidad/em/1
+    - habilidad/md/2
+  atributos:
+    mente: 5
+```
+
+```yaml
+# Sintaxis de require_any y no:
+requires:
+  require_all:
     - no:estado/baja
   require_any:
-    - habilidad/liderazgo
-    - mando/oficial_de_campo
+    - especialidad/combate/tirador
+    - habilidad/em/3
 ```
 
 > [!IMPORTANT]
-> **`requires` es documentación ejecutable, no validación dura**
+> **Dónde es condición dura**
 >
-> La API acepta personajes con tags incoherentes. La coherencia es responsabilidad del generador y del curador. Cualquier validador opcional puede consultar `requires`; el contrato duro no lo impone.
+> En `rango`, `profesion` y `titulo` el tag se porta solo si el `requires` se cumple, lo otorgue el azar, la historia o una mano. Cumplirlo no lo asigna: lo asignan la historia o el azar.
+>
+> Una `especialidad` se porta solo si se porta la `profesion` que declara su ficha. La ficha es la del pool del personaje: la misma especialidad declara casi siempre la misma profesión, salvo `especialidad/oficio/medico`, que en la tropa es un Enfermero.
+>
+> En `aspecto` y `equipo`, `requires` es documentación ejecutable: el generador lo respeta y nada más.
 
-**Los aspectos de origen narrativo no usan `requires`.** Son recompensas otorgadas al azar (lo que antes era *ventaja*); no tienen depósito por rango ni precondiciones. Ver [contratos](contratos.md).
+**Los aspectos de origen narrativo no usan `requires`.** Son recompensas otorgadas al azar; no tienen depósito por rango ni precondiciones. Ver [contratos](contratos.md).
 
 ---
 
@@ -263,7 +320,7 @@ requires:
 
 El catálogo es **andamiaje, no jaula**. Tres ejes de extensión sin permiso ni migración:
 
-1. **Nuevos valores dentro de una categoría existente** — `habilidad/tiro_de_precision`, `rasgo/cicatriz_quemadura`. Entran con `origen: emergente` la primera vez.
+1. **Nuevos valores dentro de una categoría existente** — `aspecto/pulso_firme`, `rasgo/cicatriz_quemadura`. Entran con `origen: emergente` la primera vez.
 2. **Nuevas subcategorías dentro de una familia** — `equipo/montura/caballo_criollo` agrega un nivel a `equipo/*`. El día que aparezca el primer caso real, no antes.
 3. **Categorías nuevas enteras** — `oficio_civil.herrero`, `vicio.fuma`, `mascota.perro_pastor`. El analizador solo necesita el primer segmento para enrutar.
 

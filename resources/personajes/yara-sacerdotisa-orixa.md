@@ -20,6 +20,11 @@ atributos:
 tags:
 - faccion/los_umbanda
 - rango/pai_de_santo
+- profesion/medium
+- habilidad/md/1
+- habilidad/oc/2
+- entrenamiento/md/1
+- entrenamiento/oc/2
 - estado/disponible
 - ubicacion/barrios-del-muro
 - aspecto/expresion_trance

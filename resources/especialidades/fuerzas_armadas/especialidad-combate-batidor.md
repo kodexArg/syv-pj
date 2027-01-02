@@ -2,6 +2,7 @@
 slug: especialidad/combate/batidor
 nombre: Batidor
 probabilidad: 8
+profesion: profesion/baqueano
 tags: ["especialidad/combate/batidor", "especialidad/combate", "pool/fuerzas_armadas"]
 ---
 Va por delante de la escuadra: explora, reconoce el terreno y avisa.

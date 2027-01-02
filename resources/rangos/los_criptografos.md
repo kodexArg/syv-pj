@@ -24,6 +24,9 @@ rangos:
   edad_max: 60
   mando_default: null
   mando: seccion_cripto
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Los Criptógrafos** — los-criptografos.

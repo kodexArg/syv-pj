@@ -24,6 +24,9 @@ rangos:
   edad_max: 60
   mando_default: null
   mando: red_trata
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Traficantes de Almas** — traficantes-de-almas.

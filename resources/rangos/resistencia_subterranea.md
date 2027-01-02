@@ -35,6 +35,9 @@ rangos:
   edad_max: 55
   mando_default: null
   mando: celula_anarquista
+  requires:
+    require_all:
+    - habilidad/md/1
 ---
 
 Escalera jerárquica de **Resistencia Subterránea** — resistencia-subterranea.
