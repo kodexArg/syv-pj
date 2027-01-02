@@ -1823,7 +1823,7 @@ def reg_intendencia_caduceo():
     ala_i = affinity.scale(ala_d, -1, 1, origin=(0, 0))
     baston = unary_union([vara, remate, ala_i, ala_d])
 
-    # Dos culebras SIMÉTRICAS en doble ocho (fiel a intendencia_caduceo.png)
+    # Dos culebras SIMÉTRICAS en doble ocho (el reglamento lo describe; su dibujo no está en la copia consultada)
     # Culebra derecha: cabeza arriba-izq enfrentando la vara, gran bucle superior derecho,
     # cruza al centro, bucle inferior izquierdo, cola saliendo abajo-derecha
     c_pts = (
@@ -1862,23 +1862,20 @@ def reg_rancho_cocina_rodante():
 
 
 def reg_medicos_esculapio():
-    """Emblema de Médicos: vara gruesa de Esculapio con UNA sola culebra asimétrica en S bien balanceada."""
-    # Vara/bastón robusto (sin alas, claramente distinto del caduceo)
+    """Emblema de Médicos: vara de cabeza gruesa entrelazada por dos culebras, sin alas."""
     vara = unary_union([
-        rect_redondeado(-0.135, -0.90, 0.135, 0.88, 0.04),
-        rect_redondeado(-0.20, 0.76, 0.20, 0.90, 0.04),
-        rect_redondeado(-0.19, -0.92, 0.19, -0.78, 0.04),
+        rect_redondeado(-0.17, 0.02, 0.17, 0.98, 0.16),
+        Polygon([(-0.17, 0.20), (0.17, 0.20), (0.07, -0.30), (-0.07, -0.30)]),
+        rect_redondeado(-0.07, -0.98, 0.07, 0.0, 0.03),
     ])
-    # Culebra única en S amplia a ambos lados de la vara (sin forma de "P"):
-    # cabeza asomando a la izquierda arriba, gran curva a la derecha arriba, cruza al centro,
-    # gran curva a la izquierda al medio, y cola envolviendo abajo hacia la izquierda
-    c_cabeza = _trazo_variable(_bezier((-0.34, 0.64), (0.04, 0.78), (0.58, 0.72), (0.56, 0.34), 16), [0.22, 0.19, 0.17])
-    c_atras = _trazo_variable(_bezier((0.56, 0.34), (0.52, 0.04), (-0.54, 0.16), (-0.58, -0.18), 16), [0.17, 0.17, 0.17])
-    c_frente_bajo = _trazo_variable(_bezier((-0.58, -0.18), (-0.58, -0.52), (0.44, -0.44), (0.42, -0.68), 16), [0.17, 0.16, 0.14])
-    c_cola = _trazo_variable(_bezier((0.42, -0.68), (0.34, -0.84), (-0.08, -0.84), (-0.34, -0.90), 10), [0.14, 0.11, 0.075])
-
-    base = cruzar(c_atras, vara, aire=0.05)
-    return cruzar(base, unary_union([c_cabeza, c_frente_bajo, c_cola]), aire=0.05)
+    puntos = (
+        _bezier((0.42, 0.70), (0.72, 0.52), (0.50, 0.14), (0.0, 0.0), 14)
+        + _bezier((0.0, 0.0), (-0.58, -0.16), (-0.50, -0.52), (0.0, -0.58), 14)[1:]
+        + _bezier((0.0, -0.58), (0.22, -0.64), (0.34, -0.76), (0.40, -0.92), 8)[1:]
+    )
+    culebra = _trazo_variable(puntos, [0.21, 0.19, 0.18, 0.17, 0.16, 0.13])
+    culebras = cruzar(affinity.scale(culebra, -1, 1, origin=(0, 0)), culebra, aire=0.045)
+    return cruzar(vara, culebras, aire=0.05)
 
 
 def reg_arsenales_granada():
@@ -2507,7 +2504,7 @@ REG_FUENTES = {
         },
         "intendencia": {
             "tipo": "emblema",
-            "referencia": "Emblema de Intendencia: caduceo (igual en los dos bandos)",
+            "referencia": "Emblema de Intendencia: caduceo, igual en los dos bandos. Dibujado por la descripción: la copia consultada no trae su figura",
             "fuente": "RFP-70-04-I, cap. I",
         },
         "rancho": {
@@ -2517,7 +2514,7 @@ REG_FUENTES = {
         },
         "sanitarios": {
             "tipo": "emblema",
-            "referencia": "Emblema del Escalafón de Médicos: vara de Esculapio",
+            "referencia": "Emblema del Escalafón de Médicos: vara de Esculapio entrelazada por dos culebras",
             "fuente": "RFP-70-04-I, cap. I",
         },
         "arsenales": {
