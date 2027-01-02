@@ -44,7 +44,7 @@ El universo en que habita este personaje es *Subordinación y Valor*: año 2178,
 ### docs/
 
 - [docs/hoja-personaje.md](docs/hoja-personaje.md) — Esquema del personaje campo por campo. Núcleo del módulo.
-- [docs/sistema-tags.md](docs/sistema-tags.md) — Sistema de tags: notación punto, NO multiconjunto, catálogo, extensibilidad.
+- [docs/sistema-tags.md](docs/sistema-tags.md) — Sistema de tags: notación barra, NO multiconjunto, catálogo, extensibilidad.
 - [docs/contratos.md](docs/contratos.md) — Contratos de rasgos, ventajas, destrezas y efectos.
 - [docs/atributos.md](docs/atributos.md) — Vocabulario canónico de atributos base y estadísticas calculadas.
 - [docs/generacion-procedural.md](docs/generacion-procedural.md) — Flujo de creación procedural: cuatro fases, sorteos, tabla determinística.

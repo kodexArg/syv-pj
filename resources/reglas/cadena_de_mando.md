@@ -20,10 +20,10 @@ Tabla de exportación al esquema de personaje de **Cadena de Mando** (`GET /plan
 - **`ejercitos`**: los dos ejércitos del juego. Numeran las identidades: Rojo ocupa 1–16 y Confederación 17–32, en el orden de los puestos de su escuadra. `slug` es la clave de `GET /ejercitos`.
 - **`sexo`**: el plantel solo sortea los géneros de esta tabla, con los pesos de [genero_pesos](genero_pesos.md).
 - **`piel_tono`**: el índice de `pieles` de [uniforme](../uniforme/pasos.md), de claro a oscuro. Las hojas viejas con `triguena` van a oliva (2) y las de `oscura` o `muy_oscura`, a morena (3), así ninguna queda sin tono.
-- **Color de pelo**: el tag `pelo.*` se traduce con `pelo_colores` de [uniforme](../uniforme/pasos.md): negro 0, castaño oscuro 1, castaño 2, castaño claro 3, rubio 4, canoso 5 y pelirrojo 6.
-- **`uniforme`**: sale de los tags `uniforme.<paso>.<slug>` de la hoja, traducidos de vuelta al valor de Godot con las reglas de [uniforme](../uniforme/pasos.md). Va completo, para que el juego lo aplique sin volver a sortear.
+- **Color de pelo**: el tag `pelo/*` se traduce con `pelo_colores` de [uniforme](../uniforme/pasos.md): negro 0, castaño oscuro 1, castaño 2, castaño claro 3, rubio 4, canoso 5 y pelirrojo 6.
+- **`uniforme`**: sale de los tags `uniforme/<paso>/<slug>` de la hoja, traducidos de vuelta al valor de Godot con las reglas de [uniforme](../uniforme/pasos.md). Va completo, para que el juego lo aplique sin volver a sortear.
 - **`pelo`**: los pasos de `pelo.pasos` (`peinado`, `barba` y `bigote`) salen de `uniforme` y viajan en `pelo`, junto al color: `pelo.peinado`, `pelo.barba` y `pelo.bigote`. Barba y bigote solo existen para `Chico` y usan el mismo color de pelo. En `aspecto` (plano) van como `peinado`, `barba` y `bigote`.
 - **`mano`** sale del arma.
-- **Puesto**: el número sale de la escuadra canonizada del ejército (`numero = desde + orden − 1`) o, sin escuadra, del tag `cadena_de_mando.{numero}` de la hoja.
+- **Puesto**: el número sale de la escuadra canonizada del ejército (`numero = desde + orden − 1`) o, sin escuadra, del tag `cadena_de_mando/{numero}` de la hoja.
 
 Un dato sin entrada en la tabla no se exporta. El cliente completa ese campo con su propia semilla.

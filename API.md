@@ -139,7 +139,7 @@ Respuesta:
 ```
 
 - `aspecto` tiene los pasos del uniforme (sin `piel`, `color_pelo` ni `mano`, que son de la persona).
-- `tags` son los `uniforme.*` de ese sorteo: el gestor los pone en la hoja, en lugar de los suyos, antes de `POST /canonizar`.
+- `tags` son los `uniforme/*` de ese sorteo: el gestor los pone en la hoja, en lugar de los suyos, antes de `POST /canonizar`.
 - **404** si `ejercito` o `puesto` no existen; **422** si un `fijo` nombra un paso o un valor que no existen; **409** si lo fijado es incompatible con las reglas o con el perfil del puesto.
 
 ### `PUT /personaje/{slug}/retrato`
@@ -192,8 +192,8 @@ Tipos de hito y sus efectos sobre la ficha:
 | `mejora_atributo` | Incrementa `atributos.{metadata.atributo}` en `metadata.delta`. |
 | `triple_cero` | Modifica `atributos.{metadata.atributo}` según la regla del triple-cero. |
 | `ascenso` / `cambio_especialidad` | Actualiza `identidad.especialidad`. |
-| `formacion_lealtad` | Añade el tag `aliado.<ref>` (o `lealtad.<ref>`) a `tags[]`; la prosa del vínculo viaja en `descripcion`. |
-| `identificacion_nemesis` | Añade el tag `nemesis.<ref>` a `tags[]`; la prosa del vínculo viaja en `descripcion`. |
+| `formacion_lealtad` | Añade el tag `aliado/<ref>` (o `lealtad/<ref>`) a `tags[]`; la prosa del vínculo viaja en `descripcion`. |
+| `identificacion_nemesis` | Añade el tag `nemesis/<ref>` a `tags[]`; la prosa del vínculo viaja en `descripcion`. |
 | Otros tipos | Solo añaden el hito. Los efectos colaterales son responsabilidad del cliente. |
 
 > [!NOTE]
@@ -213,7 +213,7 @@ Idempotente por `(semilla, faccion, rango)`: si ya existe un canonizado con esa 
 
 **En lote.** El cuerpo también puede ser una lista de efímeros (hasta `100`). Devuelve la lista de fichas canonizadas en el mismo orden, con la misma idempotencia por cada una. Así el gestor genera N personas disponibles de una vez. Un lote se guarda entero o no se guarda: si una hoja da `409`, no se canoniza ninguna.
 
-Una hoja de `GET /plantel?formato=hoja` se canoniza tal cual: su tag `cadena_de_mando.{numero}` la ubica en el plantel canonizado (ver §2.1).
+Una hoja de `GET /plantel?formato=hoja` se canoniza tal cual: su tag `cadena_de_mando/{numero}` la ubica en el plantel canonizado (ver §2.1).
 
 ---
 
@@ -273,7 +273,7 @@ Genera de una sola vez el plantel de **Cadena de Mando**: los 16 puestos de un e
 ```
 
 - `identidad.numero`: Rojo ocupa 1–16 y Confederación 17–32. `identidad.puesto` es la posición dentro de su escuadra (1–16) y `identidad.nombre` es el nombre del puesto.
-- `uniforme` va **completo**, con los valores de Godot de cada paso de las reglas de [uniforme](resources/uniforme/pasos.md); el juego lo aplica sin volver a sortear. Sale de los tags `uniforme.*` de la hoja. Un paso que no corrió (por su `si`) no aparece.
+- `uniforme` va **completo**, con los valores de Godot de cada paso de las reglas de [uniforme](resources/uniforme/pasos.md); el juego lo aplica sin volver a sortear. Sale de los tags `uniforme/*` de la hoja. Un paso que no corrió (por su `si`) no aparece.
 - `identidad.slug` vale `null` salvo en un personaje canonizado.
 - Un campo sin traducción en la tabla no aparece. El cliente lo completa de forma determinista con `semilla` en su Barraca local. Nunca se exportan pelucas.
 - Fuera del navegador, el cliente se autentica con un Service Token de Cloudflare Access (`CF-Access-Client-Id` y `CF-Access-Client-Secret`).
@@ -282,13 +282,13 @@ Devuelve `404` si `ejercito` no es `Rojo` ni `Confederación`, y `422` si `forma
 
 **Hoja de un puesto.** Con `formato=hoja` la respuesta es `{ "version": 1, "contrato": "hoja", "huella": "…", "personajes": [<personaje>] }`, ordenada por `numero`. Cada hoja porta:
 
-- el tag `cadena_de_mando.{numero}`, que la ubica en el plantel;
-- su uniforme como tags `uniforme.{paso}.{slug}`, sorteado con las reglas de Cadena de Mando (en lugar de `equipo.vestidura.*`);
+- el tag `cadena_de_mando/{numero}`, que la ubica en el plantel;
+- su uniforme como tags `uniforme/{paso}/{slug}`, sorteado con las reglas de Cadena de Mando (en lugar de `equipo/vestidura/*`);
 - su `semilla` de puesto en `extras.semilla`, para que `POST /canonizar` sea idempotente.
 
 Así el gestor muestra la hoja y la canoniza con `POST /canonizar` sin traducir nada. La traducción a `barraca_syv_pj` sale solo de la hoja: el plantel generado y el canonizado exportan igual.
 
-**Plantel canonizado.** `GET /plantel?canonizado=1` sale, por ejército, de su **escuadra canonizada más reciente** (§6): cada puesto con personaje da `numero = desde + orden − 1`, e `identidad.nombre` es el nombre del puesto. Un ejército sin escuadra canonizada cae a los canonizados que portan `cadena_de_mando.{numero}`; si varios portan el mismo número, gana el de `canonizado_en` más reciente (ver [MODEL.md §6](MODEL.md#6-invariantes-globales)). Es lo que lee el juego al arrancar un mapa; `GET /personaje/{slug}` le da la ficha completa de cada carta.
+**Plantel canonizado.** `GET /plantel?canonizado=1` sale, por ejército, de su **escuadra canonizada más reciente** (§6): cada puesto con personaje da `numero = desde + orden − 1`, e `identidad.nombre` es el nombre del puesto. Un ejército sin escuadra canonizada cae a los canonizados que portan `cadena_de_mando/{numero}`; si varios portan el mismo número, gana el de `canonizado_en` más reciente (ver [MODEL.md §6](MODEL.md#6-invariantes-globales)). Es lo que lee el juego al arrancar un mapa; `GET /personaje/{slug}` le da la ficha completa de cada carta.
 
 **Huella.** Cada respuesta de `/plantel` lleva `huella` arriba y en cada entrada de `personajes`, en los dos formatos. Sirve para que un cliente guarde una copia cocinada y la rehaga solo si algo cambió:
 
@@ -362,7 +362,7 @@ Devuelve las paletas de color de Cadena de Mando, tal como están en [uniforme](
 }
 ```
 
-Cada lista va ordenada por `indice`, con todas sus entradas: `{indice, slug, nombre, color}`. `slug` es el nombre estable (en `pieles` y `pelo_colores`, el del tag `piel.*` o `pelo.*`); `nombre` es cómo se muestra; `color` es `#rrggbb`.
+Cada lista va ordenada por `indice`, con todas sus entradas: `{indice, slug, nombre, color}`. `slug` es el nombre estable (en `pieles` y `pelo_colores`, el del tag `piel/*` o `pelo/*`); `nombre` es cómo se muestra; `color` es `#rrggbb`.
 
 ### 4.6. `GET /meta/ascendencia`
 
@@ -374,7 +374,7 @@ Devuelve las ascendencias de [fenotipo_ascendencias](resources/reglas/fenotipo_a
 
 ### 4.7. `GET /meta/especialidad`
 
-Devuelve una entrada por archivo de `resources/especialidades/<pool>/`, ordenada por pool y por archivo: su frontmatter tal cual (`slug`, `nombre`, `probabilidad`, `profesion`, `tags`; las entradas `sin_especialidad` no llevan `profesion`). Una especialidad que existe en varios pools aparece una vez por pool; `tags` incluye su `pool.<pool>`. `GET /meta/especialidad/<subcategoria>` (`combate`, `oficio`, …) filtra por el tag `especialidad.<subcategoria>`.
+Devuelve una entrada por archivo de `resources/especialidades/<pool>/`, ordenada por pool y por archivo: su frontmatter tal cual (`slug`, `nombre`, `probabilidad`, `profesion`, `tags`; las entradas `sin_especialidad` no llevan `profesion`). Una especialidad que existe en varios pools aparece una vez por pool; `tags` incluye su `pool/<pool>`. `GET /meta/especialidad/<subcategoria>` (`combate`, `oficio`, …) filtra por el tag `especialidad/<subcategoria>`.
 
 ### 4.8. `GET /meta/profesion`
 

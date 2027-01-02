@@ -34,7 +34,7 @@ Un **contrato** es esa información: la entrada de catálogo (`tags/<categoria>/
 | | Tag | Contrato |
 |---|---|---|
 | Qué es | un link discreto sobre el personaje | la información detrás del link |
-| ¿Siempre presente? | sí — es la unidad atómica del esquema | no — solo bajo `aspecto/*`, `habilidad/*`, `efecto.*`, `titulo/*`, `profesion/*` |
+| ¿Siempre presente? | sí — es la unidad atómica del esquema | no — solo bajo `aspecto/*`, `habilidad/*`, `efecto/*`, `titulo/*`, `profesion/*` |
 | Dónde vive | en `tags[]` de la [hoja](hoja-personaje.md) | en el catálogo `tags/<categoria>/<slug>.yaml` |
 | Qué entrega | la afirmación de un hecho | un **paquete**: modificadores, habilitadores, efectos, requisitos |
 
@@ -47,7 +47,7 @@ Un **contrato** es esa información: la entrada de catálogo (`tags/<categoria>/
 
 ## §2 — Por qué "contrato": misma data, no importa quién lo active
 
-Se llaman **contratos** porque cumplen una promesa fija: entregan **siempre los mismos datos**, sin importar quién los porte. Si `efecto.inmune_al_miedo` vuelve inmune al miedo, lo hace idéntico tanto si el portador es un **dron de guerra** como un **inquisidor**. El contrato no negocia con el personaje: declara un paquete y lo cumple igual sobre toda hoja.
+Se llaman **contratos** porque cumplen una promesa fija: entregan **siempre los mismos datos**, sin importar quién los porte. Si `efecto/inmune_al_miedo` vuelve inmune al miedo, lo hace idéntico tanto si el portador es un **dron de guerra** como un **inquisidor**. El contrato no negocia con el personaje: declara un paquete y lo cumple igual sobre toda hoja.
 
 De ahí se sigue lo central: **aspecto, habilidad y efecto son mecánicamente la misma clase de objeto.** No tienen diferencia funcional — los tres son contratos que entregan datos extraíbles. Lo que los separa es el **papel semántico**, no el motor:
 
@@ -94,7 +94,7 @@ Este patrón tiene tres variantes según el **tipo de contrato:**
 | `titulo` | Lo que da una institución | puede traer niveles (`otorga`) | condicional, duro | neutra |
 | `profesion` | Oficio | ninguno directo | obligatorio, duro | neutra |
 
-La categoría en el tag sigue el mismo patrón: `aspecto/vanguardia`, `habilidad/em/2`, `efecto.panico_momentaneo`.
+La categoría en el tag sigue el mismo patrón: `aspecto/vanguardia`, `habilidad/em/2`, `efecto/panico_momentaneo`.
 
 ### 4.1. El paquete: `efecto[]` estructurado
 
@@ -210,7 +210,7 @@ trigger:
   condicion: primera_vez
   probabilidad: "60%"
   trigger-action:
-    - efecto.huida_instintiva
+    - efecto/huida_instintiva
 ```
 
 ### 5.2. Polaridad mixta
@@ -355,7 +355,7 @@ Esto evita inflación de estadísticas por acumulación de habilidades y mantien
 
 ## §7 — Efecto: bloque estructurado referenciable
 
-Un **efecto** (`efecto.*`) es un bloque de consecuencias mecánicas que puede ser aplicado por referencia desde otras etiquetas — principalmente desde los `trigger-action` de aspectos reactivos, pero también inline en cualquier etiqueta que declare efectos permanentes.
+Un **efecto** (`efecto/*`) es un bloque de consecuencias mecánicas que puede ser aplicado por referencia desde otras etiquetas — principalmente desde los `trigger-action` de aspectos reactivos, pero también inline en cualquier etiqueta que declare efectos permanentes.
 
 ### 7.1. Efecto externo (archivo propio)
 
@@ -464,7 +464,7 @@ trigger:
   condicion: presenciada
   probabilidad: "70%"
   trigger-action:
-    - efecto.furia_de_combate
+    - efecto/furia_de_combate
 ```
 
 ### Aspecto narrativo de suerte (origen narrativo, positivo, sin requires)

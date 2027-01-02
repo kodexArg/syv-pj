@@ -28,7 +28,7 @@ El orden no es arbitrario: la **prosa es siempre la última fase**, porque el mo
 > El esquema es **abierto** (ver [sistema-tags.md §7](sistema-tags.md)). Se pueden crear personajes con campos que **no figuran en este flujo**, por tres vías especiales:
 >
 > 1. **Campo provisto como entrada.** Cualquier campo que el flujo sortearía puede entregarse ya fijado. El generador lo respeta y no lo sortea — así se dirigen personajes concretos sin salirse del flujo.
-> 2. **Catálogo abierto.** Un personaje puede portar etiquetas de categorías que este flujo ni nombra (`oficio_civil.herrero`, `vicio.fuma`, `credo.anatema`). Entran sin migración; el flujo no necesita conocerlas de antemano.
+> 2. **Catálogo abierto.** Un personaje puede portar etiquetas de categorías que este flujo ni nombra (`oficio_civil/herrero`, `vicio/fuma`, `credo/anatema`). Entran sin migración; el flujo no necesita conocerlas de antemano.
 > 3. **`extras`.** Lo que no encaja en ningún bloque de la hoja viaja en la válvula de escape (ver [hoja-personaje.md §7](hoja-personaje.md)).
 >
 > Y a la inversa: un personaje puede **omitir fases enteras**. Un civil no pasa por rango ni por equipo militar; un personaje de Diégesis puede entrar directo a la prosa con todo lo demás provisto a mano.
@@ -285,13 +285,13 @@ Las tres son etiquetas **relacionales** de la misma familia: su slug referencia 
 
 ### 6.1. Lealtades (`lealtad/*`)
 
-- **Lealtad de base**: todo combatiente arranca leal a su bando — `lealtad.<faccion>`, determinística desde la facción de Fase 1. Es el piso de la subordinación.
-- **Lealtades finas**: el contexto puede sembrar adhesiones más específicas — a un líder (`lealtad.<patente>`), a una subfacción o a un credo (`lealtad.<slug>`). Son opcionales, pero cuando existen pesan más que la lealtad de bando y abren conflicto narrativo (¿obedezco al credo o a la facción?).
+- **Lealtad de base**: todo combatiente arranca leal a su bando — `lealtad/<faccion>`, determinística desde la facción de Fase 1. Es el piso de la subordinación.
+- **Lealtades finas**: el contexto puede sembrar adhesiones más específicas — a un líder (`lealtad/<patente>`), a una subfacción o a un credo (`lealtad/<slug>`). Son opcionales, pero cuando existen pesan más que la lealtad de bando y abren conflicto narrativo (¿obedezco al credo o a la facción?).
 
 ### 6.2. Aliados y némesis (`aliado/*` / `nemesis/*`)
 
 - En la generación procedural pura el personaje arranca **sin** `aliado/*` / `nemesis/*` — se ganan en campaña.
-- Cuando se siembra un vínculo, se agrega su tag (`aliado.<patente>` / `nemesis.<slug>`) y se registra el hito que lo funda (`formacion_lealtad` / `identificacion_nemesis`), cuya `descripcion` carga la prosa del lazo (ver [historial.md](historial.md)).
+- Cuando se siembra un vínculo, se agrega su tag (`aliado/<patente>` / `nemesis/<slug>`) y se registra el hito que lo funda (`formacion_lealtad` / `identificacion_nemesis`), cuya `descripcion` carga la prosa del lazo (ver [historial.md](historial.md)).
 - Un némesis del **propio bando** es legítimo (traición personal, vieja deuda): el vínculo no mira la facción, la mira la lealtad. Los vínculos de némesis se siembran solo si el contexto de campaña lo requiere explícitamente.
 
 ---
@@ -354,10 +354,10 @@ Una **escuadra tipo** es la plantilla de 16 puestos de una facción, en `resourc
 Cada puesto usa la primera vía especial del flujo, el **campo provisto como entrada**:
 
 - **Fase 1 queda fijada por la escuadra y el puesto**: la escuadra fija la subfacción (`subfaccion: ejercito_regular`, la tropa de línea; no se sortea) y el puesto fija facción, rango y especialidad. Un puesto puede declarar su propia `subfaccion`. El mando sale del rango, como siempre.
-- **El uniforme sale de las reglas de Cadena de Mando**: toda hoja de un ejército del juego (`faccion.ejercito_rojo`, `faccion.fuerzas_armadas`) sortea su uniforme con [uniforme](../resources/uniforme/pasos.md), con el perfil del puesto que su rango o especialidad ocupa. Cada decisión queda como tag `uniforme.<paso>.<slug>`. Así la API y el juego sortean con las mismas reglas de compatibilidad de prendas. En esas hojas el uniforme reemplaza a la vestidura (`equipo.vestidura.*` no se sortea); arma y utilitario siguen como siempre.
-- **Un puesto con `variantes` sortea antes el género** (Fase 2.1, con los pesos de [genero_pesos](../resources/reglas/genero_pesos.md)) y después fija la afiliación de la variante que corresponda. Así, el puesto 6 de la Confederación es un capellán o, si sale mujer, una Hermana de Batalla de la Inquisición. Una variante puede cambiar hasta la facción: la Hermana es `faccion.iglesia` aunque sirva en una escuadra de las Fuerzas Armadas.
+- **El uniforme sale de las reglas de Cadena de Mando**: toda hoja de un ejército del juego (`faccion/ejercito_rojo`, `faccion/fuerzas_armadas`) sortea su uniforme con [uniforme](../resources/uniforme/pasos.md), con el perfil del puesto que su rango o especialidad ocupa. Cada decisión queda como tag `uniforme/<paso>/<slug>`. Así la API y el juego sortean con las mismas reglas de compatibilidad de prendas. En esas hojas el uniforme reemplaza a la vestidura (`equipo/vestidura/*` no se sortea); arma y utilitario siguen como siempre.
+- **Un puesto con `variantes` sortea antes el género** (Fase 2.1, con los pesos de [genero_pesos](../resources/reglas/genero_pesos.md)) y después fija la afiliación de la variante que corresponda. Así, el puesto 6 de la Confederación es un capellán o, si sale mujer, una Hermana de Batalla de la Inquisición. Una variante puede cambiar hasta la facción: la Hermana es `faccion/iglesia` aunque sirva en una escuadra de las Fuerzas Armadas.
 - **El resto de las fases corre igual**: identidad, atributos por rango, formación, aspectos, vínculos y prosa.
-- **La hoja lleva su puesto**: el tag `cadena_de_mando.{numero}` (ver [sistema-tags](sistema-tags.md)). Canonizada, ocupa ese puesto en el plantel canonizado.
+- **La hoja lleva su puesto**: el tag `cadena_de_mando/{numero}` (ver [sistema-tags](sistema-tags.md)). Canonizada, ocupa ese puesto en el plantel canonizado.
 
 > [!IMPORTANT]
 > **Escalafón no es orden de mando**

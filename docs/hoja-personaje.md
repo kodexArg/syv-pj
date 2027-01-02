@@ -33,13 +33,13 @@ aliases:
 
 La hoja del personaje es la **entidad mínima** de *Subordinación y Valor*. Un mismo personaje homogeneizado sirve a la Diégesis, al motor de batalla, al motor de juego y a la proyección visual sin cambiar de forma: la hoja clasifica, almacena y entrega; el consumidor decide el uso.
 
-Seis bloques estructurales y una lista plana de tags:
+Siete bloques estructurales y una lista plana de tags:
 
 ```yaml
 personaje:
   identidad:    { slug, nombre, sobrenombre, rol, especialidad, genero, edad }
   atributos:    { cuerpo, mente, alma }   # únicas magnitudes numéricas persistidas
-  tags:         [...]               # lista plana, notación punto, NO multiconjunto (último valor gana)
+  tags:         [...]               # lista plana, notación barra, NO multiconjunto (último valor gana)
                                     # incluye los vínculos personales: aliado/* / nemesis/*
   historia:     str                 # prosa biográfica, congelada al canonizar
   historial:    [...]               # hitos temporales (registro de eventos, de solo añadir)
@@ -98,7 +98,7 @@ slug:
 > [!NOTE]
 > **Patente opaca ≠ slug de catálogo**
 >
-> El `slug` del personaje es opaco (`^[A-Z0-9]{8}$`) precisamente para ser estable y predecible a escala. Los slugs de catálogo (tags, facciones) son legibles (`lowercase_con_underscore`, ej. `pistola`, `ejercito_rojo`). La asimetría es deliberada: la patente es para máquinas; el slug legible es la pieza humana de la notación punto. Ver [sistema-tags.md](sistema-tags.md).
+> El `slug` del personaje es opaco (`^[A-Z0-9]{8}$`) precisamente para ser estable y predecible a escala. Los slugs de catálogo (tags, facciones) son legibles (`lowercase_con_underscore`, ej. `pistola`, `ejercito_rojo`). La asimetría es deliberada: la patente es para máquinas; el slug legible es la pieza humana de la notación barra. Ver [sistema-tags.md](sistema-tags.md).
 
 ### 1.2. Resto del bloque
 
@@ -225,7 +225,7 @@ N3 — cierre común:    fuera de la hoja. Fondo oscuro + spot + triggers técni
 
 ## §3 — Tags
 
-Lista plana de cadenas en notación punto. Es la **fuente de verdad de todo lo discreto** del personaje: rango, mando, equipo, salud, estado mental, rasgos, aspectos, habilidades, entrenamientos, títulos, profesión, lealtades a facción/subfacción y los **vínculos personales** —aliados y némesis— como etiquetas relacionales.
+Lista plana de cadenas en notación barra. Es la **fuente de verdad de todo lo discreto** del personaje: rango, mando, equipo, salud, estado mental, rasgos, aspectos, habilidades, entrenamientos, títulos, profesión, lealtades a facción/subfacción y los **vínculos personales** —aliados y némesis— como etiquetas relacionales.
 
 > [!IMPORTANT]
 > **El contrato vive en sistema-tags.md**
@@ -233,12 +233,12 @@ Lista plana de cadenas en notación punto. Es la **fuente de verdad de todo lo d
 > La definición completa, las categorías canónicas, el formato y las reglas de catálogo viven en [sistema-tags.md](sistema-tags.md). Acá solo se fija el contrato con la hoja.
 
 ```yaml
-forma:   <categoria>[.<subcategoria>].<slug>
+forma:   <categoria>[/<subcategoria>]/<slug>
 tipo:    list[str]                # NO multiconjunto — ante repetidos gana el último valor
 default: []
 ```
 
-En `habilidad` y `entrenamiento` el último segmento es el nivel: `habilidad.em.2` es nivel 2 en el campo `em`.
+En `habilidad` y `entrenamiento` el último segmento es el nivel: `habilidad/em/2` es nivel 2 en el campo `em`.
 
 ### 3.1. Derivaciones desde etiquetas (no persistidas)
 
@@ -272,7 +272,7 @@ Los aliados y los némesis de un personaje son **etiquetas**, no un bloque apart
 
 ```yaml
 donde:   tags[]                       # conviven con el resto de las etiquetas
-forma:   aliado.<slug> | nemesis.<slug>
+forma:   aliado/<slug> | nemesis/<slug>
 slug:    patente del personaje, o slug de facción/subfacción/grupo
 prosa:   en el hito que formó el vínculo (historial[]), no en la etiqueta
 ```

@@ -40,7 +40,7 @@ personaje**. Documentación + reglas + especificación de diseño en **Markdown*
   `K9F2H3M4`). No es el nombre. Estable, inmutable, referenciable.
 - **Slug de tag / entidad de catálogo**: legible, `lowercase_con_underscore`, sin
   acentos (`pistola`, `lider_de_escuadra`, `ejercito_rojo`).
-- **Tags**: notación punto. Por defecto `<categoria>.<slug>` (2 segmentos); `<slug>` suelto es válido; el 3er segmento `<categoria>.<parent>.<slug>` es rareza (huérfanos subjetivos), salvo en `habilidad` y `entrenamiento`, donde es el nivel (`habilidad.em.2`). Los vínculos relacionales (`lealtad.*`/`aliado.*`/`nemesis.*`) son planos: `<categoria>.<slug>`. **NO es multiconjunto**: ante repetidos, el motor se queda con el último valor.
+- **Tags**: notación barra. Por defecto `<categoria>/<slug>` (2 segmentos); `<slug>` suelto es válido; el 3er segmento `<categoria>/<parent>/<slug>` es rareza (huérfanos subjetivos), salvo en `habilidad` y `entrenamiento`, donde es el nivel (`habilidad/em/2`). Los vínculos relacionales (`lealtad/*`/`aliado/*`/`nemesis/*`) son planos: `<categoria>/<slug>`. **NO es multiconjunto**: ante repetidos, el motor se queda con el último valor. El punto queda para lo que no es tag: rutas de campo (`identidad.slug`) y objetivos de efecto (`attr.*`, `stat.*`).
 - **Campos YAML**: `snake_case_castellano`.
 - **Azar portable**: probabilidades en **porcentaje**; modificadores sobre
   atributos/estadísticas como **delta entero** (`(+1) ALMA`); modificadores sobre
@@ -54,8 +54,8 @@ Siete bloques estructurales + la lista plana de tags:
 personaje:
   identidad:  { slug, nombre, sobrenombre, rol, especialidad, genero, edad }
   atributos:  { cuerpo, mente, alma }  # únicas magnitudes numéricas PERSISTIDAS
-  tags:       [...]                   # lista plana, notación punto, NO multiconjunto (último valor gana)
-                                      # incluye los vínculos: lealtad.* / aliado.* / nemesis.*
+  tags:       [...]                   # lista plana, notación barra, NO multiconjunto (último valor gana)
+                                      # incluye los vínculos: lealtad/* / aliado/* / nemesis/*
   historia:   str                     # prosa biográfica, congelada al canonizar
   historial:  [...]                   # hitos temporales (registro de eventos, de solo añadir)
   apariencia: { rostro, figura, presencia }   # tres párrafos descriptivos (cierre de la hoja)
@@ -75,7 +75,7 @@ auditoría → **es tag**. Sin excepciones: los vínculos personales también.
   en creación; mutables solo vía hito). Todo otro número (fatiga_max, moral_max,
   fza_aportada, etc.) es **derivado en caliente, no persistido** (evita desincronización).
 - Los vínculos —lealtades, aliados, némesis— son **tags relacionales planos**
-  (`lealtad.*`/`aliado.*`/`nemesis.*`); el slug referencia una entidad o un
+  (`lealtad/*`/`aliado/*`/`nemesis/*`); el slug referencia una entidad o un
   personaje. La prosa de un vínculo vive en su hito, no en el tag. Ver
   [docs/lealtad.md](docs/lealtad.md) y [docs/nemesis-y-aliados.md](docs/nemesis-y-aliados.md).
 - `historial[]` es **de solo añadir**; `tipo` de hito es catálogo **sugerido, abierto**.
@@ -88,20 +88,20 @@ auditoría → **es tag**. Sin excepciones: los vínculos personales también.
   sub-categorías, nuevas categorías enteras.
 - Cuatro campos siempre obligatorios en una entrada de catálogo: `slug`, `nombre`,
   `categoria`, `descripcion`. El resto es condicional/opcional.
-- `habilidad.<sigla>.<n>` es el nivel real en un campo y `entrenamiento.<sigla>.<n>`
+- `habilidad/<sigla>/<n>` es el nivel real en un campo y `entrenamiento/<sigla>/<n>`
   el curso hecho en ese campo. La sigla va en minúscula en el tag y `n` es 1, 2 o 3; en
   prosa se abrevia `EM II`. Un solo tag por campo en cada categoría; en `entrenamiento`,
   el más alto.
-- `titulo.<slug>` es un título: se tiene o no se tiene. `profesion.<slug>` es la
+- `titulo/<slug>` es un título: se tiene o no se tiene. `profesion/<slug>` es la
   profesión.
 - `requires` (`require_all`/`require_any`, con prefijo `no:` para NOT, y un bloque
   opcional `atributos` de mínimos) es **condición dura** en `rango`, `profesion` y
   `titulo`: el tag se porta solo si se cumple, lo otorgue el azar, la historia o una
   mano. En el resto es documentación ejecutable.
-- Una entrada `habilidad.<sigla>.<n>` o `entrenamiento.<sigla>.<n>` de un `requires` se
+- Una entrada `habilidad/<sigla>/<n>` o `entrenamiento/<sigla>/<n>` de un `requires` se
   cumple con nivel **mayor o igual** a `n`; las demás, con el tag exacto.
 - **Etiquetas huérfanas / subjetivas**: se admite un tag comunicativo sin entrada de
-  catálogo todavía (`aspecto.personal.pianista`); su referencia se completa luego
+  catálogo todavía (`aspecto/personal/pianista`); su referencia se completa luego
   en la historia del personaje.
 - Categorías de referencia (abiertas, ilustrativas — el universo de tags es abierto e
   infinito): `faccion, subfaccion, rango, mando, estado, salud, moral, mental,
@@ -127,7 +127,7 @@ chica. Ver [docs/contratos.md](docs/contratos.md).
   quedar por encima o por debajo.
 - **titulo** y **profesion** — contratos de requisitos: el título lo da una institución y
   puede traer niveles (`otorga`); la profesión declara lo que exige el oficio (`requires`).
-- **efecto** — bloque estructurado referenciable (`efecto.*`); inline (pasivo) o
+- **efecto** — bloque estructurado referenciable (`efecto/*`); inline (pasivo) o
   externo (disparado por un disparador).
 
 > [!WARNING]
@@ -151,7 +151,7 @@ es el puesto —lo que el personaje hace hoy—, que cita una profesión y no pi
 - Una `especialidad` se porta solo si se porta la `profesion` que declara.
 - Quién conduce qué: Cabo, Cabo Primero o Sargento, una escuadra (`MD I`); Teniente o Líder
   Revolucionario, un pelotón (`MD II`).
-- Ejemplo: el Capellán pide `titulo.sacerdote` y `habilidad.em.2`. Cumplido el sacerdocio
+- Ejemplo: el Capellán pide `titulo/sacerdote` y `habilidad/em/2`. Cumplido el sacerdocio
   y el nivel de soldado, puede serlo.
 - Catálogos: [campos](resources/catalogos/habilidad/_moc-habilidades.md),
   [títulos](resources/catalogos/titulo/_moc-titulos.md) y
@@ -204,7 +204,7 @@ lo exigido. Detalle en [docs/generacion-procedural.md](docs/generacion-procedura
 
 `syv-pj` es la **matriz generadora** de los personajes de Cadena de Mando. Se enfrentan
 dos escuadras tipo de 16 puestos: la de la Confederación Argentina
-(`faccion.fuerzas_armadas`) y la del Ejército Rojo (`faccion.ejercito_rojo`). Viven en
+(`faccion/fuerzas_armadas`) y la del Ejército Rojo (`faccion/ejercito_rojo`). Viven en
 `resources/escuadras/<faccion>.md`.
 
 - La escuadra fija la **subfacción** `ejercito_regular` (Ejército Regular, la tropa de línea,
@@ -216,14 +216,14 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
   (detrás del capellán) y tiene prohibido tomar decisiones importantes.
 - El orden de mando y la numeración de puestos son de la escuadra y del consumidor,
   **no de la hoja**: el esquema de la hoja no cambia. El puesto viaja como tag
-  `cadena_de_mando.{numero}` (1–32): la hoja del plantel lo porta y, canonizada, ocupa ese
+  `cadena_de_mando/{numero}` (1–32): la hoja del plantel lo porta y, canonizada, ocupa ese
   puesto en `GET /plantel?canonizado=1`. Un puesto, un titular: si se repite, gana el
   `canonizado_en` más reciente.
 - **Uniforme, fuente única**: las reglas de uniforme de Cadena de Mando (pasos, perfiles por
   ejército y puesto, compatibilidad de prendas) viven en `resources/uniforme/` (YAML). La API
   las porta a Python y el juego genera su GDScript desde acá: no divergen. En las hojas de
-  los dos ejércitos el uniforme es tag `uniforme.{paso}.{slug}` y reemplaza a
-  `equipo.vestidura.*`; el perfil de puesto sale del rango o la especialidad (`perfil`).
+  los dos ejércitos el uniforme es tag `uniforme/{paso}/{slug}` y reemplaza a
+  `equipo/vestidura/*`; el perfil de puesto sale del rango o la especialidad (`perfil`).
 - **Barba, bigote y pelo por ejército**: en la Confederación la barba está mal vista y nadie la
   lleva, salvo el capellán, que la lleva más que la media; sus mujeres nunca llevan barba ni bigote, y
   sus pelirrojos superan la media (`fenotipo_pelo_por_faccion`, siempre en piel clara o muy clara). En
@@ -247,8 +247,8 @@ dos escuadras tipo de 16 puestos: la de la Confederación Argentina
   blanca) y el capellán de vestido negro (a veces alzacuello).
 - **Variantes por género**: un puesto puede cambiar de nombre, facción, rango,
   especialidad y uniforme según el género, que se sortea antes. Si el puesto 6 de la
-  Confederación sale mujer, es una **Hermana de Batalla** (`faccion.iglesia`,
-  `subfaccion.inquisicion`, `rango.hermano`): usa siempre calza blanca, polera negra y
+  Confederación sale mujer, es una **Hermana de Batalla** (`faccion/iglesia`,
+  `subfaccion/inquisicion`, `rango/hermano`): usa siempre calza blanca, polera negra y
   hábito negro, sin nada en la cabeza.
 - **Ejército Rojo**: bandera siempre roja, iconografía variopinta. Camuflaje holgado
   mostaza o caqui, musculosas y chalecos; casco laxo. El líder revolucionario lleva
@@ -421,7 +421,7 @@ Canon de Gabriel. Define puestos, nunca personas.
   no es categoría propia. Propuesta a confirmar: se pliega en `aspecto`, distinguido
   por `origen`/polaridad, no por tipo. Hasta confirmar, no se escribe `ventaja` como categoría.
 - **`arma`/`utilitario`/`vestidura`**: ¿siguen como subcategorías de `equipo`
-  (3 segmentos) o se promueven a categorías de primer nivel (`arma.*`)?
+  (3 segmentos) o se promueven a categorías de primer nivel (`arma/*`)?
 - **Efecto → entidad `modificador`**: ¿`efecto` sigue como string-DSL (`(+1) ALMA`)
   o migra a un mapa `{variable: delta}` en una entidad de modificadores? En
   exploración.

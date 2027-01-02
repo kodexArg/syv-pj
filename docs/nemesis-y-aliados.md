@@ -22,11 +22,11 @@ aliases:
 
 ## §1 — Son etiquetas
 
-Un aliado y un némesis se anotan como cualquier otra cosa discreta del personaje: una entrada en `tags[]`, en notación punto. Todo lo que dice [sistema-tags.md §1](sistema-tags.md) sobre un tag vale acá sin excepción.
+Un aliado y un némesis se anotan como cualquier otra cosa discreta del personaje: una entrada en `tags[]`, en notación barra. Todo lo que dice [sistema-tags.md §1](sistema-tags.md) sobre un tag vale acá sin excepción.
 
 ```yaml
-aliado.<slug>
-nemesis.<slug>
+aliado/<slug>
+nemesis/<slug>
 ```
 
 - `aliado/K9F2H3M4` — aliado: apunta a otro personaje por su patente.
