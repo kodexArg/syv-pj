@@ -119,11 +119,11 @@ puede_liderar: true | false
 - `puede_liderar: true` → se agrega un tag `mando/*` acorde (el grado de mando que la documentación defina para ese rango).
 - `puede_liderar: false` → ningún tag `mando/*`.
 
-Algunos rangos **implican** mando (`cabo` ⇒ `mando: escuadra`, `sargento` ⇒ `mando: peloton`, según `resources/rangos/fuerzas_armadas.md`); en el resto el defecto es `false`, pero el contexto puede elevarlo. La regla rango → mando vive en el propio archivo de rangos de la facción (campo `mando`/`mando_default`), no en una tabla aparte.
+Algunos rangos **implican** mando (`cabo` y `sargento` ⇒ `mando: escuadra`, `teniente` ⇒ `mando: peloton`, según `resources/rangos/fuerzas_armadas.md`); en el resto el defecto es `false`, pero el contexto puede elevarlo. La regla rango → mando vive en el propio archivo de rangos de la facción (campo `mando`/`mando_default`), no en una tabla aparte.
 
 ### 1.5. Especialidad (determinístico)
 
-Cerrada la cadena de subordinación, la especialidad se deriva **sin azar**: mapeo directo desde rango (y mando). P. ej. un `rango/sargento` con `mando: peloton` en `fuerzas_armadas` deriva a `especialidad/combate/lider`. No se sortea: es determinístico. (Este es el tag `especialidad/*` de la hoja; `identidad.especialidad` es su lectura humana — ver [hoja-personaje.md §1.2](hoja-personaje.md).)
+Cerrada la cadena de subordinación, la especialidad se deriva **sin azar**: mapeo directo desde rango (y mando). P. ej. un `rango/sargento` con `mando: escuadra` en `fuerzas_armadas` deriva a `especialidad/combate/lider`. No se sortea: es determinístico. (Este es el tag `especialidad/*` de la hoja; `identidad.especialidad` es su lectura humana — ver [hoja-personaje.md §1.2](hoja-personaje.md).)
 
 La especialidad es el **puesto**: lo que el combatiente hace hoy. No pide nada propio: su ficha cita una **profesión** (`profesion: profesion/<slug>`), y Formación (Fase 4) le da al personaje lo que esa profesión exige. El puesto queda en la hoja solo si se cumple (§4.3).
 

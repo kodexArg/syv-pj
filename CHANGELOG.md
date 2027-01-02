@@ -5,6 +5,7 @@
 - group: profesiones-por-campo
   priority: high
   changes:
+    - fix(resources/rangos): en Fuerzas Armadas el Sargento conduce una escuadra y el Teniente, un pelotón (antes, pelotón y compañía)
     - feat(resources/catalogos): la habilidad es un nivel en uno de doce campos (`habilidad/<sigla>/<n>`), el entrenamiento se anota por campo y nivel sin catálogo propio y hay cuatro títulos; las habilidades y los entrenamientos sueltos se borran
     - feat(resources/profesiones): 53 profesiones con sus requisitos; cada especialidad cita la suya y es el puesto, sin requisitos propios
     - feat(resources/rangos): los rangos piden campos, títulos y atributos mínimos; `requires` pasa a ser condición dura en rango, profesión y título

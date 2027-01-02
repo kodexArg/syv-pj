@@ -149,6 +149,8 @@ es el puesto —lo que el personaje hace hoy—, que cita una profesión y no pi
   mínimo (`cuerpo`, `mente`, `alma`; solo en casos contados). La condición religiosa no se
   mide con niveles: es un título.
 - Una `especialidad` se porta solo si se porta la `profesion` que declara.
+- Quién conduce qué: Cabo, Cabo Primero o Sargento, una escuadra (`MD I`); Teniente o Líder
+  Revolucionario, un pelotón (`MD II`).
 - Ejemplo: el Capellán pide `titulo.sacerdote` y `habilidad.em.2`. Cumplido el sacerdocio
   y el nivel de soldado, puede serlo.
 - Catálogos: [campos](resources/catalogos/habilidad/_moc-habilidades.md),

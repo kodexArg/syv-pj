@@ -72,7 +72,7 @@ rangos:
   edad_min: 26
   edad_max: 45
   mando_default: teniente
-  mando: peloton
+  mando: escuadra
   requires:
     require_all:
     - habilidad/em/2
@@ -117,7 +117,7 @@ rangos:
   edad_min: 28
   edad_max: 50
   mando_default: coronel
-  mando: compania
+  mando: peloton
   requires:
     require_all:
     - habilidad/em/1
