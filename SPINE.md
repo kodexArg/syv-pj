@@ -265,7 +265,8 @@ El consumidor decide cuántas usa y dónde.
 - **Puesto**: un tipo de tropa. Cita un rango y una profesión; no repite sus requisitos.
 - **Compañía tipo**: la plantilla de un tipo de compañía, con sus pelotones, sus escuadras y
   su mando. No nombra a nadie. Vive en `resources/companias/<faccion>/<tipo>.md`; el mismo tipo
-  lleva el mismo nombre de archivo en los dos ejércitos. Cerrada: `alto_mando`.
+  lleva el mismo nombre de archivo en los dos ejércitos. Cerrada: `alto_mando`; en el catálogo,
+  `intendencia`, `sanidad`, `arsenales` y `transporte`.
 - **Ejército por defecto**: la conformación clásica de la Confederación y la del Ejército
   Rojo, como lista de compañías tipo.
 
@@ -365,8 +366,9 @@ Canon de Gabriel. Define puestos, nunca personas.
   (nomenclatura militar actual en la Confederación; registro coloquial en el Ejército Rojo,
   con **Intendencia / El Rancho** cerrado). Falta cerrar el resto de los pares y quién conduce
   cada compañía roja.
-- **Compañías 2 a 5 del Ejército Rojo**: está cerrado el nombre El Rancho. A confirmar: El
-  Hospital, El Taller y Los Camiones, conducidas por Adjuntos.
+- **Compañías 2 a 5 del Ejército Rojo**: están en el catálogo sin confirmar, salvo el nombre
+  El Rancho. Falta confirmar El Hospital, El Taller y Los Camiones, que las conduzcan Adjuntos y
+  que un Cabo conduzca escuadras de servicios de 11.
 - **Rango del Jefe de Escuadra rojo**: Líder Revolucionario es un reconocimiento, no un rango.
   Falta el rango de quien conduce una escuadra de armas. Hasta entonces, el catálogo de rangos
   conserva `lider_revolucionario`.

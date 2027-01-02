@@ -69,6 +69,11 @@ def test_compania(ruta: Path):
     puestos = _puestos(c)
     assert {x for x in citados if x} <= {q["puesto"] for q in puestos}
 
+    if "depende_de" in c:
+        mando = _frontmatter(ruta.with_name("alto_mando.md"))
+        jefes = {q["puesto"] for d in (mando, _frontmatter(ruta.with_name("arsenales.md"))) for q in _puestos(d)}
+        assert c["depende_de"] in jefes
+
     propios = {(r.get("faccion", c["faccion"]), r["slug"]) for r in c["rangos_propios"]}
     for faccion, slug in propios:
         assert slug not in RANGOS[faccion], f"{slug} ya está en el catálogo de rangos"
