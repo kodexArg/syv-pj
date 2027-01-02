@@ -1,0 +1,261 @@
+{
+  "companias": {
+    "motorizada": {
+      "tipo": "material",
+      "referencia": "Camión Unimog 416 con toldo, de perfil",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "mecanizada": {
+      "tipo": "material",
+      "referencia": "VCTP de la familia TAM (casco bajo, motor adelante, torreta chica con cañón de 20 mm)",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "tanques": {
+      "tipo": "material",
+      "referencia": "Tanque Argentino Mediano (TAM) de perfil, torre atrás y cañón de 105 mm",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "monte": {
+      "tipo": "emblema",
+      "referencia": "Emblema de las Compañías de Cazadores de Monte: cabeza de yaguareté",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "montana": {
+      "tipo": "emblema",
+      "referencia": "Emblema de las Compañías de Cazadores de Montaña: esquí y bastón cruzados sobre botón de aros concéntricos, sin número",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "aerotransportada": {
+      "tipo": "emblema",
+      "referencia": "Emblema de la Escuela de Paracaidistas y Comandos: velamen con cuerdas y puñal apuntando hacia el velamen, sin la letra",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "comandos": {
+      "tipo": "emblema",
+      "referencia": "Puñal del emblema de la Escuela de Paracaidistas y Comandos, solo, hoja hacia arriba",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "exploracion": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Caballería: dos lanzas con banderolas cruzadas y cinta con moño",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "artilleria": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Artillería: dos cañones antiguos cruzados",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "ingenieros": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Ingenieros: torre de tres almenas con puerta de arco y mampostería simplificada",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "alto_mando": {
+      "tipo": "emblema",
+      "referencia": "Emblema del Estado Mayor General del Ejército: sol radiante sin cara",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "intendencia": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Intendencia: caduceo (igual en los dos bandos)",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "rancho": {
+      "tipo": "material",
+      "referencia": "Cocina de campaña rodante con chimenea",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "sanitarios": {
+      "tipo": "emblema",
+      "referencia": "Emblema del Escalafón de Médicos: vara de Esculapio",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "arsenales": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Arsenales: granada flamígera con llama en cuatro ramales",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "logistica": {
+      "tipo": "emblema",
+      "referencia": "Rueda de carro con rayos, viejo emblema del Tren",
+      "fuente": "Reglamento antiguo citado por Full Aventura"
+    }
+  },
+  "escuadras": {
+    "tiradores": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Infantería: dos fusiles con bayoneta y correa cruzados",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "exploristas": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Caballería: dos lanzas con banderolas cruzadas y cinta con moño",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "radio": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Comunicaciones: dos rayos quebrados cruzados",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "guardia": {
+      "tipo": "emblema",
+      "referencia": "Dos pistolas antiguas de chispa cruzadas (especialidad cuyo nombre no se pudo leer completo en el reglamento)",
+      "fuente": "RFP-70-04-I, cap. I (especialidad con nombre incompleto en la copia consultada)"
+    },
+    "sala": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Enfermeros: dos culebras enlazadas con una cruz",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "convoy": {
+      "tipo": "emblema",
+      "referencia": "Emblema de Conductores Motoristas: hélice de motor radial",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "laboratorio": {
+      "tipo": "emblema",
+      "referencia": "Emblema del Escalafón de Bioquímicos: probeta enlazada por una culebra",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "sala_de_guerra": {
+      "tipo": "emblema",
+      "referencia": "Botón de la Escuela Superior de Guerra, de borde estriado",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "mesa_de_los_siete": {
+      "tipo": "emblema",
+      "referencia": "Palmas de general: una rama de roble y una de laurel",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "apoyo": {
+      "tipo": "material",
+      "referencia": "Ametralladora MAG 7,62 mm sobre trípode, de perfil",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "equipo_de_asalto": {
+      "tipo": "material",
+      "referencia": "Granada de mano militar",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "tripulacion": {
+      "tipo": "propio",
+      "referencia": "Cabeza de tanquista de perfil con casco, orejera y antiparras (misma silueta que el juego propio)",
+      "fuente": "propio"
+    },
+    "pieza": {
+      "tipo": "material",
+      "referencia": "Obús de montaña Oto Melara 105/14 de perfil",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "municion": {
+      "tipo": "material",
+      "referencia": "Proyectil completo de 105 mm con su vaina",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "observacion": {
+      "tipo": "material",
+      "referencia": "Anteojos de campaña (prismáticos)",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "zapistas": {
+      "tipo": "material",
+      "referencia": "Pico y pala cruzados (herramientas de zapador)",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "patrulla": {
+      "tipo": "material",
+      "referencia": "Machete de monte en diagonal con su vaina",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "porteo": {
+      "tipo": "material",
+      "referencia": "Mula carguera de montaña con bultos, de perfil",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "guardia_de_la_mesa": {
+      "tipo": "material",
+      "referencia": "Sable corvo con vaina",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "centinelas": {
+      "tipo": "material",
+      "referencia": "Garita de centinela",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "escolta": {
+      "tipo": "material",
+      "referencia": "Casco militar de infantería de perfil",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "cocina": {
+      "tipo": "material",
+      "referencia": "Olla y cucharón de campaña",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "raciones": {
+      "tipo": "material",
+      "referencia": "Marmita individual militar con asa",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "reparto": {
+      "tipo": "material",
+      "referencia": "Bidón militar de 20 litros",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "evacuacion": {
+      "tipo": "material",
+      "referencia": "Camilla de campaña",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "deposito": {
+      "tipo": "material",
+      "referencia": "Cajón de munición con manijas",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "taller": {
+      "tipo": "material",
+      "referencia": "Llave fija y martillo cruzados",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "edecania_y_cifra": {
+      "tipo": "emblema",
+      "referencia": "Cordones de edecán: trenza con dos puntas",
+      "fuente": "RFP-70-04-I, cap. I"
+    },
+    "barraca": {
+      "tipo": "material",
+      "referencia": "Carpa de campaña",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "pertrechos": {
+      "tipo": "material",
+      "referencia": "Mochila militar de campaña",
+      "fuente": "silueta de memoria, sin plano"
+    },
+    "inteligencia": {
+      "tipo": "propio",
+      "referencia": "Ojo estilizado (sin equivalente argentino confirmado)",
+      "fuente": "propio"
+    },
+    "cifra": {
+      "tipo": "propio",
+      "referencia": "Candado cerrado (sin equivalente argentino confirmado)",
+      "fuente": "propio"
+    },
+    "analisis": {
+      "tipo": "propio",
+      "referencia": "Lupa con barras de informe (sin equivalente argentino confirmado)",
+      "fuente": "propio"
+    },
+    "enlace_con_los_pueblos": {
+      "tipo": "propio",
+      "referencia": "Dos eslabones enlazados (sin equivalente argentino confirmado)",
+      "fuente": "propio"
+    },
+    "capellania": {
+      "tipo": "propio",
+      "referencia": "Cruz latina sobre gradas (se evita la cruz teutónica reglamentaria porque en silueta se confunde)",
+      "fuente": "propio"
+    }
+  }
+}
