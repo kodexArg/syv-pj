@@ -97,7 +97,7 @@ El personaje existe dentro de *Subordinación y Valor*:
 
 ### Fuera de este módulo
 
-- El alcance de este módulo es **un único personaje**. Las agrupaciones de personajes (grupos, escuadras) y su simulación táctica pertenecen a otra herramienta del ecosistema; acá, a lo sumo, un personaje puede portar un tag opcional de pertenencia sin que el módulo lo defina.
+- La simulación táctica de las agrupaciones de personajes, que pertenece a otra herramienta del ecosistema. Este módulo describe cómo se componen las fuerzas (escuadras y [compañías tipo](resources/companias/_moc-companias.md)), no cómo se mueven ni combaten.
 - Implementación de la API en cualquier lenguaje, framework o pila tecnológica.
 - Persistencia concreta (motor de base, hosting, despliegue).
 - Autenticación, autorización, limitación de peticiones.

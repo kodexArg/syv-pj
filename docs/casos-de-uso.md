@@ -125,7 +125,7 @@ Cómo se completa una hoja desde el azar portable vive en [generacion-procedural
 
 ## §3 — Lo que el personaje NO hace
 
-`syv-pj` clasifica, almacena y entrega. No renderiza, no genera imágenes, no corre el motor de batalla, no compone grupos, no escribe prosa narrativa por sí solo.
+`syv-pj` clasifica, almacena y entrega. No renderiza, no genera imágenes, no corre el motor de batalla, no escribe prosa narrativa por sí solo.
 
 | Lo hace el personaje | Lo hace el consumidor |
 |---|---|
@@ -134,7 +134,7 @@ Cómo se completa una hoja desde el azar portable vive en [generacion-procedural
 | Persiste `historial[]` con hitos de solo añadir | Renderiza el historial como línea de tiempo o ficha de juego |
 | Expone atributos base `{cuerpo, mente, alma}` | Deriva `iniciativa`, `moral`, `fatiga` para el turno actual |
 | Declara los vínculos como tags `aliado/*` / `nemesis/*` / `lealtad/*` (prosa en su hito) | Usa esos vínculos para preparar tensiones dramáticas |
-| Entrega **un** personaje a la vez | Compone grupos y calcula cohesión y movimiento de unidad (vive en el motor de batalla) |
+| Describe la composición de las fuerzas: tropas, escuadras, compañías y ejércitos por defecto | Decide cuántas usa y dónde, y calcula cohesión y movimiento de unidad (vive en el motor de batalla) |
 
 ---
 
