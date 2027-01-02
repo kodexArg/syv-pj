@@ -262,19 +262,38 @@ El consumidor decide cuántas usa y dónde.
 
 - **Cadena de piezas**: puesto (tipo de tropa) → escuadra → pelotón → compañía → ejército.
   Cada pieza se define una sola vez y la de arriba la cita por slug.
-- **Puesto**: un tipo de tropa. Cita un rango y una profesión; no repite sus requisitos.
+- **Puesto**: un tipo de tropa. Es el cargo: cita un rango y una profesión, no repite sus
+  requisitos y suma los propios en `requires`. Lo que pide cada puesto, ya sumado, se lee en
+  `resources/companias/_puestos.md`, que arma `_tools/puestos_de_companias.py`.
+- **Puesto clave y personaje**: el puesto clave (`clave: true`) lleva nombre propio y siempre
+  tiene personaje; lo es quien conduce una compañía, un pelotón o una escuadra, y el
+  especialista que no se reemplaza. **En la Plana Mayor tienen personaje todos**, ayudantes y
+  tropa incluidos (`personajes: todos`); en las demás compañías, solo los puestos clave
+  (`personajes: claves`), y el resto es tropa de apoyo que se cuenta y no se nombra. Canon de
+  Gabriel.
 - **Compañía tipo**: la plantilla de un tipo de compañía, con sus pelotones, sus escuadras y
   su mando. No nombra a nadie. Vive en `resources/companias/<faccion>/<tipo>.md`; el mismo tipo
-  lleva el mismo nombre de archivo en los dos ejércitos. Cerrada: `alto_mando`; en el catálogo,
-  `intendencia`, `sanitarios`, `arsenales`, `logistica` y, solo en el Rojo, `rancho`.
+  lleva el mismo nombre de archivo en los dos ejércitos. El Cuartel General: `alto_mando`,
+  `intendencia`, `sanitarios`, `arsenales`, `logistica` y, solo en el Rojo, `rancho`. La
+  infantería: `motorizada` y `mecanizada`.
 - **Ejército por defecto**: la conformación clásica de la Confederación y la del Ejército
   Rojo, como lista de compañías tipo.
 
 ### Quién conduce qué
 
-Cabo, Cabo Primero o Sargento → escuadra (hasta 7, 11 y 16). Teniente o Líder Revolucionario →
-pelotón. Una compañía son dos pelotones y la conduce el teniente de su primer pelotón. El
-Capitán conduce el cuerpo entero desde el Cuartel General.
+**Los puestos de mando llevan el mismo nombre en los dos ejércitos**: Jefe de Compañía, Jefe
+de Pelotón y Jefe de Escuadra en las armas; Jefe de Cocina, de Depósito, de Taller, de Convoy
+o de Sala en los servicios. El puesto es el cargo; el rango dice quién lo ocupa.
+
+- **Confederación**: Cabo, Cabo Primero o Sargento → escuadra (hasta 7, 11 y 16). Teniente →
+  pelotón. Una compañía son dos pelotones y la conduce el teniente de su primer pelotón. El
+  Capitán conduce el cuerpo entero desde el Cuartel General. Los tenientes hicieron la
+  Academia Militar (`entrenamiento/md/2`); el Capitán es oficial de estado mayor.
+- **Ejército Rojo**: el Jefe de Escuadra y el Jefe de Compañía son Líderes Revolucionarios sin
+  rango fijo ni instrucción militar exigida. A cada uno lo acompaña un militar: el **Cabo** en
+  la escuadra y el **Jefe de Pelotón**, un Adjunto con formación de combate, en la compañía.
+  Es el mismo reparto que hay entre el Comandante y el Subcomandante. Los servicios los
+  conducen Adjuntos, que hicieron el curso de su campo, y sus escuadras, un Cabo.
 
 **Compañía Nro. 1, la excepción de tamaño**: 120 personas en la Confederación y 250 en el
 Ejército Rojo, con más de dos pelotones. Canon de Gabriel.
@@ -300,7 +319,8 @@ Canon de Gabriel. Define puestos, nunca personas.
   Partido por contribuciones importantes. Suele ser una persona excepcional en su campo, que
   puede coincidir o no con su profesión.
 - **Al jefe de escuadra** solo se le pide ser Líder Revolucionario y tener buena Mente y
-  buena Alma. No se le exige instrucción militar.
+  buena Alma. No se le exige instrucción militar: en la plantilla es un puesto sin rango ni
+  profesión, y a su lado va un Cabo.
 - **El Comisario del Partido nunca es un Líder Revolucionario.** Es el par del Inquisidor:
   no vela por el Anatema, sino por que los Líderes den la talla, y puede desplazarlos del
   cargo. Pertenece a una facción medular del Partido que vela por la Ética Comunista y casi
@@ -327,6 +347,24 @@ Canon de Gabriel. Define puestos, nunca personas.
 Un cuerpo son las compañías del Cuartel General —cinco en la Confederación, seis en el
 Ejército Rojo— y, al menos, veinte de infantería especializada, con escuadras tipificadas de 7, 11 o 16. El Cuartel
 General da de comer a la reserva y arma la ración de todo el ejército.
+
+**Tipos de infantería cerrados**, con el mismo nombre en los dos ejércitos: **Motorizada**, que
+viaja en vehículo a rueda y baja a pelear a pie, y **Mecanizada**, que combate desde su
+blindado a oruga. Los nombres son canon de Gabriel; la distinción entre rueda y oruga sigue al
+Ejército Argentino.
+
+Las dos tienen la misma forma: 82 personas en dos pelotones, cada uno con tres escuadras de
+tiradores de 11 y una de apoyo de 7. La escuadra es igual en los dos ejércitos, salvo quién la
+conduce; lo que cambia de un tipo al otro es cuántos lleva de cada función.
+
+**Puestos de la tropa especializada.** El nombre sale del uso, como un esperanto: una raíz que
+entienden todos y la terminación *-ista*. Son cinco, iguales en los dos ejércitos:
+**Asaltista** (entra primero), **Metrallista** (fija al enemigo con armas de apoyo),
+**Explorista** (encuentra al enemigo y lee el terreno; pide `habilidad/im/1`), **Motorista**
+(maneja el vehículo a rueda) y **Tanquista** (tripula el blindado a oruga). El criterio es
+canon de Gabriel, que descartó «Puntero» y «Baqueano»; los cinco nombres son de este módulo.
+En la Confederación, la tropa especializada hizo además el curso de su función
+(`entrenamiento/em/2`).
 
 ### Cuartel General: Compañía Nro. 1 de la Confederación
 
@@ -359,12 +397,15 @@ Canon de Gabriel. Define puestos, nunca personas.
 
 ## Decisiones abiertas (no escribir como cerradas hasta que el líder confirme)
 
-- **Nombres de las compañías de infantería**: sin definir.
-- **Compañías de servicios del Ejército Rojo**: los nombres están cerrados. Falta confirmar que
-  las conduzcan Adjuntos, que un Cabo conduzca escuadras de 11 y la composición de Intendencia.
-- **Rango del Jefe de Escuadra rojo**: Líder Revolucionario es un reconocimiento, no un rango.
-  Falta el rango de quien conduce una escuadra de armas. Hasta entonces, el catálogo de rangos
-  conserva `lider_revolucionario`.
+- **Los demás tipos de infantería**: cerrados Motorizada y Mecanizada. En propuesta, de Monte,
+  de Montaña, Aerotransportada y Comandos. Falta también cuántas compañías hay de cada tipo.
+- **La escuadra tipo de 16** (`resources/escuadras/`), que usa Cadena de Mando, conserva al
+  Líder Revolucionario como puesto 1, al Comisario como puesto 2 y el nombre «Puntero». Las
+  compañías tipo ya no: ahí el jefe es el Jefe de Escuadra, el Comisario no va en la escuadra
+  y el explorador se llama Explorista. Falta llevar ese cambio a la escuadra tipo, a sus
+  especialidades y al catálogo de rangos, que conserva `lider_revolucionario`.
+- **Compañías de servicios**: los tamaños y el reparto en pelotones no fueron confirmados por
+  Gabriel, tampoco la composición de la Intendencia roja.
 - **Rangos que usan las compañías tipo**: Capitán, Teniente Primero, Capellán Mayor, Priora y
   Adjunto viven en `rangos_propios` de cada plantilla. Falta llevarlos a `resources/rangos/`.
 - **`ventaja`**: el viejo tipo "recompensa positiva al azar sin `requires`" ya

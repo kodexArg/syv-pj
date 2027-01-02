@@ -39,7 +39,7 @@ def _puestos(compania: dict) -> list[dict]:
 
 def _existe(tag: str) -> bool:
     partes = tag.split("/")
-    if partes[0] == "habilidad":
+    if partes[0] in ("habilidad", "entrenamiento"):
         return (RESOURCES / "catalogos/habilidad" / f"{partes[1]}.md").exists() and partes[2] in "123"
     return partes[0] == "titulo" and (RESOURCES / "catalogos/titulo" / f"{partes[1]}.md").exists()
 
@@ -83,6 +83,38 @@ def test_compania(ruta: Path):
     for x in [*c["rangos_propios"], *puestos]:
         for tag in x.get("requires", {}).get("require_all", []):
             assert _existe(tag), tag
+
+
+@pytest.mark.parametrize("ruta", ARCHIVOS, ids=lambda p: f"{p.parent.name}/{p.stem}")
+def test_quien_tiene_personaje(ruta: Path):
+    """La Plana Mayor entera tiene personaje; en las demás, los puestos clave."""
+    c = _frontmatter(ruta)
+    assert c["personajes"] == ("todos" if ruta.stem == "alto_mando" else "claves")
+    for p in c["pelotones"]:
+        assert p.get("jefe", {"clave": True}).get("clave"), p["nombre"]
+        for e in p["escuadras"]:
+            assert e["puestos"][0].get("clave"), f"{p['nombre']}/{e['nombre']}: quien conduce es clave"
+
+
+def test_al_jefe_de_escuadra_rojo_no_se_le_pide_instruccion_militar():
+    rojas = [q for p in ARCHIVOS if p.parent.name == "ejercito_rojo" for q in _puestos(_frontmatter(p))]
+    jefes = [q for q in rojas if q["puesto"] == "Jefe de Escuadra"]
+    assert jefes
+    for q in jefes:
+        assert (q["rango"], q["profesion"], q["lider_revolucionario"]) == (None, None, "exige")
+        assert "require_all" not in q["requires"] and set(q["requires"]["atributos"]) == {"mente", "alma"}
+
+
+def test_las_mismas_companias_en_los_dos_ejercitos():
+    por_faccion = {f: {p.stem for p in ARCHIVOS if p.parent.name == f} for f in ("fuerzas_armadas", "ejercito_rojo")}
+    assert por_faccion["ejercito_rojo"] - por_faccion["fuerzas_armadas"] == {"rancho"}
+    assert not por_faccion["fuerzas_armadas"] - por_faccion["ejercito_rojo"]
+
+
+def test_el_listado_de_puestos_esta_al_dia():
+    import puestos_de_companias
+
+    assert puestos_de_companias.DESTINO.read_text(encoding="utf-8") == puestos_de_companias.armar()
 
 
 def test_el_comisario_nunca_es_lider_revolucionario():

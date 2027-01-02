@@ -7,31 +7,32 @@ numero: 2
 total: 88
 conduce: Teniente de Intendencia
 depende_de: Capellán Mayor
+personajes: claves
 tags: ["catalogo/compania", "faccion/fuerzas_armadas"]
 rangos_propios: []
 pelotones:
 - nombre: Cocinas
   conduce: Teniente de Intendencia
-  jefe: {puesto: Teniente de Intendencia, rango: teniente, profesion: ranchero}
+  jefe: {puesto: Teniente de Intendencia, rango: teniente, profesion: intendente, clave: true, requires: {require_all: [entrenamiento/md/2]}}
   escuadras:
   - nombre: Cocina
     veces: 6
     puestos:
-    - {puesto: Cabo, rango: cabo, profesion: ranchero}
+    - {puesto: Jefe de Cocina, rango: cabo, profesion: ranchero, clave: true}
     - {puesto: Ranchero, cantidad: 6, rango: null, profesion: ranchero}
 - nombre: Raciones
   conduce: Teniente de Raciones
-  jefe: {puesto: Teniente de Raciones, rango: teniente, profesion: ranchero}
+  jefe: {puesto: Teniente de Raciones, rango: teniente, profesion: ranchero, clave: true, requires: {require_all: [entrenamiento/md/2]}}
   escuadras:
   - nombre: Raciones
     veces: 3
     puestos:
-    - {puesto: Cabo Primero, rango: cabo_primero, profesion: ranchero}
+    - {puesto: Jefe de Raciones, rango: cabo_primero, profesion: ranchero, clave: true}
     - {puesto: Ranchero, cantidad: 10, rango: null, profesion: ranchero}
   - nombre: Reparto
     veces: 1
     puestos:
-    - {puesto: Cabo Primero, rango: cabo_primero, profesion: conductor}
+    - {puesto: Jefe de Reparto, rango: cabo_primero, profesion: conductor, clave: true}
     - {puesto: Conductor, cantidad: 10, rango: null, profesion: conductor}
 ---
 
@@ -39,4 +40,6 @@ pelotones:
 
 **Intendencia**, la Compañía Nro. 2: 88 personas. Da de comer caliente al Cuartel General y a la reserva, y arma la ración de todo el ejército.
 
-Su par es [la del otro ejército](../ejercito_rojo/intendencia.md). Cómo se lee: [_moc-companias](../_moc-companias.md).
+Tienen personaje los dos tenientes y los jefes de cocina, de raciones y de reparto. El resto es tropa de apoyo: se cuenta, no se nombra.
+
+Su par es [la del otro ejército](../ejercito_rojo/intendencia.md); la cocina roja está en [Rancho](../ejercito_rojo/rancho.md). Cómo se lee: [_moc-companias](../_moc-companias.md). Lo que pide cada puesto: [_puestos](../_puestos.md).
