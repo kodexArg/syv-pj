@@ -640,19 +640,16 @@ def icono_apoyo():
 
 
 def icono_porteo():
-    """Parihuela / carga atada sobre dos varas largas horizontales para llevar a pulso."""
-    vara = rect_redondeado(-0.96, -0.44, 0.96, -0.24, 0.07)
-    empunaduras = unary_union([
-        rect_redondeado(-0.84, -0.54, -0.70, -0.14, 0.04),
-        rect_redondeado(0.70, -0.54, 0.84, -0.14, 0.04),
+    """Porteador de perfil, inclinado, con un bulto grande a la espalda."""
+    cuerpo = unary_union([
+        trazo([(0.30, 0.38), (0.02, -0.22)], 0.27),
+        trazo([(0.02, -0.22), (0.34, -0.50), (0.24, -0.94)], 0.19),
+        trazo([(0.02, -0.22), (-0.16, -0.56), (-0.46, -0.90)], 0.19),
+        trazo([(0.34, 0.30), (0.62, 0.02)], 0.15),
     ])
-    # Bulto grande y alto apoyado sobre las varas, con correas diagonales/verticales
-    bulto = rect_redondeado(-0.54, -0.16, 0.54, 0.58, 0.10)
-    correas = unary_union([
-        box(-0.28, -0.20, -0.16, 0.62),
-        box(0.16, -0.20, 0.28, 0.62),
-    ])
-    return unary_union([vara, empunaduras, bulto.difference(correas)])
+    bulto = affinity.rotate(rect_redondeado(-0.80, -0.12, -0.10, 0.84, 0.09), -24, origin=(-0.45, 0.36))
+    correa = affinity.rotate(box(-0.90, 0.32, 0.0, 0.42), -24, origin=(-0.45, 0.36))
+    return unary_union([cruzar(bulto.difference(correa), cuerpo), disco(0.52, 0.66, 0.20)])
 
 
 def icono_equipo_de_asalto():
@@ -672,23 +669,18 @@ def icono_equipo_de_asalto():
 
 
 def icono_tripulacion():
-    """Casco de tanquista de perfil con orejera circular y antiparras en la frente."""
-    # Perfil mirando a la derecha: cúpula acolchada, nuca baja y orejera
-    cupula = disco(-0.06, 0.10, 0.68)
-    recorte_cara = Polygon([(0.16, -0.70), (0.95, -0.70), (0.95, 0.04), (0.34, 0.04), (0.20, -0.36)])
-    nuca = Polygon([(-0.72, 0.06), (-0.76, -0.58), (-0.28, -0.70), (-0.16, -0.18)]).buffer(0.05)
-    # Visera / borde frontal + antiparras sobresaliendo en la frente
-    antiparras = rect_redondeado(0.32, 0.10, 0.84, 0.42, 0.10)
-    lente = rect_redondeado(0.48, 0.17, 0.74, 0.35, 0.05)
-    # Cinta elástica de las antiparras (corte sutil en la sien) y gran auricular en la oreja
-    casco = unary_union([cupula, nuca]).difference(recorte_cara)
-    casco = unary_union([casco, antiparras]).difference(lente)
-    # Orejera / auricular grande de intercomunicador sobre el perfil (con anillo calado)
-    hueco_oreja = disco(-0.08, -0.16, 0.30)
-    orejera = disco(-0.08, -0.16, 0.24).difference(disco(-0.08, -0.16, 0.10))
-    # Micrófono corto hacia la derecha
-    micro = trazo([(0.14, -0.26), (0.48, -0.44)], 0.10, punta="round")
-    return unary_union([casco.difference(hueco_oreja), orejera, micro])
+    """Cabeza de tanquista de perfil: casco con orejera grande, antiparras y cara."""
+    cara = Polygon([
+        (-0.10, 0.10), (0.56, 0.10), (0.56, -0.10), (0.74, -0.34), (0.58, -0.38),
+        (0.58, -0.70), (0.44, -0.82), (0.14, -0.82), (0.06, -1.00), (-0.50, -1.00), (-0.50, -0.30),
+    ]).buffer(0.03)
+    cupula = disco(-0.04, 0.16, 0.72).intersection(box(-1, 0.10, 1, 1))
+    faldon = rect_redondeado(-0.76, -0.66, 0.16, 0.30, 0.16)
+    visera = rect_redondeado(0.20, 0.10, 0.84, 0.44, 0.10)
+    lente = rect_redondeado(0.42, 0.18, 0.74, 0.36, 0.05)
+    casco = unary_union([cupula, faldon, visera]).difference(lente)
+    casco = casco.difference(disco(-0.26, -0.18, 0.34).difference(disco(-0.26, -0.18, 0.26)))
+    return cruzar(cara, casco.difference(disco(-0.26, -0.18, 0.11)))
 
 
 def icono_radio():
@@ -755,13 +747,12 @@ def icono_zapistas():
 
 
 def icono_mesa_de_los_siete():
-    """Mesa redonda central rodeada por siete asientos iguales."""
-    mesa = anillo(0.0, 0.0, 0.44, 0.20)
-    asientos = [
-        disco(0.72 * sin(2 * pi * k / 7), 0.72 * cos(2 * pi * k / 7), 0.18)
-        for k in range(7)
-    ]
-    return unary_union([mesa, *asientos])
+    """Mesa redonda maciza con siete asientos curvos alrededor, vista desde arriba."""
+    cortes = unary_union([
+        trazo([(0, 0), (1.3 * sin(a), 1.3 * cos(a))], 0.19, punta="flat")
+        for a in (2 * pi * (k + 0.5) / 7 for k in range(7))
+    ])
+    return unary_union([disco(0, 0, 0.56), anillo(0, 0, 0.98, 0.70).difference(cortes)])
 
 
 def icono_edecania_y_cifra():
@@ -957,15 +948,15 @@ PESO = {
 COMPANIAS = [
     ("motorizada", "Motorizada", ("fuerzas_armadas", "ejercito_rojo")),
     ("mecanizada", "Mecanizada", ("fuerzas_armadas", "ejercito_rojo")),
-    ("monte", "Monte", ("fuerzas_armadas", "ejercito_rojo")),
-    ("montana", "Montaña", ("fuerzas_armadas", "ejercito_rojo")),
+    ("monte", "De Monte", ("fuerzas_armadas", "ejercito_rojo")),
+    ("montana", "De Montaña", ("fuerzas_armadas", "ejercito_rojo")),
     ("aerotransportada", "Aerotransportada", ("fuerzas_armadas", "ejercito_rojo")),
     ("comandos", "Comandos", ("fuerzas_armadas", "ejercito_rojo")),
     ("tanques", "Tanques", ("fuerzas_armadas", "ejercito_rojo")),
     ("exploracion", "Exploración", ("fuerzas_armadas", "ejercito_rojo")),
     ("artilleria", "Artillería", ("fuerzas_armadas", "ejercito_rojo")),
     ("ingenieros", "Ingenieros", ("fuerzas_armadas", "ejercito_rojo")),
-    ("alto_mando", "Alto Mando", ("fuerzas_armadas", "ejercito_rojo")),
+    ("alto_mando", "Plana Mayor", ("fuerzas_armadas", "ejercito_rojo")),
     ("intendencia", "Intendencia", ("fuerzas_armadas", "ejercito_rojo")),
     ("rancho", "Rancho", ("ejercito_rojo",)),
     ("sanitarios", "Sanitarios", ("fuerzas_armadas", "ejercito_rojo")),
