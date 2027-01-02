@@ -31,11 +31,10 @@ Lo que pide cada puesto, con su rango, su profesión, sus habilidades y sus curs
 - **`conduce`** es quién manda el pelotón; **`responde_a`**, a quién obedece. Sin `responde_a`, obedece a quien conduce el escalón de arriba.
 - **`depende_de`** es el puesto de Alto Mando al que responde la compañía entera.
 - **`jefe`** es una persona más, fuera de las escuadras. Falta cuando conduce alguien ya contado en otra escuadra.
-- **`veces`** repite la escuadra; **`cantidad`**, el puesto.
-- **`rango`** es lo que la persona manda y **`profesion`**, lo que sabe: son slugs de [rangos](../rangos/_moc-rangos.md) y [profesiones](../profesiones/_moc-profesiones.md), y lo que pide cada uno se suma. `null` es que el puesto no lo fija.
+- **`escuadras`**, arriba, define cada escuadra una sola vez, con su slug; cada pelotón la cita con `escuadra` y **`veces`** la repite. **`cantidad`** repite el puesto.
+- **`estado`** es `aprobada` o `propuesta`. Una `propuesta` dice en **`falta_confirmar`** qué parte no decidió Gabriel; el consumidor elige si la usa. En una `aprobada`, esa lista va vacía.
+- **`rango`** es lo que la persona manda y **`profesion`**, lo que sabe: son slugs de [rangos](../rangos/_moc-rangos.md) y [profesiones](../profesiones/_moc-profesiones.md), y lo que pide cada uno se suma. `null` acepta cualquiera: el puesto no lo fija y no hay nada que completar.
 - **`faccion`** aparece cuando el rango es de otra facción: la Priora y sus Hermanas son de la Iglesia.
-- **`requires`** es lo que pide el puesto además de su rango y su profesión. Una entrada `habilidad/<campo>/<n>` es el nivel real; una `entrenamiento/<campo>/<n>`, el curso hecho.
+- **`requires`** es lo que pide el puesto además de su rango y su profesión. Una entrada `habilidad/<campo>/<n>` es el nivel real; una `entrenamiento/<campo>/<n>`, el curso hecho; con `no:` adelante, lo prohíbe. Así se pide o se niega el título de [Líder Revolucionario](../catalogos/titulo/lider_revolucionario.md).
 - **`clave`** marca el puesto clave: lleva nombre propio y siempre tiene personaje. Lo es quien conduce una compañía, un pelotón o una escuadra, y el especialista que no se reemplaza.
 - **`personajes`** dice quiénes tienen personaje en la compañía: `todos` en la Plana Mayor, ayudantes y tropa incluidos; `claves` en las demás, donde el resto es tropa de apoyo que se cuenta y no se nombra.
-- **`rangos_propios`** son rangos que la compañía usa y que todavía no están en el catálogo de rangos.
-- **`lider_revolucionario`** dice si el puesto exige ese reconocimiento: `exige`, `opcional` o `nunca`.

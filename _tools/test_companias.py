@@ -11,6 +11,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from puestos_de_companias import expandir
+
 RESOURCES = Path(__file__).resolve().parents[1] / "resources"
 TAMANOS = {3, 7, 11, 16}
 PELOTON_MAX = 50
@@ -18,6 +20,20 @@ PELOTON_MAX = 50
 
 def _frontmatter(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8").split("---", 2)[1])
+
+
+CLAVES = {
+    "compania": {"title", "slug", "nombre", "faccion", "numero", "total", "conduce", "depende_de", "personajes", "tags",
+                 "estado", "falta_confirmar", "escuadras", "pelotones"},
+    "peloton": {"nombre", "conduce", "responde_a", "jefe", "escuadras"},
+    "escuadra": {"nombre", "responde_a", "puestos"},
+    "cita": {"escuadra", "veces"},
+    "puesto": {"puesto", "cantidad", "rango", "faccion", "profesion", "clave", "requires", "a_cargo", "hace"},
+}
+
+
+def _compania(path: Path) -> dict:
+    return expandir(_frontmatter(path))
 
 
 ARCHIVOS = sorted((RESOURCES / "companias").glob("*/*.md"))
@@ -38,10 +54,29 @@ def _puestos(compania: dict) -> list[dict]:
 
 
 def _existe(tag: str) -> bool:
-    partes = tag.split("/")
+    partes = tag.removeprefix("no:").split("/")
     if partes[0] in ("habilidad", "entrenamiento"):
         return (RESOURCES / "catalogos/habilidad" / f"{partes[1]}.md").exists() and partes[2] in "123"
     return partes[0] == "titulo" and (RESOURCES / "catalogos/titulo" / f"{partes[1]}.md").exists()
+
+
+@pytest.mark.parametrize("ruta", ARCHIVOS, ids=lambda p: f"{p.parent.name}/{p.stem}")
+def test_forma_del_archivo(ruta: Path):
+    """Solo claves conocidas, cada escuadra definida una vez y citada, y el estado dicho."""
+    c = _frontmatter(ruta)
+    assert set(c) <= CLAVES["compania"]
+    definidas = list(c["escuadras"].values())
+    assert all(a != b for i, a in enumerate(definidas) for b in definidas[:i]), "escuadra repetida"
+    assert {x["escuadra"] for p in c["pelotones"] for x in p["escuadras"]} == set(c["escuadras"])
+    for p in c["pelotones"]:
+        assert set(p) <= CLAVES["peloton"]
+        assert all(set(x) == CLAVES["cita"] for x in p["escuadras"])
+    for e in definidas:
+        assert set(e) <= CLAVES["escuadra"]
+    for q in [p["jefe"] for p in c["pelotones"] if "jefe" in p] + [q for e in definidas for q in e["puestos"]]:
+        assert set(q) <= CLAVES["puesto"], q
+    assert c["estado"] in ("aprobada", "propuesta")
+    assert bool(c["falta_confirmar"]) == (c["estado"] == "propuesta")
 
 
 def test_hay_companias():
@@ -50,7 +85,7 @@ def test_hay_companias():
 
 @pytest.mark.parametrize("ruta", ARCHIVOS, ids=lambda p: f"{p.parent.name}/{p.stem}")
 def test_compania(ruta: Path):
-    c = _frontmatter(ruta)
+    c = _compania(ruta)
     assert (c["faccion"], c["slug"]) == (ruta.parent.name, ruta.stem)
 
     total = 0
@@ -70,17 +105,13 @@ def test_compania(ruta: Path):
     assert {x for x in citados if x} <= {q["puesto"] for q in puestos}
 
     if "depende_de" in c:
-        mando = _frontmatter(ruta.with_name("alto_mando.md"))
+        mando = _compania(ruta.with_name("alto_mando.md"))
         assert c["depende_de"] in {q["puesto"] for q in _puestos(mando)}
 
-    propios = {(r.get("faccion", c["faccion"]), r["slug"]) for r in c["rangos_propios"]}
-    for faccion, slug in propios:
-        assert slug not in RANGOS[faccion], f"{slug} ya está en el catálogo de rangos"
     for q in puestos:
-        rango = (q.get("faccion", c["faccion"]), q["rango"])
-        assert q["rango"] is None or rango in propios or q["rango"] in RANGOS[rango[0]], q
+        assert q["rango"] is None or q["rango"] in RANGOS[q.get("faccion", c["faccion"])], q
         assert q["profesion"] is None or (RESOURCES / "profesiones" / f"{q['profesion']}.md").exists(), q
-    for x in [*c["rangos_propios"], *puestos]:
+    for x in puestos:
         for tag in x.get("requires", {}).get("require_all", []):
             assert _existe(tag), tag
 
@@ -88,7 +119,7 @@ def test_compania(ruta: Path):
 @pytest.mark.parametrize("ruta", ARCHIVOS, ids=lambda p: f"{p.parent.name}/{p.stem}")
 def test_quien_tiene_personaje(ruta: Path):
     """La Plana Mayor entera tiene personaje; en las demás, los puestos clave."""
-    c = _frontmatter(ruta)
+    c = _compania(ruta)
     assert c["personajes"] == ("todos" if ruta.stem == "alto_mando" else "claves")
     for p in c["pelotones"]:
         assert p.get("jefe", {"clave": True}).get("clave"), p["nombre"]
@@ -97,12 +128,13 @@ def test_quien_tiene_personaje(ruta: Path):
 
 
 def test_al_jefe_de_escuadra_rojo_no_se_le_pide_instruccion_militar():
-    rojas = [q for p in ARCHIVOS if p.parent.name == "ejercito_rojo" for q in _puestos(_frontmatter(p))]
+    rojas = [q for p in ARCHIVOS if p.parent.name == "ejercito_rojo" for q in _puestos(_compania(p))]
     jefes = [q for q in rojas if q["puesto"] == "Jefe de Escuadra"]
     assert jefes
     for q in jefes:
-        assert (q["rango"], q["profesion"], q["lider_revolucionario"]) == (None, None, "exige")
-        assert "require_all" not in q["requires"] and set(q["requires"]["atributos"]) == {"mente", "alma"}
+        assert (q["rango"], q["profesion"]) == (None, None)
+        assert q["requires"]["require_all"] == ["titulo/lider_revolucionario"]
+        assert set(q["requires"]["atributos"]) == {"mente", "alma"}
 
 
 def test_las_mismas_companias_en_los_dos_ejercitos():
@@ -118,5 +150,7 @@ def test_el_listado_de_puestos_esta_al_dia():
 
 
 def test_el_comisario_nunca_es_lider_revolucionario():
-    rojas = [q for p in ARCHIVOS if p.parent.name == "ejercito_rojo" for q in _puestos(_frontmatter(p))]
-    assert {q["lider_revolucionario"] for q in rojas if q["puesto"] == "Comisario"} == {"nunca"}
+    rojas = [q for p in ARCHIVOS if p.parent.name == "ejercito_rojo" for q in _puestos(_compania(p))]
+    comisarios = [q for q in rojas if q["puesto"] == "Comisario"]
+    assert comisarios
+    assert all("no:titulo/lider_revolucionario" in q["requires"]["require_all"] for q in comisarios)

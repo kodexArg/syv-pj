@@ -8,48 +8,42 @@ conduce: Jefe de Compañía
 depende_de: Capitán
 personajes: claves
 tags: ["catalogo/compania", "faccion/fuerzas_armadas"]
-rangos_propios: []
+estado: propuesta
+falta_confirmar:
+- el tamaño de la compañía
+- la composición de sus escuadras
+- los nombres de la tropa especializada
+- las habilidades y los cursos que pide cada puesto
+escuadras:
+  tiradores:
+    nombre: Tiradores
+    puestos:
+    - {puesto: Jefe de Escuadra, rango: cabo_primero, profesion: soldado, clave: true}
+    - {puesto: Cabo, rango: cabo, profesion: soldado, clave: true}
+    - {puesto: Asaltista, cantidad: 3, rango: soldado_linea, profesion: soldado, requires: {require_all: [entrenamiento/em/2]}}
+    - {puesto: Metrallista, cantidad: 3, rango: soldado_linea, profesion: soldado, requires: {require_all: [entrenamiento/em/2]}}
+    - {puesto: Explorista, rango: soldado_linea, profesion: soldado, requires: {require_all: [habilidad/im/1, entrenamiento/em/2]}}
+    - {puesto: Tanquista, cantidad: 2, rango: soldado_linea, profesion: soldado, requires: {require_all: [habilidad/tc/1, entrenamiento/em/2]}}
+  apoyo:
+    nombre: Apoyo
+    puestos:
+    - {puesto: Jefe de Escuadra, rango: cabo, profesion: soldado, clave: true}
+    - {puesto: Metrallista, cantidad: 3, rango: soldado_linea, profesion: soldado, requires: {require_all: [entrenamiento/em/2]}}
+    - {puesto: Tanquista, cantidad: 2, rango: soldado_linea, profesion: soldado, requires: {require_all: [habilidad/tc/1, entrenamiento/em/2]}}
+    - {puesto: Camillero, rango: soldado_linea, profesion: camillero}
 pelotones:
 - nombre: Primer pelotón
   conduce: Jefe de Compañía
   jefe: {puesto: Jefe de Compañía, rango: teniente, profesion: soldado, clave: true, requires: {require_all: [entrenamiento/md/2]}}
   escuadras:
-  - nombre: Tiradores
-    veces: 3
-    puestos:
-    - {puesto: Jefe de Escuadra, rango: cabo_primero, profesion: soldado, clave: true}
-    - {puesto: Cabo, rango: cabo, profesion: soldado, clave: true}
-    - {puesto: Asaltista, cantidad: 3, rango: soldado_linea, profesion: soldado, requires: {require_all: [entrenamiento/em/2]}}
-    - {puesto: Metrallista, cantidad: 3, rango: soldado_linea, profesion: soldado, requires: {require_all: [entrenamiento/em/2]}}
-    - {puesto: Explorista, rango: soldado_linea, profesion: soldado, requires: {require_all: [habilidad/im/1, entrenamiento/em/2]}}
-    - {puesto: Tanquista, cantidad: 2, rango: soldado_linea, profesion: soldado, requires: {require_all: [habilidad/tc/1, entrenamiento/em/2]}}
-  - nombre: Apoyo
-    veces: 1
-    puestos:
-    - {puesto: Jefe de Escuadra, rango: cabo, profesion: soldado, clave: true}
-    - {puesto: Metrallista, cantidad: 3, rango: soldado_linea, profesion: soldado, requires: {require_all: [entrenamiento/em/2]}}
-    - {puesto: Tanquista, cantidad: 2, rango: soldado_linea, profesion: soldado, requires: {require_all: [habilidad/tc/1, entrenamiento/em/2]}}
-    - {puesto: Camillero, rango: soldado_linea, profesion: camillero}
+  - {escuadra: tiradores, veces: 3}
+  - {escuadra: apoyo, veces: 1}
 - nombre: Segundo pelotón
   conduce: Jefe de Pelotón
   jefe: {puesto: Jefe de Pelotón, rango: teniente, profesion: soldado, clave: true, requires: {require_all: [entrenamiento/md/2]}}
   escuadras:
-  - nombre: Tiradores
-    veces: 3
-    puestos:
-    - {puesto: Jefe de Escuadra, rango: cabo_primero, profesion: soldado, clave: true}
-    - {puesto: Cabo, rango: cabo, profesion: soldado, clave: true}
-    - {puesto: Asaltista, cantidad: 3, rango: soldado_linea, profesion: soldado, requires: {require_all: [entrenamiento/em/2]}}
-    - {puesto: Metrallista, cantidad: 3, rango: soldado_linea, profesion: soldado, requires: {require_all: [entrenamiento/em/2]}}
-    - {puesto: Explorista, rango: soldado_linea, profesion: soldado, requires: {require_all: [habilidad/im/1, entrenamiento/em/2]}}
-    - {puesto: Tanquista, cantidad: 2, rango: soldado_linea, profesion: soldado, requires: {require_all: [habilidad/tc/1, entrenamiento/em/2]}}
-  - nombre: Apoyo
-    veces: 1
-    puestos:
-    - {puesto: Jefe de Escuadra, rango: cabo, profesion: soldado, clave: true}
-    - {puesto: Metrallista, cantidad: 3, rango: soldado_linea, profesion: soldado, requires: {require_all: [entrenamiento/em/2]}}
-    - {puesto: Tanquista, cantidad: 2, rango: soldado_linea, profesion: soldado, requires: {require_all: [habilidad/tc/1, entrenamiento/em/2]}}
-    - {puesto: Camillero, rango: soldado_linea, profesion: camillero}
+  - {escuadra: tiradores, veces: 3}
+  - {escuadra: apoyo, veces: 1}
 ---
 
 # Compañía tipo — Mecanizada, Confederación Argentina

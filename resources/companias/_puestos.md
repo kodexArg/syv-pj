@@ -12,12 +12,14 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 
 - **Habilidades** es el nivel real en cada [campo](../catalogos/habilidad/_moc-habilidades.md): I ayuda, II ejerce, III dirige.
 - **Cursos** es el entrenamiento hecho: la Academia Militar, la carrera o el curso de la función.
-- **Además** reúne títulos, mínimos de atributo y el reconocimiento de Líder Revolucionario.
+- **Además** reúne títulos y mínimos de atributo.
 - **En negrita**, los puestos clave: llevan nombre propio y siempre tienen personaje. En la Plana Mayor tienen personaje todos.
 
 ## Confederación Argentina
 
 ### [Plana Mayor](fuerzas_armadas/alto_mando.md) — 120 personas
+
+Estado: propuesta.
 
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
@@ -45,6 +47,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 
 ### [Intendencia](fuerzas_armadas/intendencia.md) — 88 personas
 
+Estado: propuesta.
+
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
 | **Teniente de Intendencia** | 1 | Teniente | Intendente | EM I · MD II · IT III | MD II | Mente 5 |
@@ -56,6 +60,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 | Conductor | 10 | — | Conductor | TC I | — | — |
 
 ### [Sanitarios](fuerzas_armadas/sanitarios.md) — 86 personas
+
+Estado: propuesta.
 
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
@@ -72,6 +78,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 
 ### [Arsenales](fuerzas_armadas/arsenales.md) — 74 personas
 
+Estado: propuesta.
+
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
 | **Teniente de Arsenales** | 1 | Teniente | Furriel | EM I · MD II · IT II | MD II | Mente 5 |
@@ -85,6 +93,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 
 ### [Logística](fuerzas_armadas/logistica.md) — 90 personas
 
+Estado: propuesta.
+
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
 | **Teniente de Logística** | 1 | Teniente | Conductor | EM I · MD II · TC I · IT II | MD II | Mente 5 |
@@ -93,6 +103,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 | **Teniente de Convoy** | 1 | Teniente | Conductor | EM I · MD II · TC I | MD II | Mente 5 |
 
 ### [Motorizada](fuerzas_armadas/motorizada.md) — 82 personas
+
+Estado: propuesta.
 
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
@@ -108,6 +120,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 | **Jefe de Pelotón** | 1 | Teniente | Soldado | EM II · MD II | MD II | Mente 5 |
 
 ### [Mecanizada](fuerzas_armadas/mecanizada.md) — 82 personas
+
+Estado: propuesta.
 
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
@@ -125,6 +139,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 ## Ejército Rojo
 
 ### [Plana Mayor](ejercito_rojo/alto_mando.md) — 250 personas
+
+Estado: propuesta.
 
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
@@ -145,7 +161,7 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 | **Adjunto de Inteligencia** | 1 | Adjunto | Inteligencia militar | MD II · IM II | IM II | — |
 | Oficial de Inteligencia | 13 | — | Inteligencia militar | IM II | — | — |
 | Auxiliar de Inteligencia | 23 | — | Auxiliar de inteligencia militar | IM I | — | — |
-| **Jefe de Escuadra** | 9 | — | — | — | — | Mente 4 · Alma 5 · Líder Revolucionario |
+| **Jefe de Escuadra** | 9 | — | — | — | — | Líder Revolucionario · Mente 4 · Alma 5 |
 | **Cabo** | 1 | Cabo | Especialista de combate | EM III · MD I | — | — |
 | Centinela | 9 | Soldado Revolucionario | Especialista de combate | EM III | — | — |
 | **Cabo** | 8 | Cabo | Soldado | EM II · MD I | — | — |
@@ -161,6 +177,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 
 ### [Intendencia](ejercito_rojo/intendencia.md) — 88 personas
 
+Estado: propuesta.
+
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
 | **Adjunto de Intendencia** | 1 | Adjunto | Intendente | MD II · IT III | IT II | — |
@@ -171,6 +189,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 | **Jefe de Pertrechos** | 4 | Cabo | Furriel | EM II · MD I · IT II | — | — |
 
 ### [Rancho](ejercito_rojo/rancho.md) — 88 personas
+
+Estado: propuesta.
 
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
@@ -183,6 +203,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 | Conductor | 10 | — | Conductor | TC I | — | — |
 
 ### [Sanitarios](ejercito_rojo/sanitarios.md) — 86 personas
+
+Estado: propuesta.
 
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
@@ -198,6 +220,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 
 ### [Arsenales](ejercito_rojo/arsenales.md) — 74 personas
 
+Estado: propuesta.
+
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
 | **Adjunto de Arsenales** | 1 | Adjunto | Furriel | MD II · IT II | IT II | — |
@@ -209,6 +233,8 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 
 ### [Logística](ejercito_rojo/logistica.md) — 90 personas
 
+Estado: propuesta.
+
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
 | **Adjunto de Logística** | 1 | Adjunto | Conductor | MD II · TC I · IT II | IT II | — |
@@ -218,10 +244,12 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 
 ### [Motorizada](ejercito_rojo/motorizada.md) — 82 personas
 
+Estado: propuesta.
+
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
-| **Jefe de Compañía** | 1 | — | — | MD II | — | Mente 5 · Alma 5 · Líder Revolucionario |
-| **Jefe de Escuadra** | 8 | — | — | — | — | Mente 4 · Alma 5 · Líder Revolucionario |
+| **Jefe de Compañía** | 1 | — | — | MD II | — | Líder Revolucionario · Mente 5 · Alma 5 |
+| **Jefe de Escuadra** | 8 | — | — | — | — | Líder Revolucionario · Mente 4 · Alma 5 |
 | **Cabo** | 8 | Cabo | Soldado | EM II · MD I | — | — |
 | Asaltista | 24 | Soldado Revolucionario | Soldado | EM II | — | — |
 | Metrallista | 18 | Soldado Revolucionario | Soldado | EM II | — | — |
@@ -232,10 +260,12 @@ Cada puesto de las [compañías tipo](_moc-companias.md), con lo que pide: se su
 
 ### [Mecanizada](ejercito_rojo/mecanizada.md) — 82 personas
 
+Estado: propuesta.
+
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
-| **Jefe de Compañía** | 1 | — | — | MD II | — | Mente 5 · Alma 5 · Líder Revolucionario |
-| **Jefe de Escuadra** | 8 | — | — | — | — | Mente 4 · Alma 5 · Líder Revolucionario |
+| **Jefe de Compañía** | 1 | — | — | MD II | — | Líder Revolucionario · Mente 5 · Alma 5 |
+| **Jefe de Escuadra** | 8 | — | — | — | — | Líder Revolucionario · Mente 4 · Alma 5 |
 | **Cabo** | 8 | Cabo | Soldado | EM II · MD I | — | — |
 | Asaltista | 18 | Soldado Revolucionario | Soldado | EM II | — | — |
 | Metrallista | 22 | Soldado Revolucionario | Soldado | EM II | — | — |

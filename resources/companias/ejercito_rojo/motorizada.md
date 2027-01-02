@@ -8,51 +8,45 @@ conduce: Jefe de Compañía
 depende_de: Subcomandante
 personajes: claves
 tags: ["catalogo/compania", "faccion/ejercito_rojo"]
-rangos_propios:
-- {slug: adjunto, nombre: Adjunto, requires: {require_all: [habilidad/md/2]}}
-pelotones:
-- nombre: Primer pelotón
-  conduce: Jefe de Compañía
-  jefe: {puesto: Jefe de Compañía, rango: null, profesion: null, clave: true, lider_revolucionario: exige, requires: {require_all: [habilidad/md/2], atributos: {mente: 5, alma: 5}}}
-  escuadras:
-  - nombre: Tiradores
-    veces: 3
+estado: propuesta
+falta_confirmar:
+- el tamaño de la compañía
+- la composición de sus escuadras
+- los nombres de la tropa especializada
+- las habilidades y los cursos que pide cada puesto
+- el Cabo en cada escuadra de armas
+- el Adjunto como Jefe de Pelotón
+escuadras:
+  tiradores:
+    nombre: Tiradores
     puestos:
-    - {puesto: Jefe de Escuadra, rango: null, profesion: null, clave: true, lider_revolucionario: exige, requires: {atributos: {mente: 4, alma: 5}}}
+    - {puesto: Jefe de Escuadra, rango: null, profesion: null, clave: true, requires: {require_all: [titulo/lider_revolucionario], atributos: {mente: 4, alma: 5}}}
     - {puesto: Cabo, rango: cabo, profesion: soldado, clave: true}
     - {puesto: Asaltista, cantidad: 4, rango: soldado_revolucionario, profesion: soldado}
     - {puesto: Metrallista, cantidad: 2, rango: soldado_revolucionario, profesion: soldado}
     - {puesto: Explorista, cantidad: 2, rango: soldado_revolucionario, profesion: soldado, requires: {require_all: [habilidad/im/1]}}
     - {puesto: Motorista, rango: soldado_revolucionario, profesion: conductor}
-  - nombre: Apoyo
-    veces: 1
+  apoyo:
+    nombre: Apoyo
     puestos:
-    - {puesto: Jefe de Escuadra, rango: null, profesion: null, clave: true, lider_revolucionario: exige, requires: {atributos: {mente: 4, alma: 5}}}
+    - {puesto: Jefe de Escuadra, rango: null, profesion: null, clave: true, requires: {require_all: [titulo/lider_revolucionario], atributos: {mente: 4, alma: 5}}}
     - {puesto: Cabo, rango: cabo, profesion: soldado, clave: true}
     - {puesto: Metrallista, cantidad: 3, rango: soldado_revolucionario, profesion: soldado}
     - {puesto: Motorista, rango: soldado_revolucionario, profesion: conductor}
     - {puesto: Camillero, rango: soldado_revolucionario, profesion: camillero}
+pelotones:
+- nombre: Primer pelotón
+  conduce: Jefe de Compañía
+  jefe: {puesto: Jefe de Compañía, rango: null, profesion: null, clave: true, requires: {require_all: [habilidad/md/2, titulo/lider_revolucionario], atributos: {mente: 5, alma: 5}}}
+  escuadras:
+  - {escuadra: tiradores, veces: 3}
+  - {escuadra: apoyo, veces: 1}
 - nombre: Segundo pelotón
   conduce: Jefe de Pelotón
   jefe: {puesto: Jefe de Pelotón, rango: adjunto, profesion: especialista_de_combate, clave: true, requires: {require_all: [entrenamiento/em/3]}}
   escuadras:
-  - nombre: Tiradores
-    veces: 3
-    puestos:
-    - {puesto: Jefe de Escuadra, rango: null, profesion: null, clave: true, lider_revolucionario: exige, requires: {atributos: {mente: 4, alma: 5}}}
-    - {puesto: Cabo, rango: cabo, profesion: soldado, clave: true}
-    - {puesto: Asaltista, cantidad: 4, rango: soldado_revolucionario, profesion: soldado}
-    - {puesto: Metrallista, cantidad: 2, rango: soldado_revolucionario, profesion: soldado}
-    - {puesto: Explorista, cantidad: 2, rango: soldado_revolucionario, profesion: soldado, requires: {require_all: [habilidad/im/1]}}
-    - {puesto: Motorista, rango: soldado_revolucionario, profesion: conductor}
-  - nombre: Apoyo
-    veces: 1
-    puestos:
-    - {puesto: Jefe de Escuadra, rango: null, profesion: null, clave: true, lider_revolucionario: exige, requires: {atributos: {mente: 4, alma: 5}}}
-    - {puesto: Cabo, rango: cabo, profesion: soldado, clave: true}
-    - {puesto: Metrallista, cantidad: 3, rango: soldado_revolucionario, profesion: soldado}
-    - {puesto: Motorista, rango: soldado_revolucionario, profesion: conductor}
-    - {puesto: Camillero, rango: soldado_revolucionario, profesion: camillero}
+  - {escuadra: tiradores, veces: 3}
+  - {escuadra: apoyo, veces: 1}
 ---
 
 # Compañía tipo — Motorizada, Ejército Rojo

@@ -3,6 +3,7 @@ slug: ejercito_rojo
 nombre: Ejército Rojo
 descripcion: Crisol de pueblos libres del sur bajo una misma bandera roja; enemigo de la Confederación Argentina.
 probabilidad: 15
+militarizada: true
 doc: 1_trasfondo/facciones/ejercito-rojo.md
 tags: ["catalogo/faccion", "faccion/ejercito_rojo"]
 ---

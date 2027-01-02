@@ -144,6 +144,7 @@ Catálogo curado de tags. Servido por `GET /meta/{categoria}`. El catálogo se s
 | `slug` | `str` minúscula + guion bajo | PK. |
 | `nombre` | `str` | Legible. |
 | `descripcion` | `str` | Descriptor de lore corto. |
+| `militarizada` | `bool` | Es un cuerpo armado: su gente porta armas aunque su especialidad no sea de combate. Ausente es `false`. Vale también en `subfaccion`, que hereda la de su facción padre. |
 
 Servido por `GET /meta/facciones`. Catálogo abierto, referenciado por la tabla de rangos.
 

@@ -9,9 +9,10 @@ tags:
 
 # Títulos — Mapa de contenido
 
-4 títulos. Un título se tiene o no se tiene: no lleva nivel.
+5 títulos. Un título se tiene o no se tiene: no lleva nivel.
 
 - [Sacerdote](sacerdote.md)
 - [Religiosa](religiosa.md)
 - [Inquisidor](inquisidor.md)
 - [Hermana de Batalla](hermana_de_batalla.md)
+- [Líder Revolucionario](lider_revolucionario.md)

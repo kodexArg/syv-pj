@@ -104,7 +104,7 @@ Las categorías curadas a la fecha. La tabla es **ilustrativa, no exhaustiva**: 
 | `aspecto` | Identidad mecánicamente activa. Ver [contratos](contratos.md). |
 | `habilidad` | Nivel real en un campo: `habilidad/<sigla>/<n>`. Un solo tag por campo. Habilita la tirada contra el atributo dominante del campo. Los [doce campos](../resources/catalogos/habilidad/_moc-habilidades.md) y sus niveles: ver [contratos](contratos.md). |
 | `entrenamiento` | Curso hecho en un campo: `entrenamiento/<sigla>/<n>`. Asegura ese nivel. Un solo tag por campo, el más alto. |
-| `titulo` | [Título](../resources/catalogos/titulo/_moc-titulos.md) que se tiene o no se tiene; lo da una institución. La condición religiosa es un título. |
+| `titulo` | [Título](../resources/catalogos/titulo/_moc-titulos.md) que se tiene o no se tiene; lo da una institución o un pueblo. La condición religiosa es un título. |
 | `profesion` | [Profesión](../resources/profesiones/_moc-profesiones.md): lo que el personaje sabe. Es el único perfil con requisitos de oficio. |
 | `ascendencia` | Ascendencia visible (`caucasica`, `latina`, `negra`). Solo apariencia: sin efecto mecánico. Exactamente una o ninguna. |
 | `piel` | Tono de piel (`muy_clara`, `clara`, `oliva`, `morena`), derivado de la ascendencia. Solo apariencia. |
@@ -208,7 +208,7 @@ profesion:
 
 lo_da:
   obligatorio_si: categoria = titulo
-  uso: Institución que otorga el título, en prosa.
+  uso: Quién otorga el título, en prosa.
 
 peso:
   obligatorio_si: categoria = equipo

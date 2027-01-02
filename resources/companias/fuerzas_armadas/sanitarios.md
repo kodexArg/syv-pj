@@ -9,34 +9,41 @@ conduce: Teniente Sanitario
 depende_de: Capellán Mayor
 personajes: claves
 tags: ["catalogo/compania", "faccion/fuerzas_armadas"]
-rangos_propios: []
+estado: propuesta
+falta_confirmar:
+- el tamaño y el reparto en pelotones
+- las habilidades y los cursos que pide cada puesto
+escuadras:
+  sala:
+    nombre: Sala
+    puestos:
+    - {puesto: Jefe de Sala, rango: cabo_primero, profesion: enfermero, clave: true}
+    - {puesto: Médico, cantidad: 2, rango: null, profesion: medico, clave: true}
+    - {puesto: Enfermero, cantidad: 8, rango: null, profesion: enfermero}
+  capellania:
+    nombre: Capellanía
+    puestos:
+    - {puesto: Jefe de Capellanía, rango: cabo, profesion: enfermero, clave: true}
+    - {puesto: Capellán, cantidad: 4, rango: capellan, profesion: capellan, clave: true}
+    - {puesto: Enfermero, cantidad: 2, rango: null, profesion: enfermero}
+  evacuacion:
+    nombre: Evacuación
+    puestos:
+    - {puesto: Jefe de Evacuación, rango: cabo_primero, profesion: camillero, clave: true}
+    - {puesto: Camillero, cantidad: 8, rango: null, profesion: camillero}
+    - {puesto: Conductor, cantidad: 2, rango: null, profesion: conductor}
 pelotones:
 - nombre: Hospital
   conduce: Teniente Sanitario
   jefe: {puesto: Teniente Sanitario, rango: teniente, profesion: medico, clave: true, requires: {require_all: [entrenamiento/md/2]}}
   escuadras:
-  - nombre: Sala
-    veces: 3
-    puestos:
-    - {puesto: Jefe de Sala, rango: cabo_primero, profesion: enfermero, clave: true}
-    - {puesto: Médico, cantidad: 2, rango: null, profesion: medico, clave: true}
-    - {puesto: Enfermero, cantidad: 8, rango: null, profesion: enfermero}
-  - nombre: Capellanía
-    veces: 1
-    puestos:
-    - {puesto: Jefe de Capellanía, rango: cabo, profesion: enfermero, clave: true}
-    - {puesto: Capellán, cantidad: 4, rango: capellan, profesion: capellan, clave: true}
-    - {puesto: Enfermero, cantidad: 2, rango: null, profesion: enfermero}
+  - {escuadra: sala, veces: 3}
+  - {escuadra: capellania, veces: 1}
 - nombre: Evacuación
   conduce: Teniente de Evacuación
   jefe: {puesto: Teniente de Evacuación, rango: teniente, profesion: enfermero, clave: true, requires: {require_all: [entrenamiento/md/2]}}
   escuadras:
-  - nombre: Evacuación
-    veces: 4
-    puestos:
-    - {puesto: Jefe de Evacuación, rango: cabo_primero, profesion: camillero, clave: true}
-    - {puesto: Camillero, cantidad: 8, rango: null, profesion: camillero}
-    - {puesto: Conductor, cantidad: 2, rango: null, profesion: conductor}
+  - {escuadra: evacuacion, veces: 4}
 ---
 
 # Compañía tipo — Sanitarios, Confederación Argentina

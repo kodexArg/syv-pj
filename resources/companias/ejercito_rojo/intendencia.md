@@ -9,28 +9,35 @@ conduce: Adjunto de Intendencia
 depende_de: Principal de Logística
 personajes: claves
 tags: ["catalogo/compania", "faccion/ejercito_rojo"]
-rangos_propios:
-- {slug: adjunto, nombre: Adjunto, requires: {require_all: [habilidad/md/2]}}
+estado: propuesta
+falta_confirmar:
+- el tamaño y el reparto en pelotones
+- las habilidades y los cursos que pide cada puesto
+- los Adjuntos que la conducen
+- los Cabos al frente de escuadras de 11
+escuadras:
+  barraca:
+    nombre: Barraca
+    puestos:
+    - {puesto: Jefe de Barraca, rango: cabo, profesion: furriel, clave: true}
+    - {puesto: Furriel, cantidad: 3, rango: null, profesion: furriel}
+    - {puesto: Artesano, cantidad: 3, rango: null, profesion: artesano}
+  pertrechos:
+    nombre: Pertrechos
+    puestos:
+    - {puesto: Jefe de Pertrechos, rango: cabo, profesion: furriel, clave: true}
+    - {puesto: Furriel, cantidad: 10, rango: null, profesion: furriel}
 pelotones:
 - nombre: Barracas
   conduce: Adjunto de Intendencia
   jefe: {puesto: Adjunto de Intendencia, rango: adjunto, profesion: intendente, clave: true, requires: {require_all: [entrenamiento/it/2]}}
   escuadras:
-  - nombre: Barraca
-    veces: 6
-    puestos:
-    - {puesto: Jefe de Barraca, rango: cabo, profesion: furriel, clave: true}
-    - {puesto: Furriel, cantidad: 3, rango: null, profesion: furriel}
-    - {puesto: Artesano, cantidad: 3, rango: null, profesion: artesano}
+  - {escuadra: barraca, veces: 6}
 - nombre: Pertrechos
   conduce: Adjunto de Pertrechos
   jefe: {puesto: Adjunto de Pertrechos, rango: adjunto, profesion: furriel, clave: true, requires: {require_all: [entrenamiento/it/2]}}
   escuadras:
-  - nombre: Pertrechos
-    veces: 4
-    puestos:
-    - {puesto: Jefe de Pertrechos, rango: cabo, profesion: furriel, clave: true}
-    - {puesto: Furriel, cantidad: 10, rango: null, profesion: furriel}
+  - {escuadra: pertrechos, veces: 4}
 ---
 
 # Compañía tipo — Intendencia, Ejército Rojo

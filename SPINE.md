@@ -275,7 +275,14 @@ El consumidor decide cuántas usa y dónde.
   su mando. No nombra a nadie. Vive en `resources/companias/<faccion>/<tipo>.md`; el mismo tipo
   lleva el mismo nombre de archivo en los dos ejércitos. El Cuartel General: `alto_mando`,
   `intendencia`, `sanitarios`, `arsenales`, `logistica` y, solo en el Rojo, `rancho`. La
-  infantería: `motorizada` y `mecanizada`.
+  infantería: `motorizada` y `mecanizada`. Define cada escuadra una vez, en `escuadras`, y sus
+  pelotones la citan por slug.
+- **Decidido y propuesto no se mezclan.** Cada compañía tipo declara `estado` (`aprobada` o
+  `propuesta`) y, si es propuesta, `falta_confirmar` dice qué. Solo Gabriel aprueba. Hoy las
+  quince son propuesta.
+- **Qué va en el catálogo y qué en el motor.** Acá va lo que es cierto del universo: qué rangos
+  hay, qué pide un puesto, qué facción es un cuerpo armado (`militarizada`). Cuánto pesa un
+  sesgo al sortear y cómo se exporta a un consumidor son del motor.
 - **Ejército por defecto**: la conformación clásica de la Confederación y la del Ejército
   Rojo, como lista de compañías tipo.
 
@@ -315,7 +322,8 @@ Canon de Gabriel. Define puestos, nunca personas.
 - **El Partido Rojo reúne a todos**, Líderes Revolucionarios incluidos. Es un gobierno de
   partido único, con corrientes internas y una fuerte línea doctrinaria.
 - **Líder Revolucionario no es un rango: es un reconocimiento que la persona porta**, y que
-  un puesto puede exigir como requisito. Es difícil de conseguir: lo levanta un pueblo o el
+  un puesto puede exigir como requisito. En el catálogo es un título
+  (`titulo/lider_revolucionario`). Es difícil de conseguir: lo levanta un pueblo o el
   Partido por contribuciones importantes. Suele ser una persona excepcional en su campo, que
   puede coincidir o no con su profesión.
 - **Al jefe de escuadra** solo se le pide ser Líder Revolucionario y tener buena Mente y
@@ -406,8 +414,8 @@ Canon de Gabriel. Define puestos, nunca personas.
   especialidades y al catálogo de rangos, que conserva `lider_revolucionario`.
 - **Compañías de servicios**: los tamaños y el reparto en pelotones no fueron confirmados por
   Gabriel, tampoco la composición de la Intendencia roja.
-- **Rangos que usan las compañías tipo**: Capitán, Teniente Primero, Capellán Mayor, Priora y
-  Adjunto viven en `rangos_propios` de cada plantilla. Falta llevarlos a `resources/rangos/`.
+- **Atributos y edades de Capitán, Teniente Primero, Capellán Mayor, Priora y Adjunto**: están
+  en el catálogo de rangos con probabilidad 0. Los números son propuesta de este módulo.
 - **`ventaja`**: el viejo tipo "recompensa positiva al azar sin `requires`" ya
   no es categoría propia. Propuesta a confirmar: se pliega en `aspecto`, distinguido
   por `origen`/polaridad, no por tipo. Hasta confirmar, no se escribe `ventaja` como categoría.

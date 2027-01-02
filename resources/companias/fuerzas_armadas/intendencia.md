@@ -9,31 +9,38 @@ conduce: Teniente de Intendencia
 depende_de: Capellán Mayor
 personajes: claves
 tags: ["catalogo/compania", "faccion/fuerzas_armadas"]
-rangos_propios: []
+estado: propuesta
+falta_confirmar:
+- el tamaño y el reparto en pelotones
+- las habilidades y los cursos que pide cada puesto
+escuadras:
+  cocina:
+    nombre: Cocina
+    puestos:
+    - {puesto: Jefe de Cocina, rango: cabo, profesion: ranchero, clave: true}
+    - {puesto: Ranchero, cantidad: 6, rango: null, profesion: ranchero}
+  raciones:
+    nombre: Raciones
+    puestos:
+    - {puesto: Jefe de Raciones, rango: cabo_primero, profesion: ranchero, clave: true}
+    - {puesto: Ranchero, cantidad: 10, rango: null, profesion: ranchero}
+  reparto:
+    nombre: Reparto
+    puestos:
+    - {puesto: Jefe de Reparto, rango: cabo_primero, profesion: conductor, clave: true}
+    - {puesto: Conductor, cantidad: 10, rango: null, profesion: conductor}
 pelotones:
 - nombre: Cocinas
   conduce: Teniente de Intendencia
   jefe: {puesto: Teniente de Intendencia, rango: teniente, profesion: intendente, clave: true, requires: {require_all: [entrenamiento/md/2]}}
   escuadras:
-  - nombre: Cocina
-    veces: 6
-    puestos:
-    - {puesto: Jefe de Cocina, rango: cabo, profesion: ranchero, clave: true}
-    - {puesto: Ranchero, cantidad: 6, rango: null, profesion: ranchero}
+  - {escuadra: cocina, veces: 6}
 - nombre: Raciones
   conduce: Teniente de Raciones
   jefe: {puesto: Teniente de Raciones, rango: teniente, profesion: ranchero, clave: true, requires: {require_all: [entrenamiento/md/2]}}
   escuadras:
-  - nombre: Raciones
-    veces: 3
-    puestos:
-    - {puesto: Jefe de Raciones, rango: cabo_primero, profesion: ranchero, clave: true}
-    - {puesto: Ranchero, cantidad: 10, rango: null, profesion: ranchero}
-  - nombre: Reparto
-    veces: 1
-    puestos:
-    - {puesto: Jefe de Reparto, rango: cabo_primero, profesion: conductor, clave: true}
-    - {puesto: Conductor, cantidad: 10, rango: null, profesion: conductor}
+  - {escuadra: raciones, veces: 3}
+  - {escuadra: reparto, veces: 1}
 ---
 
 # Compañía tipo — Intendencia, Confederación Argentina

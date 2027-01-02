@@ -5,6 +5,7 @@ faccion_padre: iglesia
 descripcion: Sagrada Inquisición Argentina, Cirujanos del Alma, herejía y saberes
   prohibidos.
 probabilidad: 8
+militarizada: true
 doc: 1_trasfondo/facciones/iglesia-de-darsena/inquisicion.md
 tags: ["catalogo/subfaccion", "subfaccion/inquisicion", "faccion/iglesia"]
 ---

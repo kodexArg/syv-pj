@@ -98,6 +98,23 @@ rangos:
     require_all:
     - titulo/sacerdote
     - habilidad/md/1
+- slug: priora
+  nombre: Priora
+  faccion: iglesia
+  probabilidad: 0
+  atributos_base:
+    cuerpo: 4
+    mente: 5
+    alma: 7
+  edad_min: 35
+  edad_max: 65
+  mando_default: obispo
+  requires:
+    require_all:
+    - titulo/hermana_de_batalla
+    atributos: {mente: 5, alma: 7}
 ---
 
 Escalera jerárquica de **Iglesia Católica** — [iglesia]().
+
+**Probabilidad 0**: el rango nunca sale por sorteo. Entra provisto, por el puesto de una [compañía tipo](../companias/_moc-companias.md). Es la Priora.

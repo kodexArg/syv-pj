@@ -19,7 +19,6 @@ DESTINO = RESOURCES / "companias" / "_puestos.md"
 EJERCITOS = {"fuerzas_armadas": "Confederación Argentina", "ejercito_rojo": "Ejército Rojo"}
 ORDEN = ["alto_mando", "intendencia", "rancho", "sanitarios", "arsenales", "logistica", "motorizada", "mecanizada"]
 ROMANOS = {1: "I", 2: "II", 3: "III"}
-LIDER = {"exige": "Líder Revolucionario", "nunca": "nunca Líder Revolucionario"}
 
 
 def _frontmatter(path: Path) -> dict:
@@ -35,16 +34,25 @@ PROFESIONES = _fichas("profesiones")
 TITULOS = _fichas("catalogos/titulo")
 
 
+def expandir(compania: dict) -> dict:
+    """La compañía con cada escuadra citada por sus pelotones puesta en su lugar."""
+    definidas = compania["escuadras"]
+    pelotones = [
+        {**p, "escuadras": [{**definidas[c["escuadra"]], **c} for c in p["escuadras"]]}
+        for p in compania["pelotones"]
+    ]
+    return {**compania, "pelotones": pelotones}
+
+
 def companias(faccion: str) -> list[dict]:
-    todas = {p.stem: _frontmatter(p) for p in (RESOURCES / "companias" / faccion).glob("*.md")}
+    todas = {p.stem: expandir(_frontmatter(p)) for p in (RESOURCES / "companias" / faccion).glob("*.md")}
     return [todas[s] for s in ORDEN if s in todas]
 
 
 def pide(puesto: dict, compania: dict) -> dict:
     """Rango, profesión y requisitos sumados de un puesto."""
     faccion = puesto.get("faccion", compania["faccion"])
-    propios = {(r.get("faccion", compania["faccion"]), r["slug"]): r for r in compania["rangos_propios"]}
-    rango = {**RANGOS, **propios}.get((faccion, puesto["rango"]), {})
+    rango = RANGOS.get((faccion, puesto["rango"]), {})
     profesion = PROFESIONES.get(puesto["profesion"], {})
     niveles: dict[tuple[str, str], int] = {}
     titulos: list[str] = []
@@ -52,9 +60,10 @@ def pide(puesto: dict, compania: dict) -> dict:
     for fuente in (rango, profesion, puesto):
         requires = fuente.get("requires") or {}
         for tag in requires.get("require_all", []):
-            familia, slug, *nivel = tag.split("/")
+            negado = tag.startswith("no:")
+            familia, slug, *nivel = tag.removeprefix("no:").split("/")
             if familia == "titulo":
-                titulos.append(TITULOS[slug]["nombre"])
+                titulos.append(("nunca " if negado else "") + TITULOS[slug]["nombre"])
             else:
                 niveles[familia, slug] = max(niveles.get((familia, slug), 0), int(nivel[0]))
         for atributo, minimo in requires.get("atributos", {}).items():
@@ -66,8 +75,7 @@ def pide(puesto: dict, compania: dict) -> dict:
         "habilidades": campos("habilidad"),
         "cursos": campos("entrenamiento"),
         "ademas": list(dict.fromkeys(titulos))
-        + [f"{a.capitalize()} {n}" for a, n in atributos.items()]
-        + [LIDER[x] for x in [puesto.get("lider_revolucionario")] if x in LIDER],
+        + [f"{a.capitalize()} {n}" for a, n in atributos.items()],
     }
 
 
@@ -100,7 +108,7 @@ def armar() -> str:
         "",
         "- **Habilidades** es el nivel real en cada [campo](../catalogos/habilidad/_moc-habilidades.md): I ayuda, II ejerce, III dirige.",
         "- **Cursos** es el entrenamiento hecho: la Academia Militar, la carrera o el curso de la función.",
-        "- **Además** reúne títulos, mínimos de atributo y el reconocimiento de Líder Revolucionario.",
+        "- **Además** reúne títulos y mínimos de atributo.",
         "- **En negrita**, los puestos clave: llevan nombre propio y siempre tienen personaje. En la Plana Mayor tienen personaje todos.",
         "",
     ]
@@ -108,7 +116,7 @@ def armar() -> str:
     for faccion, ejercito in EJERCITOS.items():
         L += [f"## {ejercito}", ""]
         for c in companias(faccion):
-            L += [f"### [{c['nombre']}]({faccion}/{c['slug']}.md) — {c['total']} personas", ""]
+            L += [f"### [{c['nombre']}]({faccion}/{c['slug']}.md) — {c['total']} personas", "", f"Estado: {c['estado']}.", ""]
             L += ["| Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |", "|---|---:|---|---|---|---|---|"]
             for f in puestos(c):
                 nombre = f"**{f['puesto']}**" if f["clave"] else f["puesto"]

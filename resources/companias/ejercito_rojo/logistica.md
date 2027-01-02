@@ -9,27 +9,29 @@ conduce: Adjunto de Logística
 depende_de: Principal de Logística
 personajes: claves
 tags: ["catalogo/compania", "faccion/ejercito_rojo"]
-rangos_propios:
-- {slug: adjunto, nombre: Adjunto, requires: {require_all: [habilidad/md/2]}}
+estado: propuesta
+falta_confirmar:
+- el tamaño y el reparto en pelotones
+- las habilidades y los cursos que pide cada puesto
+- los Adjuntos que la conducen
+- los Cabos al frente de escuadras de 11
+escuadras:
+  convoy:
+    nombre: Convoy
+    puestos:
+    - {puesto: Jefe de Convoy, rango: cabo, profesion: conductor, clave: true}
+    - {puesto: Conductor, cantidad: 10, rango: null, profesion: conductor}
 pelotones:
 - nombre: Primer convoy
   conduce: Adjunto de Logística
   jefe: {puesto: Adjunto de Logística, rango: adjunto, profesion: conductor, clave: true, requires: {require_all: [habilidad/it/2, entrenamiento/it/2]}}
   escuadras:
-  - nombre: Convoy
-    veces: 4
-    puestos:
-    - {puesto: Jefe de Convoy, rango: cabo, profesion: conductor, clave: true}
-    - {puesto: Conductor, cantidad: 10, rango: null, profesion: conductor}
+  - {escuadra: convoy, veces: 4}
 - nombre: Segundo convoy
   conduce: Adjunto de Convoy
   jefe: {puesto: Adjunto de Convoy, rango: adjunto, profesion: conductor, clave: true, requires: {require_all: [entrenamiento/it/2]}}
   escuadras:
-  - nombre: Convoy
-    veces: 4
-    puestos:
-    - {puesto: Jefe de Convoy, rango: cabo, profesion: conductor, clave: true}
-    - {puesto: Conductor, cantidad: 10, rango: null, profesion: conductor}
+  - {escuadra: convoy, veces: 4}
 ---
 
 # Compañía tipo — Logística, Ejército Rojo
