@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="12" y="12" width="488" height="488" rx="56" ry="56" fill="#340909"/>
+  <rect x="24" y="24" width="464" height="464" rx="46" ry="46" fill="#430B0C"/>
+  <path d="M156.39,118.04L157.34,116.24L159.17,115.97L217.64,133.29L219.02,134.53L219.19,273.96L217.86,275.96L157.94,258.71L156.55,257.47Z M227.89,134.95L229.33,133.31L281.3,115.99L282.98,116.12L284.06,117.4L284.06,257.25L282.67,258.69L230.06,276.12L228.5,275.51L227.85,273.96Z M275.88,174.73L268.6,167.46L256,180.06L243.4,167.46L236.12,174.73L248.73,187.34L236.12,199.94L243.4,207.22L256,194.61L268.6,207.22L275.88,199.94L263.27,187.34Z M292.82,117.83L293.77,116.24L295.59,115.97L354.06,133.29L355.45,134.53L355.61,273.96L354.29,275.96L294.36,258.71L292.98,257.47Z" fill="#F2EFE8" fill-rule="evenodd"/>
+  <rect class="tropa" data-n="1" x="55" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="2" x="107" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="3" x="159" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="4" x="211" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="5" x="263" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="6" x="315" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="7" x="367" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="8" x="419" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="9" x="185" y="422" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="10" x="237" y="422" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="11" x="289" y="422" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+</svg>

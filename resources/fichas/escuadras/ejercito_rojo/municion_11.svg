@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="12" y="12" width="488" height="488" rx="56" ry="56" fill="#340909"/>
+  <rect x="24" y="24" width="464" height="464" rx="46" ry="46" fill="#430B0C"/>
+  <path d="M199.68,285.28L199.09,286.7L197.67,287.29L152.47,287.05L151.41,285.28L151.41,258.46L199.68,258.46Z M280.13,285.48L278.12,287.29L232.93,287.05L231.86,285.28L231.86,258.46L280.14,258.46Z M360.58,285.48L358.58,287.29L313.38,287.05L312.32,285.28L312.32,258.46L360.59,258.46Z M151.43,160.32L157.57,120.71L173.75,88.6L176.14,87.59L177.34,88.6L193.52,120.71L199.66,160.32L199.68,243.71L151.41,243.71Z M318.38,121.12L334.76,88.43L337.42,87.75L354.49,120.91L360.57,160.32L360.59,243.71L312.32,243.71L312.32,160.48Z M237.94,101.85L254.12,59.29L255.15,58.18L256.85,58.18L257.88,59.29L274.09,102.01L280.14,154.14L280.14,243.71L231.86,243.71L231.86,154.14Z" fill="#F2EFE8" fill-rule="evenodd"/>
+  <rect class="tropa" data-n="1" x="55" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="2" x="107" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="3" x="159" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="4" x="211" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="5" x="263" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="6" x="315" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="7" x="367" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="8" x="419" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="9" x="185" y="422" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="10" x="237" y="422" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="11" x="289" y="422" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+</svg>

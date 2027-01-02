@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="12" y="12" width="488" height="488" rx="56" ry="56" fill="#340909"/>
+  <rect x="24" y="24" width="464" height="464" rx="46" ry="46" fill="#430B0C"/>
+  <path d="M139.51,234.73L136.95,232.62L136.09,230.56L135.98,220.88L126.89,220.68L123.28,219.19L120.52,216.43L119.03,212.83L118.84,202.3L120.52,196.75L123.28,193.99L126.89,192.49L135.98,192.3L136.42,181.54L137.66,179.69L140.58,178.12L151.39,178.12L154.31,179.69L155.88,182.61L155.99,192.3L356.01,192.3L356.12,182.61L357.69,179.69L360.61,178.12L370.3,178.01L373.48,178.98L375.58,181.54L376.02,192.3L386.99,193.06L391.48,196.75L392.97,200.35L393.16,210.87L391.48,216.43L388.72,219.19L385.11,220.68L376.02,220.88L375.58,231.64L373.48,234.2L371.42,235.05L360.61,235.05L357.69,233.49L356.12,230.56L356.01,220.88L155.99,220.88L155.88,230.56L154.31,233.49L150.27,235.16Z M187.67,179.78L181.25,174.52L178.85,166.58L179.12,86.64L181.25,81.49L187.67,76.23L193.13,75.14L215.99,75.14L215.99,180.87L193.13,180.87Z M278.86,180.87L233.14,180.87L233.14,75.14L278.86,75.14Z M321.65,75.41L328.97,79.33L332.88,86.64L332.88,169.37L330.75,174.52L324.33,179.78L318.87,180.87L296.01,180.87L296.01,75.14Z" fill="#F2EFE8" fill-rule="evenodd"/>
+  <rect class="tropa" data-n="1" x="55" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="2" x="107" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="3" x="159" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="4" x="211" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="5" x="263" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="6" x="315" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="7" x="367" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="8" x="419" y="370" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="9" x="185" y="422" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="10" x="237" y="422" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+  <rect class="tropa" data-n="11" x="289" y="422" width="38" height="38" rx="4" ry="4" fill="#F2EFE8"/>
+</svg>
