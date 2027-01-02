@@ -104,7 +104,7 @@ Estado: propuesta.
 
 ### [Motorizada](fuerzas_armadas/motorizada.md) — 82 personas
 
-Estado: propuesta.
+Estado: aprobada.
 
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|
@@ -244,7 +244,7 @@ Estado: propuesta.
 
 ### [Motorizada](ejercito_rojo/motorizada.md) — 82 personas
 
-Estado: propuesta.
+Estado: aprobada.
 
 | Puesto | Son | Rango | Profesión | Habilidades | Cursos | Además |
 |---|---:|---|---|---|---|---|

@@ -8,14 +8,8 @@ conduce: Jefe de Compañía
 depende_de: Subcomandante
 personajes: claves
 tags: ["catalogo/compania", "faccion/ejercito_rojo"]
-estado: propuesta
-falta_confirmar:
-- el tamaño de la compañía
-- la composición de sus escuadras
-- los nombres de la tropa especializada
-- las habilidades y los cursos que pide cada puesto
-- el Cabo en cada escuadra de armas
-- el Adjunto como Jefe de Pelotón
+estado: aprobada
+falta_confirmar: []
 escuadras:
   tiradores:
     nombre: Tiradores

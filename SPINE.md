@@ -278,8 +278,8 @@ El consumidor decide cuántas usa y dónde.
   infantería: `motorizada` y `mecanizada`. Define cada escuadra una vez, en `escuadras`, y sus
   pelotones la citan por slug.
 - **Decidido y propuesto no se mezclan.** Cada compañía tipo declara `estado` (`aprobada` o
-  `propuesta`) y, si es propuesta, `falta_confirmar` dice qué. Solo Gabriel aprueba. Hoy las
-  quince son propuesta.
+  `propuesta`) y, si es propuesta, `falta_confirmar` dice qué. Solo Gabriel aprueba. Está
+  aprobada la **Motorizada** de los dos ejércitos; las otras trece son propuesta.
 - **Qué va en el catálogo y qué en el motor.** Acá va lo que es cierto del universo: qué rangos
   hay, qué pide un puesto, qué facción es un cuerpo armado (`militarizada`). Cuánto pesa un
   sesgo al sortear y cómo se exporta a un consumidor son del motor.
@@ -370,7 +370,8 @@ entienden todos y la terminación *-ista*. Son cinco, iguales en los dos ejérci
 **Asaltista** (entra primero), **Metrallista** (fija al enemigo con armas de apoyo),
 **Explorista** (encuentra al enemigo y lee el terreno; pide `habilidad/im/1`), **Motorista**
 (maneja el vehículo a rueda) y **Tanquista** (tripula el blindado a oruga). El criterio es
-canon de Gabriel, que descartó «Puntero» y «Baqueano»; los cinco nombres son de este módulo.
+canon de Gabriel, que descartó «Puntero» y «Baqueano» y aprobó los cuatro nombres de la
+Motorizada; «Tanquista» es propuesta de este módulo.
 En la Confederación, la tropa especializada hizo además el curso de su función
 (`entrenamiento/em/2`).
 

@@ -8,12 +8,8 @@ conduce: Jefe de Compañía
 depende_de: Capitán
 personajes: claves
 tags: ["catalogo/compania", "faccion/fuerzas_armadas"]
-estado: propuesta
-falta_confirmar:
-- el tamaño de la compañía
-- la composición de sus escuadras
-- los nombres de la tropa especializada
-- las habilidades y los cursos que pide cada puesto
+estado: aprobada
+falta_confirmar: []
 escuadras:
   tiradores:
     nombre: Tiradores

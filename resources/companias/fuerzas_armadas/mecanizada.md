@@ -12,7 +12,7 @@ estado: propuesta
 falta_confirmar:
 - el tamaño de la compañía
 - la composición de sus escuadras
-- los nombres de la tropa especializada
+- el nombre Tanquista
 - las habilidades y los cursos que pide cada puesto
 escuadras:
   tiradores:
